@@ -260,6 +260,12 @@ const paperData = {
     }
   ],
   "recent": [
+  	{
+      "title": "Two more generalizations of the 𝔾<sub>0</sub> dichotomy.",
+      "url": "recent/sigma12gzero.pdf",
+      "metadata": "Draft.",
+      "abstract": "We prove generalizations of the 𝔾<sub>0</sub> dichotomy to <math><msubsup><mi mathvariant='normal'>Σ</mi><mn>2</mn><mn>1</mn></msubsup></math> digraphs and uniformly analytic sequences of digraphs indexed by <math><msubsup><mi>ω</mi><mn>1</mn><mi>ℕ</mi></msubsup></math> whose witnesses are themselves suitably analytic in the codes."
+    },
     {
       "title": "Two generalizations of the 𝔾<sub>0</sub> dichotomy.",
       "url": "recent/uniformgzero.pdf",

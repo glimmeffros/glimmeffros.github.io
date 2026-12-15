@@ -5,6 +5,10 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
+math, math * {
+  font-family: revert;
+}
+
 a {
   text-decoration: none;
 }
