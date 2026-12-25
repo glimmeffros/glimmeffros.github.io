@@ -1,4 +1,3 @@
-// Function to handle tab navigation
 function updatePage() {
   let hash = window.location.hash || "#home";
   
@@ -9,6 +8,13 @@ function updatePage() {
   
   let navLink = document.querySelector(`a[href="${hash}"]`);
   if (navLink) navLink.classList.add('active');
+
+  if (hash === "#island") {
+    const frame = document.getElementById("island-frame");
+    if (frame && !frame.getAttribute("src")) {
+      frame.src = frame.dataset.src;
+    }
+  }
 }
 
 // Function to generate the paper lists

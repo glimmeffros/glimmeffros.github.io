@@ -203,3 +203,15 @@ iframe {
 sup, sub {
   line-height: 0;
 }
+
+#island.page.active {
+  padding: 0;
+}
+
+#island-frame {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: calc(100dvh - 50px);
+  box-shadow: none;
+}
