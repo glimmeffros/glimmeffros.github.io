@@ -1,3 +1,6 @@
+let lastHash = "";
+
+// Function to handle tab navigation
 function updatePage() {
   let hash = window.location.hash || "#home";
   
@@ -9,12 +12,29 @@ function updatePage() {
   let navLink = document.querySelector(`a[href="${hash}"]`);
   if (navLink) navLink.classList.add('active');
 
-  if (hash === "#island") {
-    const frame = document.getElementById("island-frame");
-    if (frame && !frame.getAttribute("src")) {
-      frame.src = frame.dataset.src;
+  const islandFrame = document.getElementById("island-frame");
+  if (islandFrame) {
+    if (hash === "#island") {
+      if (!islandFrame.getAttribute("src") || islandFrame.getAttribute("src") === "about:blank") {
+        islandFrame.src = islandFrame.dataset.src;
+      }
+    } else if (islandFrame.getAttribute("src") && islandFrame.getAttribute("src") !== "about:blank") {
+      // Unload the island when leaving the tab so sound and 3D rendering stop immediately
+      islandFrame.src = "about:blank";
     }
   }
+
+  // Re-initialize the CV PDF viewer when returning to #home so view=Fit recalculates at full size
+  if (hash === "#home" && lastHash && lastHash !== "#home") {
+    const cvFrame = document.querySelector("#cv iframe");
+    if (cvFrame) {
+      const cvSrc = cvFrame.getAttribute("src");
+      cvFrame.setAttribute("src", "about:blank");
+      requestAnimationFrame(() => cvFrame.setAttribute("src", cvSrc));
+    }
+  }
+
+  lastHash = hash;
 }
 
 // Function to generate the paper lists
