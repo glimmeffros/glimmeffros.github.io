@@ -241,8 +241,6 @@ button.active {
 }
 #walk-hud.visible { display: flex; }
 #walk-hud, #drop-hud { max-width: calc(100vw - 16px); }
-#walk-hud { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x; }
-#walk-hud::-webkit-scrollbar { display: none; }
 #walk-hud > * { flex-shrink: 0; }
 #walk-minimap {
   backdrop-filter: blur(8px);
@@ -922,19 +920,31 @@ button:focus-visible, .chip:focus-visible, .search-item:focus-visible, .edge-lin
 }
 @media (max-width: 1000px) {
   .brand { flex: 0 0 auto; }
-  .top-actions { flex: 1 1 0; min-width: 0; overflow-x: auto; }
+  .top-actions { flex: 1 1 0; min-width: 0; overflow-x: auto; padding: 4px 0; }
 }
 @media (max-width: 600px) {
   .brand h1 { display: none; }
 }
-/* Narrow screens: the buttons come first, the location text last */
+@media (max-height: 420px) {
+  #walk-minimap { height: 116px; width: 116px; }
+}
+/* Without a keyboard, say nothing about keys */
+html.no-keys .key-hint, html.no-keys .nav-hints { display: none; }
+/* Narrow screens: the walking bar fits as it is, in one row or two, so nothing has to be scrolled */
 @media (max-width: 860px) {
-  #walk-hud { gap: 8px; justify-content: flex-start; padding: 6px 10px; }
-  #walk-hud button { order: 1; padding: 8px 10px; }
-  #walk-hud .hud-control { order: 2; }
-  #walk-hud #hud-location { order: 3; }
+  #walk-hud { border-radius: 14px; gap: 8px; padding: 7px 10px; width: calc(100vw - 16px); }
+  #walk-hud #hud-location { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  #walk-hud .warning { white-space: normal; }
+  #walk-hud .hud-control { border-left: none; padding-left: 0; }
+  #walk-hud button { padding: 9px 8px; }
   #drop-hud { border-radius: 14px; white-space: normal; width: max-content; }
-  #drop-hud button { flex-shrink: 0; padding: 8px 10px; }
+  #drop-hud button { flex-shrink: 0; padding: 9px 12px; }
+}
+@media (max-width: 600px) {
+  #walk-hud { bottom: 66px; flex-wrap: wrap; row-gap: 0; }
+  #walk-hud::before { content: ""; flex: 0 0 100%; order: 1; }
+  #walk-hud button { flex: 1 1 0; margin-top: 7px; order: 2; padding: 10px 4px; text-align: center; }
+  #touch-joystick { bottom: 172px; }
 }
 @media (max-width: 480px) {
   #bottombar { padding: 0 10px; }
@@ -1061,7 +1071,7 @@ button:focus-visible, .chip:focus-visible, .search-item:focus-visible, .edge-lin
   </span>
   <button class="active" id="btn-trail-lock" aria-label="Toggle walking on trails or free roam" title="Lock walking to island trails, clearings, and bridges (or switch to Free Roam)">🥾 On Trails</button>
   <button class="active" id="btn-panini" aria-label="Toggle wide-angle Panini projection" title="Toggle Wide-Angle Panini Projection (wider peripheral view with straight verticals)">Wide Lens</button>
-  <button class="walk-active" id="btn-exit-walk" aria-label="Exit walk mode to aerial view">🛰 Aerial View (V)</button>
+  <button class="walk-active" id="btn-exit-walk" aria-label="Exit walk mode to aerial view">🛰 Aerial View<span class="key-hint"> (V)</span></button>
 </div>
 
 <canvas height="152" id="walk-minimap" width="152"></canvas>
@@ -1135,6 +1145,7 @@ button:focus-visible, .chip:focus-visible, .search-item:focus-visible, .edge-lin
     </div>
     <p>Everything this page knows about the research is in one file beside it, <code>island-data.js</code>. To see your own field as an island, give <a href="island-data-prompt.md" target="_blank" rel="noopener">the prompt</a> to an AI you have been working with, and put the <code>island-data.js</code> it writes in this page's folder.</p>
     <p id="data-source"></p>
+    <p id="page-version">Page version: 26 December 2026, no. 5</p>
     <div class="file-row">
       <label for="file-data">To preview another data file, choose it or drop it anywhere on this page</label>
       <input accept=".js,.json,.txt" id="file-data" type="file" />
@@ -2070,7 +2081,8 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   let pmremGenerator = null;
   let procTextures = {};
   const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
-  const usesFinger = isMobile || !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  // Touch screens start without key hints; the first key pressed on a real keyboard brings them in
+  let usesFinger = isMobile || !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   const isTouchDevice = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   const reducedMotionMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   let prefersReducedMotion = !!(reducedMotionMQ && reducedMotionMQ.matches);
@@ -5681,7 +5693,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       } else {
         hudText.textContent = blocked
           ? "⛔ Inside a barrier zone — click on open land or a timber bridge"
-          : "🌊 Open water — move cursor over an island or timber footbridge";
+          : (usesFinger ? "🌊 Open water. Tap an island or a bridge" : "🌊 Open water — move cursor over an island or timber footbridge");
       }
     }
   }
@@ -5809,7 +5821,9 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       btn.classList.add("walk-active");
       hud.classList.remove("visible");
       if (dropHud) dropHud.classList.add("visible");
-      if (usesFinger) document.getElementById("drop-hud-text").textContent = "📍 Tap any island or bridge to drop in and walk";
+      document.getElementById("drop-hud-text").textContent = usesFinger
+        ? "📍 Tap any island or bridge to drop in and walk"
+        : "📍 Click any island or timber bridge to drop in and walk · V: drop at center · Esc: cancel";
       hints.textContent = "Click island or bridge to drop in · Drag: Orbit · V: Drop at center · Esc: Cancel";
     } else {
       btn.textContent = "🥾 Walk Island";
@@ -5933,8 +5947,14 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       }
     }, { passive: false });
 
+    document.documentElement.classList.toggle("no-keys", usesFinger);
     window.addEventListener("keydown", e => {
       if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+      if (usesFinger) {
+        usesFinger = false;
+        document.documentElement.classList.remove("no-keys");
+        updateModeUI();
+      }
       const k = e.key.toLowerCase();
       keysPressed[k] = true;
       if (e.key === "Escape") {
@@ -13697,12 +13717,12 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
 
     const locEl = document.getElementById("hud-location");
     if (walkState.warningTimer > 0) {
-      locEl.innerHTML = `<span class="warning">🐅 Guarded Method Barrier — this proof route is provably blocked! Click to inspect.</span>`;
+      locEl.innerHTML = `<span class="warning">🐅 Guarded Method Barrier — this proof route is provably blocked! ${usesFinger ? "Tap" : "Click"} to inspect.</span>`;
       return;
     }
     const onBr = getBridgeDeckInfo(walkState.pos.x, walkState.pos.z).onBridge;
     const island = onBr ? "Timber Footbridge" : getNearestIslandName(walkState.pos.x, walkState.pos.z);
-    locEl.textContent = usesFinger ? `${island} · Drag to look around` : `${island} · Shift+Arrows: look · Shift+WASD: jog`;
+    locEl.textContent = usesFinger ? island : `${island} · Shift+Arrows: look · Shift+WASD: jog`;
   }
 
   function drawWalkMinimap() {
