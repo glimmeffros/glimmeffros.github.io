@@ -240,6 +240,10 @@ button.active {
   z-index: 18;
 }
 #walk-hud.visible { display: flex; }
+#walk-hud, #drop-hud { max-width: calc(100vw - 16px); }
+#walk-hud { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x; }
+#walk-hud::-webkit-scrollbar { display: none; }
+#walk-hud > * { flex-shrink: 0; }
 #walk-minimap {
   backdrop-filter: blur(8px);
   background: rgba(8, 17, 31, 0.82);
@@ -923,6 +927,22 @@ button:focus-visible, .chip:focus-visible, .search-item:focus-visible, .edge-lin
 @media (max-width: 600px) {
   .brand h1 { display: none; }
 }
+/* Narrow screens: the buttons come first, the location text last */
+@media (max-width: 860px) {
+  #walk-hud { gap: 8px; justify-content: flex-start; padding: 6px 10px; }
+  #walk-hud button { order: 1; padding: 8px 10px; }
+  #walk-hud .hud-control { order: 2; }
+  #walk-hud #hud-location { order: 3; }
+  #drop-hud { border-radius: 14px; white-space: normal; width: max-content; }
+  #drop-hud button { flex-shrink: 0; padding: 8px 10px; }
+}
+@media (max-width: 480px) {
+  #bottombar { padding: 0 10px; }
+  .timeline-wrap { gap: 8px; }
+  .timeline-wrap button { flex-shrink: 0; }
+  #time-slider { min-width: 0; }
+  #time-label { font-size: 11px; min-width: 0; }
+}
 @media (max-width: 1040px) {
   .top-stats, .nav-hints, .brand .subtitle { display: none; }
   #left-panel { width: 250px; }
@@ -1203,7 +1223,9 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     const hud = document.getElementById("walk-hud");
     if (hud) {
       const centerX = left + Math.max(0, w - left - right) * 0.5;
-      hud.style.left = Math.round(centerX) + "px";
+      const room = w - left - right;
+      hud.style.left = Math.round(room >= 320 ? centerX : w * 0.5) + "px";
+      hud.style.maxWidth = Math.round((room >= 320 ? room : w) - 16) + "px";
     }
     const tour = document.getElementById("tour-bar");
     if (tour) {
@@ -1577,6 +1599,56 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       instanceBatches.push({ items: list.map(o => ({ o, own: [o, ...ownersOf(o)] })), mesh });
     }
     world.add(holder);
+  }
+
+  // An instanced mesh is drawn whole or not at all. Split the large, unmoving ones into regions,
+  // which the camera and each shadow map can then leave out one by one.
+  function splitInstances(world) {
+    const REGION = 80, movable = findMovableRoots(world), found = [];
+    world.updateMatrixWorld(true);
+    world.traverse(o => {
+      if (!o.isInstancedMesh || o.count * (o.geometry.index || o.geometry.attributes.position).count < 100000 || !o.frustumCulled || o.userData.noAO || o.children.length || o.material.transparent) return;
+      if (o.instanceMatrix.usage !== THREE.StaticDrawUsage || o.morphTexture) return;
+      if (Object.values(o.geometry.attributes).some(a => a.isInstancedBufferAttribute)) return;
+      for (let p = o; p; p = p.parent) if (movable.has(p)) return;
+      found.push(o);
+    });
+    const m = new THREE.Matrix4(), c = new THREE.Color();
+    for (const o of found) {
+      const regions = new Map();
+      for (let i = 0; i < o.count; i++) {
+        o.getMatrixAt(i, m);
+        m.premultiply(o.matrixWorld);
+        const key = Math.floor(m.elements[12] / REGION) + "," + Math.floor(m.elements[14] / REGION);
+        if (!regions.has(key)) regions.set(key, []);
+        regions.get(key).push(i);
+      }
+      if (regions.size < 2) continue;
+      for (const list of regions.values()) {
+        const part = new THREE.InstancedMesh(o.geometry, o.material, list.length);
+        list.forEach((i, k) => {
+          o.getMatrixAt(i, m);
+          part.setMatrixAt(k, m);
+          if (o.instanceColor) {
+            o.getColorAt(i, c);
+            part.setColorAt(k, c);
+          }
+        });
+        part.position.copy(o.position);
+        part.quaternion.copy(o.quaternion);
+        part.scale.copy(o.scale);
+        part.castShadow = o.castShadow;
+        part.receiveShadow = o.receiveShadow;
+        part.renderOrder = o.renderOrder;
+        part.visible = o.visible;
+        part.customDepthMaterial = o.customDepthMaterial;
+        part.computeBoundingSphere();
+        part.boundingSphere.radius += 0.6; // room for swaying
+        o.parent.add(part);
+      }
+      o.parent.remove(o);
+      o.dispose();
+    }
   }
 
   const shownBy = own => {
@@ -1998,6 +2070,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   let pmremGenerator = null;
   let procTextures = {};
   const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
+  const usesFinger = isMobile || !!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   const isTouchDevice = ("ontouchstart" in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
   const reducedMotionMQ = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
   let prefersReducedMotion = !!(reducedMotionMQ && reducedMotionMQ.matches);
@@ -2018,6 +2091,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   let techBridgeGroup = null;
   let techMap = {};
   let terrainGridHeights = null;
+  let terrainGridNormals = null;
   let terrainMeshRef = null;
   let terrainUniforms = {
     uFogColor: { value: new THREE.Color(THEME_PRESETS.golden.fogColor) },
@@ -3078,6 +3152,98 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     }
     return h11 + (1.0 - fx) * (h01 - h11) + (1.0 - fz) * (h10 - h11);
   }
+
+  // Cut flat triangles along the edges of the terrain mesh, so that the pieces lie exactly in its surface.
+  // Takes world x, z, u, v per vertex; returns geometry in world coordinates.
+  function drapeOnTerrain(verts, index) {
+    const cols = 250, rows = 212, stride = cols + 1;
+    const pos = [], norm = [], uv = [];
+    const clip = (poly, a, b, c) => {
+      // Keep the part where a * gx + b * gz <= c
+      const out = [];
+      for (let i = 0; i < poly.length; i++) {
+        const p = poly[i], q = poly[(i + 1) % poly.length];
+        const dp = a * p[0] + b * p[1] - c, dq = a * q[0] + b * q[1] - c;
+        if (dp <= 0) out.push(p);
+        if ((dp < 0 && dq > 0) || (dp > 0 && dq < 0)) {
+          const t = dp / (dp - dq);
+          out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t, p[3] + (q[3] - p[3]) * t]);
+        }
+      }
+      return out;
+    };
+    const emit = (p, corner) => {
+      const [i0, i1, i2, x0, z0, sx] = corner;
+      const f1 = (p[0] - x0) * sx, f2 = (p[1] - z0) * sx, f0 = 1 - f1 - f2;
+      pos.push(p[0] / cols * 460 - 230, terrainGridHeights[i0] * f0 + terrainGridHeights[i1] * f1 + terrainGridHeights[i2] * f2, p[1] / rows * 390 - 195);
+      for (let k = 0; k < 3; k++) norm.push(terrainGridNormals[i0 * 3 + k] * f0 + terrainGridNormals[i1 * 3 + k] * f1 + terrainGridNormals[i2 * 3 + k] * f2);
+      uv.push(p[2], p[3]);
+    };
+    for (let t = 0; t < index.length; t += 3) {
+      const tri = [0, 1, 2].map(k => {
+        const j = index[t + k] * 4;
+        return [(verts[j] + 230) / 460 * cols, (verts[j + 1] + 195) / 390 * rows, verts[j + 2], verts[j + 3]];
+      });
+      const area = (tri[1][0] - tri[0][0]) * (tri[2][1] - tri[0][1]) - (tri[2][0] - tri[0][0]) * (tri[1][1] - tri[0][1]);
+      if (Math.abs(area) < 1e-9) continue;
+      if (area > 0) tri.reverse(); // face up
+      const x0 = Math.max(0, Math.floor(Math.min(tri[0][0], tri[1][0], tri[2][0]))), x1 = Math.min(cols - 1, Math.floor(Math.max(tri[0][0], tri[1][0], tri[2][0])));
+      const z0 = Math.max(0, Math.floor(Math.min(tri[0][1], tri[1][1], tri[2][1]))), z1 = Math.min(rows - 1, Math.floor(Math.max(tri[0][1], tri[1][1], tri[2][1])));
+      for (let iz = z0; iz <= z1; iz++) for (let ix = x0; ix <= x1; ix++) {
+        const cell = clip(clip(clip(clip(tri, -1, 0, -ix), 1, 0, ix + 1), 0, -1, -iz), 0, 1, iz + 1);
+        if (cell.length < 3) continue;
+        const a = iz * stride + ix;
+        for (const [part, corner] of [
+          [clip(cell, 1, 1, ix + iz + 1), [a, a + 1, a + stride, ix, iz, 1]],
+          [clip(cell, -1, -1, -(ix + iz + 1)), [a + stride + 1, a + stride, a + 1, ix + 1, iz + 1, -1]]
+        ]) {
+          for (let k = 2; k < part.length; k++) for (const p of [part[0], part[k - 1], part[k]]) emit(p, corner);
+        }
+      }
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(norm, 3));
+    g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+    return g;
+  }
+
+  // A turned square on the ground: appends to verts and index for drapeOnTerrain
+  function addGroundPatch(verts, index, x, z, size, turn) {
+    const base = verts.length / 4, c = Math.cos(turn) * size / 2, s = Math.sin(turn) * size / 2;
+    for (const [u, v] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
+      const a = u * 2 - 1, b = v * 2 - 1;
+      verts.push(x + a * c - b * s, z + a * s + b * c, u, v);
+    }
+    index.push(base, base + 1, base + 2, base, base + 2, base + 3);
+  }
+
+  // Flat shadow cards marked onGround are moved into the terrain surface once everything is in place
+  function markOnGround(mesh) {
+    mesh.userData.onGround = true;
+    mesh.userData.noMerge = true;
+  }
+  function drapeMarkedMeshes(world) {
+    world.updateMatrixWorld(true);
+    const p = new THREE.Vector3();
+    world.traverse(o => {
+      if (!o.userData.onGround) return;
+      const src = o.geometry, verts = [];
+      for (let i = 0; i < src.attributes.position.count; i++) {
+        p.fromBufferAttribute(src.attributes.position, i).applyMatrix4(o.matrixWorld);
+        verts.push(p.x, p.z, src.attributes.uv.getX(i), src.attributes.uv.getY(i));
+      }
+      const g = drapeOnTerrain(verts, src.index.array);
+      if (!g.attributes.position.count) return;
+      g.applyMatrix4(o.matrixWorld.clone().invert());
+      o.geometry = g;
+      src.dispose();
+    });
+  }
+
+  // Shared depth settings for such surfaces: they are coplanar with the terrain, so a few depth steps are enough
+  // to put them in front of it, and anything that really is nearer still hides them
+  const GROUND_PAINT = { depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4, transparent: true };
 
   function getTerrainHeight(x, z) {
     const raw = getRawTerrainHeight(x, z);
@@ -4248,9 +4414,15 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       shadowMapSize: isMobile ? 1024 : 2048
     });
     csm.fade = true;
+    shadowTurns = [];
     for (const light of csm.lights) {
       light.color.setHex(THEME_PRESETS.daylight.sunColor);
       light.shadow.normalBias = 0.035;
+    }
+    // The finer near maps need less slack, so shadows there start right at the foot of things
+    if (csm.lights.length > 1) {
+      csm.lights[0].shadow.bias = -0.0001;
+      csm.lights[1].shadow.bias = -0.0002;
     }
 
     envLights.rim = new THREE.DirectionalLight(0xbae6fd, 0.44);
@@ -5505,7 +5677,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     if (hudText) {
       if (valid) {
         const spot = getBridgeDeckInfo(hitPt.x, hitPt.z).onBridge ? "Timber Footbridge" : getNearestIslandName(hitPt.x, hitPt.z);
-        hudText.textContent = `📍 Click to drop onto ${spot} · V: drop at center · Esc: cancel`;
+        hudText.textContent = usesFinger ? `📍 Tap to drop onto ${spot}` : `📍 Click to drop onto ${spot} · V: drop at center · Esc: cancel`;
       } else {
         hudText.textContent = blocked
           ? "⛔ Inside a barrier zone — click on open land or a timber bridge"
@@ -5637,6 +5809,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       btn.classList.add("walk-active");
       hud.classList.remove("visible");
       if (dropHud) dropHud.classList.add("visible");
+      if (usesFinger) document.getElementById("drop-hud-text").textContent = "📍 Tap any island or bridge to drop in and walk";
       hints.textContent = "Click island or bridge to drop in · Drag: Orbit · V: Drop at center · Esc: Cancel";
     } else {
       btn.textContent = "🥾 Walk Island";
@@ -6097,10 +6270,11 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
               if (pilGroundY > 0.25) {
                 const pShad = new THREE.Mesh(
                   new THREE.PlaneGeometry(0.95, 0.95),
-                  new THREE.MeshBasicMaterial({ depthWrite: false, map: procTextures.contactShadowTex, polygonOffset: true, polygonOffsetFactor: -1, transparent: true })
+                  new THREE.MeshBasicMaterial({ map: procTextures.contactShadowTex, ...GROUND_PAINT })
                 );
                 pShad.rotation.x = -Math.PI / 2;
                 pShad.position.set(rx, pilGroundY + 0.02, rz);
+                markOnGround(pShad);
                 grp.add(pShad);
               }
             }
@@ -6131,12 +6305,8 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       map: procTextures.trailTex,
       normalMap: procTextures.trailNormal,
       normalScale: new THREE.Vector2(0.85, 0.85),
-      polygonOffset: true,
-      polygonOffsetFactor: -12,
-      polygonOffsetUnits: -12,
       roughness: 0.94,
-      side: THREE.DoubleSide,
-      transparent: true
+      ...GROUND_PAINT
     });
     trailMat.userData.noCache = true;
     // Ragged edges: grass creeps in and crumbs of earth spill out
@@ -6158,8 +6328,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         diffuseColor.rgb *= 0.86 + 0.28 * trFine;`
       );
     };
-
-    const trailSurfaceY = (tx, tz, lift) => getTerrainMeshHeight(tx, tz) + lift;
 
     const addClippedTrailRibbon = (x1, z1, x2, z2, halfW, maxBend, bendFactor, sampleEvery) => {
       const dist = Math.hypot(x2 - x1, z2 - z1);
@@ -6228,8 +6396,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         }
       }
 
-      const positions = [];
-      const uvs = [];
+      const verts = [];
       const indices = [];
       let accumLen = 0;
 
@@ -6255,13 +6422,9 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         const lz = cz - pz * hw;
         const rx = cx + px * hw;
         const rz = cz + pz * hw;
-        const hL = trailSurfaceY(lx, lz, 0.022);
-        const hC = trailSurfaceY(cx, cz, 0.038);
-        const hR = trailSurfaceY(rx, rz, 0.022);
         if (i % sampleEvery === 0) trailSamples.push([cx, cz]);
-        positions.push(lx, hL, lz, cx, hC, cz, rx, hR, rz);
         const vCoord = accumLen / 4.2;
-        uvs.push(0, vCoord, 0.5, vCoord, 1, vCoord);
+        verts.push(lx, lz, 0, vCoord, rx, rz, 1, vCoord);
       }
 
       const isInsideEndpoint = (x, z) => {
@@ -6279,18 +6442,12 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         const mx = 0.5 * (centers[i][0] + centers[i + 1][0]);
         const mz = 0.5 * (centers[i][1] + centers[i + 1][1]);
         if (isInsideEndpoint(mx, mz)) continue;
-        const l0 = i * 3, c0 = l0 + 1, r0 = l0 + 2;
-        const l1 = l0 + 3, c1 = l0 + 4, r1 = l0 + 5;
-        indices.push(l0, l1, c0, c0, l1, c1, c0, c1, r0, r0, c1, r1);
+        const l0 = i * 2, r0 = l0 + 1, l1 = l0 + 2, r1 = l0 + 3;
+        indices.push(l0, l1, r0, r0, l1, r1);
       }
       if (!indices.length) return;
 
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-      g.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
-      g.setIndex(indices);
-      g.computeVertexNormals();
-      const mesh = new THREE.Mesh(g, trailMat);
+      const mesh = new THREE.Mesh(drapeOnTerrain(verts, indices), trailMat);
       mesh.receiveShadow = true;
       grp.add(mesh);
     };
@@ -6412,16 +6569,10 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         const padG = new THREE.CircleGeometry(1.08, 20);
         for (let k = 0; k < padG.attributes.uv.count; k++) padG.attributes.uv.setX(k, 0.5 + 0.5 * Math.hypot(padG.attributes.position.getX(k), padG.attributes.position.getY(k)) / 1.08);
         padG.rotateX(-Math.PI / 2);
-        const pAttr = padG.attributes.position;
-        for (let vi = 0; vi < pAttr.count; vi++) {
-          const vx = pAttr.getX(vi);
-          const vz = pAttr.getZ(vi);
-          pAttr.setY(vi, getTerrainMeshHeight(hx + vx, hz + vz) + 0.032);
-        }
-        pAttr.needsUpdate = true;
-        padG.computeVertexNormals();
-        const pad = new THREE.Mesh(padG, trailMat);
-        pad.position.set(hx, 0, hz);
+        const pAttr = padG.attributes.position, padVerts = [];
+        for (let vi = 0; vi < pAttr.count; vi++) padVerts.push(hx + pAttr.getX(vi), hz + pAttr.getZ(vi), padG.attributes.uv.getX(vi), padG.attributes.uv.getY(vi));
+        const pad = new THREE.Mesh(drapeOnTerrain(padVerts, padG.index.array), trailMat);
+        padG.dispose();
         pad.receiveShadow = true;
         grp.add(pad);
       }
@@ -6481,37 +6632,15 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       gCtx.fillRect(0, 0, 64, 64);
       const glowTex = new THREE.CanvasTexture(glowCanvas);
 
-      const poolGeom = new THREE.BufferGeometry();
-      const poolPos = [], poolUv = [], poolIdx = [];
-      for (const sp of lanternSpots) {
-        const base = poolPos.length / 3;
-        for (let ring = 0; ring <= 4; ring++) {
-          for (let k = 0; k < 16; k++) {
-            const rr = (ring / 4) * 2.85, a = (k / 16) * Math.PI * 2;
-            const px = sp.x + Math.cos(a) * rr, pz = sp.z + Math.sin(a) * rr;
-            poolPos.push(px, getTerrainMeshHeight(px, pz) + 0.06, pz);
-            poolUv.push(0.5 + Math.cos(a) * ring * 0.125, 0.5 + Math.sin(a) * ring * 0.125);
-            if (ring < 4) {
-              const a0 = base + ring * 16 + k, a1 = base + ring * 16 + (k + 1) % 16;
-              poolIdx.push(a0, a1, a0 + 16, a1, a1 + 16, a0 + 16);
-            }
-          }
-        }
-      }
-      poolGeom.setAttribute("position", new THREE.Float32BufferAttribute(poolPos, 3));
-      poolGeom.setAttribute("uv", new THREE.Float32BufferAttribute(poolUv, 2));
-      poolGeom.setIndex(poolIdx);
+      const poolVerts = [], poolIdx = [];
+      for (const sp of lanternSpots) addGroundPatch(poolVerts, poolIdx, sp.x, sp.z, 5.7, 0);
+      const poolGeom = drapeOnTerrain(poolVerts, poolIdx);
       pathLanternPoolMat = new THREE.MeshBasicMaterial({
         blending: THREE.AdditiveBlending,
         color: 0xffb85c,
-        depthWrite: false,
         map: glowTex,
         opacity: isNightPreset ? 0.46 : (activeTheme === "golden" ? 0.22 : 0.0),
-        polygonOffset: true,
-        polygonOffsetFactor: -14,
-        polygonOffsetUnits: -14,
-        side: THREE.DoubleSide,
-        transparent: true
+        ...GROUND_PAINT
       });
       const poolInst = new THREE.Mesh(poolGeom, pathLanternPoolMat);
 
@@ -7699,23 +7828,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       rootInst.castShadow = true;
       rootInst.receiveShadow = true;
 
-      const dirtGeom = new THREE.PlaneGeometry(2.05, 2.05);
-      dirtGeom.rotateX(-Math.PI / 2);
-      const dirtMat = new THREE.MeshStandardMaterial({
-        depthWrite: false,
-        map: procTextures.treeDirtTex,
-        polygonOffset: true,
-        polygonOffsetFactor: -6,
-        roughness: 0.96,
-        transparent: true
-      });
-      const dirtInst = new THREE.InstancedMesh(dirtGeom, dirtMat, allForestTrees.length);
-      dirtInst.receiveShadow = true;
-
-      const upVec = new THREE.Vector3(0, 1, 0);
-      const slopeN = new THREE.Vector3();
-      const slopeQ = new THREE.Quaternion();
-      const spinQ = new THREE.Quaternion();
+      const dirtVerts = [], dirtIdx = [];
 
       for (let i = 0; i < allForestTrees.length; i++) {
         const t = allForestTrees[i];
@@ -7727,21 +7840,14 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         dummy.updateMatrix();
         if (i >= rootedFrom) rootInst.setMatrixAt(i - rootedFrom, dummy.matrix);
 
-        // Align dirt patch flush to the local hillside normal so it never floats on slopes
-        const hx1 = getTerrainMeshHeight(t.x + 0.85, t.z);
-        const hx0 = getTerrainMeshHeight(t.x - 0.85, t.z);
-        const hz1 = getTerrainMeshHeight(t.x, t.z + 0.85);
-        const hz0 = getTerrainMeshHeight(t.x, t.z - 0.85);
-        slopeN.set(-(hx1 - hx0) / 1.7, 1.0, -(hz1 - hz0) / 1.7).normalize();
-        slopeQ.setFromUnitVectors(upVec, slopeN);
-        spinQ.setFromAxisAngle(upVec, rotY);
-        dummy.quaternion.copy(slopeQ).multiply(spinQ);
-        dummy.position.set(t.x + slopeN.x * 0.025, ty + slopeN.y * 0.025, t.z + slopeN.z * 0.025);
-        dummy.scale.set(t.scale, 1.0, t.scale);
-        dummy.updateMatrix();
-        dirtInst.setMatrixAt(i, dummy.matrix);
+        addGroundPatch(dirtVerts, dirtIdx, t.x, t.z, 2.05 * t.scale, rotY);
       }
-      grp.add(rootInst, dirtInst);
+      const dirt = new THREE.Mesh(
+        drapeOnTerrain(dirtVerts, dirtIdx),
+        new THREE.MeshStandardMaterial({ map: procTextures.treeDirtTex, roughness: 0.96, ...GROUND_PAINT })
+      );
+      dirt.receiveShadow = true;
+      grp.add(rootInst, dirt);
     }
 
     // --- Species 1: Multi-Tier Textured Douglas Firs / Coastal Pines ---
@@ -8314,6 +8420,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         dummy.updateMatrix();
         rockInst.setMatrixAt(i, dummy.matrix);
       }
+      seatRocks(rockInst);
       grp.add(rockInst);
     }
 
@@ -8383,6 +8490,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         mRockInst.setColorAt(i, tmpCol.setRGB(shade * 0.92, shade * 1.04, shade * 0.88));
       }
       if (mRockInst.instanceColor) mRockInst.instanceColor.needsUpdate = true;
+      seatRocks(mRockInst);
       grp.add(mRockInst);
     }
 
@@ -8606,6 +8714,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         dummy.updateMatrix();
         mbInst.setMatrixAt(i, dummy.matrix);
       }
+      seatRocks(mbInst);
       grp.add(mbInst);
     }
 
@@ -8823,6 +8932,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         dummy.updateMatrix();
         sbMesh.setMatrixAt(i, dummy.matrix);
       }
+      seatRocks(sbMesh);
       grp.add(sbMesh);
     }
 
@@ -8927,6 +9037,37 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       }
     }
     return { hi, lo };
+  }
+
+  // Lower each rock of an instanced mesh until its underside is buried all the way round, also downhill
+  function seatRocks(mesh) {
+    const pos = mesh.geometry.attributes.position, step = Math.max(1, Math.floor(pos.count / 240));
+    const m = new THREE.Matrix4(), v = new THREE.Vector3(), low = new Float32Array(10);
+    for (let i = 0; i < mesh.count; i++) {
+      mesh.getMatrixAt(i, m);
+      const cx = m.elements[12], cz = m.elements[14];
+      const pts = [];
+      let reach = 0, bottom = Infinity, top = -Infinity;
+      for (let k = 0; k < pos.count; k += step) {
+        v.fromBufferAttribute(pos, k).applyMatrix4(m);
+        const d = Math.hypot(v.x - cx, v.z - cz);
+        pts.push([v.x, v.y, v.z, d]);
+        reach = Math.max(reach, d);
+        bottom = Math.min(bottom, v.y);
+        top = Math.max(top, v.y);
+      }
+      low.fill(Infinity);
+      for (const [x, y, z, d] of pts) {
+        if (d < reach * 0.55) continue;
+        const sector = Math.floor((Math.atan2(z - cz, x - cx) / (Math.PI * 2) + 0.5) * 9.999);
+        low[sector] = Math.min(low[sector], y - getTerrainMeshHeight(x, z));
+      }
+      let gap = 0;
+      for (const g of low) if (g < Infinity) gap = Math.max(gap, g + 0.03);
+      if (gap <= 0) continue;
+      m.elements[13] -= Math.min(gap, (top - bottom) * 0.5);
+      mesh.setMatrixAt(i, m);
+    }
   }
 
   // Quick measure of how uneven a spot is, for choosing where to build
@@ -9991,10 +10132,11 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     cairn.position.set(x, groundY, z);
     const cairnShadow = new THREE.Mesh(
       new THREE.PlaneGeometry(2.1, 2.1),
-      new THREE.MeshBasicMaterial({ depthWrite: false, map: procTextures.contactShadowTex, polygonOffset: true, polygonOffsetFactor: -1, transparent: true })
+      new THREE.MeshBasicMaterial({ map: procTextures.contactShadowTex, ...GROUND_PAINT })
     );
     cairnShadow.rotation.x = -Math.PI / 2;
     cairnShadow.position.y = 0.015;
+    markOnGround(cairnShadow);
     cairn.add(cairnShadow);
     const mat = new THREE.MeshStandardMaterial({
       normalMap: procTextures.graniteNormal,
@@ -10509,10 +10651,11 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     // Floor + 3 upright walls + 1 front wall folded flat open
     const bbShadow = new THREE.Mesh(
       new THREE.PlaneGeometry(1.35, 1.35),
-      new THREE.MeshBasicMaterial({ depthWrite: false, map: procTextures.contactShadowTex, polygonOffset: true, polygonOffsetFactor: -1, transparent: true })
+      new THREE.MeshBasicMaterial({ map: procTextures.contactShadowTex, ...GROUND_PAINT })
     );
     bbShadow.rotation.x = -Math.PI / 2;
     bbShadow.position.y = 0.008;
+    markOnGround(bbShadow);
     boxGrp.add(bbShadow);
 
     const floor = new THREE.Mesh(new THREE.BoxGeometry(s, t, s), blackMat);
@@ -11110,25 +11253,20 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
 
     const oakShadow = new THREE.Mesh(
       new THREE.PlaneGeometry(4.4, 4.4),
-      new THREE.MeshBasicMaterial({ depthWrite: false, map: procTextures.contactShadowTex, polygonOffset: true, polygonOffsetFactor: -1, transparent: true })
+      new THREE.MeshBasicMaterial({ map: procTextures.contactShadowTex, ...GROUND_PAINT })
     );
     oakShadow.rotation.x = -Math.PI / 2;
     oakShadow.position.y = 0.018;
+    markOnGround(oakShadow);
     oak.add(oakShadow);
 
     const oakDirtGeom = new THREE.PlaneGeometry(2.75, 2.75);
     oakDirtGeom.rotateX(-Math.PI / 2);
     const oakDirt = new THREE.Mesh(
       oakDirtGeom,
-      new THREE.MeshStandardMaterial({ depthWrite: false, map: procTextures.treeDirtTex, polygonOffset: true, polygonOffsetFactor: -6, roughness: 0.96, transparent: true })
+      new THREE.MeshStandardMaterial({ map: procTextures.treeDirtTex, roughness: 0.96, ...GROUND_PAINT })
     );
-    const ohx1 = getTerrainMeshHeight(spot.x + 0.9, spot.z);
-    const ohx0 = getTerrainMeshHeight(spot.x - 0.9, spot.z);
-    const ohz1 = getTerrainMeshHeight(spot.x, spot.z + 0.9);
-    const ohz0 = getTerrainMeshHeight(spot.x, spot.z - 0.9);
-    const oakNorm = new THREE.Vector3(-(ohx1 - ohx0) / 1.8, 1.0, -(ohz1 - ohz0) / 1.8).normalize();
-    oakDirt.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), oakNorm);
-    oakDirt.position.set(oakNorm.x * 0.028, oakNorm.y * 0.028, oakNorm.z * 0.028);
+    markOnGround(oakDirt);
     oakDirt.receiveShadow = true;
     oak.add(oakDirt);
 
@@ -12231,6 +12369,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     terrainGridHeights = heights;
     terrainGeom.computeVertexNormals();
     const normAttr = terrainGeom.attributes.normal;
+    terrainGridNormals = normAttr.array;
 
     const colSeabed = new THREE.Color(0x528f8e);
     const colWetSand = new THREE.Color(0xc2a97e);
@@ -12626,6 +12765,8 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     techBridgeGroup = new THREE.Group();
     worldGroup.add(techBridgeGroup);
 
+    drapeMarkedMeshes(worldGroup);
+    splitInstances(worldGroup);
     batchWorld(worldGroup);
     applyCsmToHierarchy(worldGroup);
 
@@ -13561,7 +13702,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     }
     const onBr = getBridgeDeckInfo(walkState.pos.x, walkState.pos.z).onBridge;
     const island = onBr ? "Timber Footbridge" : getNearestIslandName(walkState.pos.x, walkState.pos.z);
-    locEl.textContent = `${island} · Shift+Arrows: look · Shift+WASD: jog`;
+    locEl.textContent = usesFinger ? `${island} · Drag to look around` : `${island} · Shift+Arrows: look · Shift+WASD: jog`;
   }
 
   function drawWalkMinimap() {
@@ -13645,6 +13786,46 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     ctx.textAlign = "center";
     ctx.fillText("N", cx, 13);
     ctx.restore();
+  }
+
+  // A shadow map stays correct for everything that stands still until it is redrawn, because its matrix is kept with it.
+  // So the nearest one is redrawn every frame, the next every second frame and the farthest every fourth.
+  // Phones have a single map, redrawn every second frame.
+  let shadowTurns = [];
+  const _shadowCorner = new THREE.Vector3();
+
+  // How far the view of cascade i now sticks out of its last drawn shadow map, as a share of the map's width
+  function shadowOverhang(i) {
+    const m = csm.lights[i].shadow.matrix, verts = csm.frustums[i].vertices;
+    let out = 0;
+    for (const v of [...verts.near, ...verts.far]) {
+      _shadowCorner.copy(v).applyMatrix4(camera.matrixWorld).applyMatrix4(m);
+      out = Math.max(out, -_shadowCorner.x, _shadowCorner.x - 1, -_shadowCorner.y, _shadowCorner.y - 1);
+    }
+    return out;
+  }
+
+  function scheduleShadows(nowMs) {
+    const lights = csm.lights, every = lights.length === 1 ? [2] : [1, 2, 4];
+    if (shadowTurns.length !== lights.length) shadowTurns = lights.map((_, i) => ({ at: -1e9, frames: 1e9 - i }));
+    let midDrawn = false;
+    for (let i = 0; i < lights.length; i++) {
+      const shadow = lights[i].shadow, turn = shadowTurns[i];
+      const gap = every[Math.min(i, every.length - 1)];
+      turn.frames++;
+      let draw = turn.frames >= gap;
+      if (!draw || (i > 1 && midDrawn)) {
+        const over = shadowOverhang(i);
+        // Jumps are caught up at once; an ordinary turn of the head, or a slow computer, on the next free frame
+        draw = over > 0.08 || turn.frames > gap + 1 || (turn.frames >= 2 && !midDrawn && (over > 0.01 || nowMs - turn.at > 130));
+      }
+      shadow.autoUpdate = false;
+      shadow.needsUpdate = draw;
+      if (!draw) continue;
+      turn.frames = 0;
+      turn.at = nowMs;
+      if (i === 1) midDrawn = true;
+    }
   }
 
   function animate() {
@@ -14111,6 +14292,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     if (csm) {
       camera.updateMatrixWorld();
       csm.update();
+      scheduleShadows(nowMs);
     }
     soundEngine.update(dt, t, camera.position);
     // Distance-based LOD: hide tiny secondary props beyond ~75 world units
