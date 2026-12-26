@@ -50,7 +50,7 @@
     },
     {
       "from": "fg_ad03_defect_zero_one",
-      "note": "Zero\u2013one law corollary of the compact-defect relaxation identity.",
+      "note": "Zero–one law corollary of the compact-defect relaxation identity.",
       "to": "fg_ad02_compact_defect_identity",
       "type": "depends_on"
     },
@@ -86,7 +86,7 @@
     },
     {
       "from": "fg_ad08_hyperfinite_defect_example",
-      "note": "Proves hyperfinite deletions cannot be omitted in AD04\u2013AD07 (exact defect 1-1/d on hyperfinite H(L)).",
+      "note": "Proves hyperfinite deletions cannot be omitted in AD04–AD07 (exact defect 1-1/d on hyperfinite H(L)).",
       "to": "fg_ad04_robust_invariant_obstruction",
       "type": "blocks_strategy"
     },
@@ -908,9 +908,9 @@
     },
     {
       "from": "fg_no_successor_basis",
-      "note": "Rules out minimal non-measure-hyperfinite CBERs forming a basis under <=_B through ctbl-to-1 <=_m.",
+      "note": "Although there are continuum-many successors, they do not form a basis.",
       "to": "fg_continuum_borel_successors",
-      "type": "blocks"
+      "type": "relates_to"
     },
     {
       "from": "fg_no_successor_basis",
@@ -1394,7 +1394,7 @@
     },
     {
       "from": "open_adq06_derandomize_partitions",
-      "note": "Open derandomization boundary of AD17\u2013AD18.",
+      "note": "Open derandomization boundary of AD17–AD18.",
       "to": "fg_ad17_limit_partitions",
       "type": "open_boundary_of"
     },
@@ -1673,6 +1673,120 @@
       "note": "Compresses hyperfiniteness of all amenable treeable CBERs to one effective G_delta domain U.",
       "to": "prob_hyp_vs_amen",
       "type": "reduces_to_universal"
+    },
+    {
+      "from": "fg_sigma12_g0_dichotomy",
+      "note": "Analogue of the classical G_0 dichotomy one projective level up.",
+      "to": "bg_kst99_g0",
+      "type": "generalizes"
+    },
+    {
+      "from": "fg_ph07_first_limit_ulm",
+      "note": "Carries the Ulm-type classification alternative to the first limit of the difference hierarchy.",
+      "to": "bg_hjorth_kechris_ulm",
+      "type": "extends"
+    },
+    {
+      "from": "fg_ph07_first_limit_ulm",
+      "note": "Has the same non-classifiable alternative as the Glimm-Effros dichotomy: a continuous embedding of E_0.",
+      "to": "bg_silver_hkl",
+      "type": "relates_to"
+    },
+    {
+      "from": "fg_ph07_first_limit_ulm",
+      "note": "An Ulm-type dichotomy beyond the first projective level.",
+      "to": "open_ulm_dichotomies",
+      "type": "partial_progress_on"
+    },
+    {
+      "from": "fg_lupini_hypersmooth_unions",
+      "note": "Increasing unions leave the class described by the Kechris-Louveau theorem.",
+      "to": "bg_kl97_hypersmooth",
+      "type": "relates_to"
+    },
+    {
+      "from": "fg_sigma12_g0_dichotomy",
+      "note": "A step in extending dichotomies up the projective hierarchy.",
+      "to": "goal_g0_dichotomies",
+      "type": "partial_progress_on"
+    },
+    {
+      "from": "fg_g0_odd_levels",
+      "note": "A step in extending dichotomies up the projective hierarchy.",
+      "to": "goal_g0_dichotomies",
+      "type": "partial_progress_on"
+    },
+    {
+      "from": "fg_g0_even_levels",
+      "note": "A step in extending dichotomies up the projective hierarchy.",
+      "to": "goal_g0_dichotomies",
+      "type": "partial_progress_on"
+    },
+    {
+      "from": "fg_ph07_first_limit_ulm",
+      "note": "A step in extending dichotomies up the projective hierarchy.",
+      "to": "goal_g0_dichotomies",
+      "type": "partial_progress_on"
+    },
+    {
+      "from": "open_ulm_dichotomies",
+      "note": "One of the next cases to settle.",
+      "to": "goal_g0_dichotomies",
+      "type": "relates_to"
+    },
+    {
+      "from": "open_q10a_dual_first_limit",
+      "note": "One of the next cases to settle.",
+      "to": "goal_g0_dichotomies",
+      "type": "relates_to"
+    },
+    {
+      "from": "open_q10e_higher_difference_levels",
+      "note": "One of the next cases to settle.",
+      "to": "goal_g0_dichotomies",
+      "type": "relates_to"
+    },
+    {
+      "from": "open_amen_finite_width",
+      "note": "With width two implying hyperfinite, one possible route from amenable to hyperfinite.",
+      "to": "prob_hyp_vs_amen",
+      "type": "relates_to"
+    },
+    {
+      "from": "open_w2_implies_h",
+      "note": "A positive answer would settle the Increasing Union Problem.",
+      "to": "prob_cber_union",
+      "type": "relates_to"
+    },
+    {
+      "from": "open_bb_amen_hf",
+      "note": "Asks for the converse under the extra assumption of Borel boundedness.",
+      "to": "prob_hyp_vs_amen",
+      "type": "relates_to"
+    },
+    {
+      "from": "open_hfq01_amenable_satisfies_p",
+      "note": "A necessary condition for every amenable relation to be hyperfinite.",
+      "to": "prob_hyp_vs_amen",
+      "type": "relates_to"
+    },
+    {
+      "from": "open_adq10_hhf_z_star_z",
+      "note": "A special case of the Increasing Union Problem.",
+      "to": "prob_cber_union",
+      "type": "relates_to"
+    },
+    {
+      "from": "open_adq10_hhf_z_star_z",
+      "note": "The same question for relations that are also hyperhyperfinite.",
+      "to": "prob_hf_over_hf",
+      "type": "relates_to"
+    },
+    {
+      "from": "fg_hf13_lexicographic_orderability",
+      "note": "Produces relations of this kind.",
+      "to": "prob_hf_over_hf",
+      "type": "relates_to"
     }
   ],
   "manuscripts": [
@@ -2192,7 +2306,7 @@
       "id": "ms_even_projective_g0_oct",
       "role": "draft",
       "title": "An Even-Projective-Level G_0 Dichotomy",
-      "verification": "ai_unverified"
+      "verification": "ai_audited"
     },
     {
       "audience": "hybrid",
@@ -2586,7 +2700,7 @@
       "id": "ms_sigma12_g0",
       "role": "draft",
       "title": "The Sigma^1_2 G_0 Dichotomy",
-      "verification": "ai_unverified"
+      "verification": "human_checked"
     },
     {
       "audience": "hybrid",
@@ -2840,8 +2954,8 @@
         }
       ],
       "statement": "BARRIER: Every random homomorphism (or spectral-gap diagonal action) from $\\equiv_T$ into a Borel amenable $E$ maps a.s. on some cone into a hyperfinite invariant $Z$ where any Borel $\\varphi$ is bounded by a single $f$. Blocks pushing $\\equiv_T$'s non-boundedness into an amenable target.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Barrier: Cone Localization into Amenable Targets",
       "verification_record": {
         "audit_requested": [
@@ -2881,8 +2995,8 @@
         }
       ],
       "statement": "BARRIER: For any complete first-order theory in one unary function + unary predicates (or colored undirected forests), Borel isomorphism is either smooth or $\\ge_B =^+$, ruling out essentially countable non-smooth examples.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Barrier: Smooth vs. $=^+$ Dichotomy for Single-Unary FO Theories"
     },
     {
@@ -2910,8 +3024,8 @@
         }
       ],
       "statement": "BARRIER: Even on a hyperfinite CBER with summable-error bounded-class lotteries, no Borel invariant choice of subsequence and bounded sublists captures every pair eventually (even after countable Borel partitioning).",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Barrier: Failure of Invariant Bounded Lottery Thinning"
     },
     {
@@ -2936,8 +3050,8 @@
         }
       ],
       "statement": "BARRIER: On relative Kurtz-random points $R$ for any probability $\\rho$ on the free part of $2^{\\mathbb{F}_2}$, $E|_R$ is hyperfinite iff $E$ is $\\rho$-hyperfinite. Blocks finding an amenable non-hyperfinite successor via Kurtz randomness.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Barrier: Kurtz Randomness Forces a Witnessing Measure"
     },
     {
@@ -2962,8 +3076,8 @@
         }
       ],
       "statement": "BARRIER: Even allowing a point-dependent density-zero set $J$ of generators, local data $(H \\cap L, d\\text{ on orbit})$ cannot determine a random escape or avoidance response for the universal continuous test $d$.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Barrier: No Local Density-Zero Rule for Universal Test $d$",
       "verification_record": {
         "audit_requested": [
@@ -3018,9 +3132,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "For every CBER $E$, amenability is equivalent to $\\forall\\epsilon>0\\;\\exists(A_n)\\uparrow E\\;\\forall n\\;r(A_n)\\le\\epsilon$. For treeable $E$, existence of a hyperfinite-to-one Borel homomorphism to $E_0$ ($\\mathsf{P}(E)$) is equivalent to $\\exists(A_n)\\uparrow E\\;\\forall n\\;r(A_n)=0$ (and analogously for $\\mathsf{Q}(E)$ and hyperfiniteness)\u2014isolating the gap as a quantifier interchange over exhaustions and tolerances.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "For every CBER $E$, amenability is equivalent to $\\forall\\epsilon>0\\;\\exists(A_n)\\uparrow E\\;\\forall n\\;r(A_n)\\le\\epsilon$. For treeable $E$, existence of a hyperfinite-to-one Borel homomorphism to $E_0$ ($\\mathsf{P}(E)$) is equivalent to $\\exists(A_n)\\uparrow E\\;\\forall n\\;r(A_n)=0$ (and analogously for $\\mathsf{Q}(E)$ and hyperfiniteness)—isolating the gap as a quantifier interchange over exhaustions and tolerances.",
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Amenability vs. Homomorphisms as Quantifier Order on Uniform Defect"
     },
     {
@@ -3051,8 +3165,8 @@
         }
       ],
       "statement": "For every symmetric Borel $A\\subseteq E$ (no treeability needed), five quantitative invariants coincide: $\\inf_{B_n\\uparrow A}\\sup_n r(B_n) = b(A) = m(A) = \\sup_{K\\in\\mathcal{K}(A)} c_X(K) = \\sup_{K\\in\\mathcal{K}(A)}\\inf_{p\\text{ simple}}\\sup_{e\\in K} d_p(e)$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Exact Compact & Measure-Theoretic Relaxation Identity"
     },
     {
@@ -3081,10 +3195,10 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Zero\u2013one law for the global relaxed defect: for every CBER $E$, $\\inf_{A_n\\uparrow E}\\sup_n r(A_n)$ equals $0$ if $E$ is amenable and $1$ if $E$ is nonamenable.",
-      "status": "proved",
-      "strength_tier": 2,
-      "title": "Zero\u2013One Law for the Global Relaxed Defect"
+      "statement": "Zero–one law for the global relaxed defect: for every CBER $E$, $\\inf_{A_n\\uparrow E}\\sup_n r(A_n)$ equals $0$ if $E$ is amenable and $1$ if $E$ is nonamenable.",
+      "status": "claimed",
+      "strength_tier": 1,
+      "title": "Zero–One Law for the Global Relaxed Defect"
     },
     {
       "axioms": "ZFC",
@@ -3110,8 +3224,8 @@
         }
       ],
       "statement": "If $E$ is treeable and fails $\\mathsf{Q}(E)$, then for every increasing symmetric Borel exhaustion $A_n\\uparrow E$ there are $n$ and $\\epsilon>0$ such that every invariant Borel $h:X\\to 2^\\omega$ has a fiber $Y$ with $c_{Y\\setminus H}(A_n)\\ge\\epsilon$ for every invariant Borel hyperfinite deletion $H\\subseteq Y$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Uniform Obstructions Surviving Hyperfinite Deletions"
     },
     {
@@ -3138,8 +3252,8 @@
         }
       ],
       "statement": "Generalizes AD04 to $\\mathsf{P}(E)$: if $E$ is treeable and admits no hyperfinite-to-one Borel homomorphism to $E_0$, then for every $A_n\\uparrow E$ there are $n,\\epsilon>0$ such that every Borel homomorphism $h:E\\to E_0$ constant along $A_n$ has a point fiber $Y$ with $c_{Y\\setminus H}(A_n)\\ge\\epsilon$ for all permitted hyperfinite deletions $H$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Robust Obstruction to Hyperfinite-to-One Homomorphisms"
     },
     {
@@ -3170,8 +3284,8 @@
         }
       ],
       "statement": "For $\\mathcal{C}=\\operatorname{Inc}(\\mathsf{HF})$ (treeable $E$) or $\\mathcal{C}=\\operatorname{Inc}(\\text{hyper-}u\\text{-amenable})$ (arbitrary $E$), if $\\mathsf{P}_{\\mathcal{C}}(E)$ fails and $G_n\\uparrow E$ are bounded-degree Borel graphs, there are $n,\\epsilon>0$ such that every $h:E\\to F$ ($F\\in\\mathcal{C}$) constant along $G_n$ has a point fiber $Y$ with intrinsic defect $c_{Y\\setminus H}(G_n)\\ge\\epsilon$ for every $E_{G_n}$-invariant $H\\subseteq Y$ with $E_{G_n}\\restriction H\\in\\mathcal{C}$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Intrinsic Obstructions for Increasing-Union Closures"
     },
     {
@@ -3201,8 +3315,8 @@
         }
       ],
       "statement": "Under the forest hypotheses of AD06, there are uniform constants $\\eta>0$ and $R_0$ (independent of target, homomorphism, fiber, and deletion) such that $c_{Y\\setminus H}(G_n^{[R]}) \\ge 1 - e^{-\\eta R}$ for every $R\\ge R_0$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Exponential Amplification of Intrinsic Defects on Forests"
     },
     {
@@ -3231,9 +3345,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "On the hyperfinite orbit relation of $L=\\mathbb{Z}*\\mathbb{F}_\\infty$ on $\\mathcal{H}(L)$, every invariant Borel $h:\\mathcal{H}(L)\\to 2^\\omega$ has a nonempty fiber $Y$ with exact uniform defect $\\operatorname{gap}_{T_d}(Y)=1-1/d$ simultaneously for all $d\\ge 2$\u2014proving hyperfinite deletions are indispensable in AD04\u2013AD07.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "On the hyperfinite orbit relation of $L=\\mathbb{Z}*\\mathbb{F}_\\infty$ on $\\mathcal{H}(L)$, every invariant Borel $h:\\mathcal{H}(L)\\to 2^\\omega$ has a nonempty fiber $Y$ with exact uniform defect $\\operatorname{gap}_{T_d}(Y)=1-1/d$ simultaneously for all $d\\ge 2$—proving hyperfinite deletions are indispensable in AD04–AD07.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Maximal-Looking Uniform Defects ($1-1/d$) on Hyperfinite Relations"
     },
     {
@@ -3263,9 +3377,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "For every $d\\ge 2$ and $N\\ge 1$, there is a nonamenable treeable CBER $E$, a bounded-degree treeing $G$, and a subforest $A\\subseteq G$ with hyperfinite component relation such that $r(G)\\ge r(A)\\ge 1-1/d$ while $b(A)=0$ and $b(G)\\le 1/N$\u2014showing compact relaxation can lose almost the entire uniform obstruction.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "For every $d\\ge 2$ and $N\\ge 1$, there is a nonamenable treeable CBER $E$, a bounded-degree treeing $G$, and a subforest $A\\subseteq G$ with hyperfinite component relation such that $r(G)\\ge r(A)\\ge 1-1/d$ while $b(A)=0$ and $b(G)\\le 1/N$—showing compact relaxation can lose almost the entire uniform obstruction.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Arbitrarily Large Loss Under Compact Relaxation"
     },
     {
@@ -3296,8 +3410,8 @@
         }
       ],
       "statement": "If $G$ generates an amenable relation with positive intrinsic robust defect $v$, then for every $0<s<v$ there are $V_n\\downarrow\\varnothing$ preserving defect $\\ge s$ after all deletions, and a single purely finitely additive symmetric probability $\\nu$ on Borel edge sets with $\\nu(G\\restriction(V_n\\setminus H))=1$ and $\\inf_q\\int d_q\\,d\\nu\\ge s$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Persistent Defects on Shrinking Domains & Purely Finitely Additive Witness"
     },
     {
@@ -3327,8 +3441,8 @@
         }
       ],
       "statement": "If a bounded-degree forest $G$ generates an amenable relation with positive intrinsic gap $v$, then for every $0<b<v$ there are nested $X_i\\downarrow\\varnothing$ and bounded-degree forests $G_i$ on $X_i$ with $G_i\\restriction X_{i+1}\\subseteq G_{i+1}$, bounded $G$-length edges at each stage, and intrinsic gap $\\ge b$ after all deletions.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Preservation of Intrinsic Defects Under Shrinking & Contraction"
     },
     {
@@ -3365,8 +3479,8 @@
         }
       ],
       "statement": "For the increasing-union classes $\\mathcal{C}$ (and hyperfiniteness), $\\mathsf{P}_{\\mathcal{C}}(E)$ holds iff there is a Borel homomorphism $h:E\\to F$ ($F\\in\\mathcal{C}$) such that $\\mathsf{Q}_{\\mathcal{C}}(E\\cap\\ker h)$ holds, reducing generalized homomorphisms to an equality-fiber problem on the kernel.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Kernel Factorization of Generalized Homomorphism Properties"
     },
     {
@@ -3393,8 +3507,8 @@
         }
       ],
       "statement": "Constructs a downward-closed class $\\mathcal{S}$ of amenable CBERs saturated under its own generalized-homomorphism operation ($\\mathsf{P}_{\\mathcal{S}}(E)\\iff E\\in\\mathcal{S}$), with persistent intrinsic defect obstructions for bounded-degree forests outside $\\mathcal{S}$.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Closure Under Generalized Homomorphisms ($\\mathcal{S}$)"
     },
     {
@@ -3426,8 +3540,8 @@
         }
       ],
       "statement": "Along appropriate increasing bounded-section exhaustions of $E$, polynomial randomized triangular covering cost $R_{k,m}(P)$ characterizes hyper-$u$-amenability when $m = o(k/\\log k)$ coordinate orders are permitted, and characterizes Borel amenability at $m = \\lceil k/\\log(k+1)\\rceil$ (achieved deterministically for countable unions of finite-width pieces).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Sharp Coordinate-Order Threshold ($k/\\log k$) for Amenability"
     },
     {
@@ -3457,8 +3571,8 @@
         }
       ],
       "statement": "Constructs a fixed reflexive bounded-section graph $P$ with hyperfinite component relation and uniform kernel defect $1/2$ such that $2^{\\lfloor k/m\\rfloor} \\le R_{k,m}(P) \\le D_{k,m}(P) \\le m\\,c(P)^{\\lceil k/m\\rceil}$ and $k+1 \\le D_{k,k}(P) \\le c(P)k$, proving sharpness of the $k/\\log k$ coordinate-order threshold.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Sharpness of the Coordinate-Order Threshold on a Hyperfinite Graph"
     },
     {
@@ -3484,9 +3598,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "For the optimal finite-lottery failure probability $b_{\\mathrm{fin}}(P)$, $D_{k,m}(P) \\ge (1 - b_{\\mathrm{fin}}(P)/2)^{-\\lfloor k/m\\rfloor}$, and $b_{\\mathrm{fin}}(P)=0 \\iff D_{k,1}(P)^{1/k}\\to 1$\u2014equating arbitrarily accurate finite lotteries with subexponential single-order deterministic covering growth.",
-      "status": "proved",
-      "strength_tier": 2,
+      "statement": "For the optimal finite-lottery failure probability $b_{\\mathrm{fin}}(P)$, $D_{k,m}(P) \\ge (1 - b_{\\mathrm{fin}}(P)/2)^{-\\lfloor k/m\\rfloor}$, and $b_{\\mathrm{fin}}(P)=0 \\iff D_{k,1}(P)^{1/k}\\to 1$—equating arbitrarily accurate finite lotteries with subexponential single-order deterministic covering growth.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Deterministic Covering Growth & Finite Lotteries"
     },
     {
@@ -3518,8 +3632,8 @@
         }
       ],
       "statement": "Classwise bounded-index subsequential limits of finite Borel subequivalence relations $L_b$ (equivalently, finite height of the classwise separation tree) characterize decomposability into countably many finite-width pieces; classwise finite-index limits (well-founded separation trees) imply amenability, while weak limits of random partitions characterize amenability.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Characterization by Limits of Finite Partitions & Separation Trees"
     },
     {
@@ -3546,9 +3660,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Exhibits a sequence of finite partitions on a single countable class whose separation tree is well-founded (every subsequential limit has finite index) yet has infinite height (arbitrarily large finite indices)\u2014highlighting the deterministic Borel selection barrier between random and coherent deterministic approximations.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "Exhibits a sequence of finite partitions on a single countable class whose separation tree is well-founded (every subsequential limit has finite index) yet has infinite height (arbitrarily large finite indices)—highlighting the deterministic Borel selection barrier between random and coherent deterministic approximations.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Deterministic Selection Barrier (Well-Founded vs. Finite-Height Trees)"
     },
     {
@@ -3579,8 +3693,8 @@
         }
       ],
       "statement": "For a Borel cocycle $d:E\\to\\mathbb{Z}$ with kernel $F\\in\\mathsf{W}_M$, $E$ has finite width iff $\\liminf_{q\\to\\infty} w_q(d) < \\infty$ (cyclic $\\mathbb{Z}/q\\mathbb{Z}$ coboundary width): $E\\in\\mathsf{W}_N \\Rightarrow w_q(d)\\le N$ for all $q$, and $w_q(d)\\le k$ for arbitrarily large $q \\Rightarrow E\\in\\mathsf{W}_{4kM}$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Finite Width Characterized by Cyclic Coboundary Approximation"
     },
     {
@@ -3605,8 +3719,8 @@
         }
       ],
       "statement": "Reformulates the finite-width cocycle condition of AD19 via approximately equivariant Borel maps into a fixed finite-dimensional complex unit sphere for a single irrational character of $\\mathbb{Z}$, and via parity on successive subrelations.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Irrational-Character Sphere & Parity Reformulations"
     },
     {
@@ -3636,8 +3750,8 @@
         }
       ],
       "statement": "General row-pasting diagonalization: if increasing Borel sets $D_a\\uparrow E$ each admit a sequence of $s$-tuples of finite Borel subequivalence relations eventually capturing every pair in $D_a$, then $E\\in\\mathsf{W}_{2s}$ via stage heights differing by at most $1$ and two overlapping consecutive-pair partitions.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "General Finite-Width Row-Pasting Lemma ($\\mathsf{W}_{2s}$)"
     },
     {
@@ -3665,8 +3779,8 @@
         }
       ],
       "statement": "Every $E\\in\\mathsf{HHF}$ admitting an integer-valued Borel cocycle with hyperfinite kernel is hyperfinite iff for the fixed vertical shift $T(x,i)=(x,i+1)$ on $X\\times\\mathbb{Z}$ and $T$-invariant horizontal $K_n\\uparrow K$ ($K$ hyperfinite, meeting each vertical line $\\le 1$ time), hyperfiniteness of every $K_n\\vee E_T$ implies hyperfiniteness of $K\\vee E_T$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Fixed-Translation Reformulation of the Ordered-Union Problem"
     },
     {
@@ -3693,8 +3807,8 @@
         }
       ],
       "statement": "If $E_n\\uparrow E$ are hyperfinite and $E$ admits an integer-valued Borel cocycle with hyperfinite kernel $F$, then $E$ is hyperfinite whenever $E_n\\cap F$ is smooth for every $n$ (plus a sufficient eventual integer-coboundary criterion without degree-growth bounds).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Smooth-Kernel & Eventual-Coboundary Ordered-Union Hyperfiniteness"
     },
     {
@@ -3725,8 +3839,8 @@
         }
       ],
       "statement": "For every positive integer $M$, ordinary indexed width converts to strong indexed width via $W_M \\subseteq S_{2^{M-1}}$ (in particular $W_3 \\subseteq S_4$ and $W_2 = S_2$), proved by a bilinear-form argument improving the earlier $1 + M + \\cdots + M^M$ bound.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Exponential Strong-Width Conversion ($W_M \\subseteq S_{2^{M-1}}$)",
       "verification_record": {
         "audit_requested": [],
@@ -3767,8 +3881,8 @@
         }
       ],
       "statement": "Converts approximations using at most $M$ unindexed labels per point into strong indexed width: $L_M \\subseteq S_{\\frac12\\binom{2M}{M}}$ (giving $1, 3, 10, 35, 126, 462$ for $M=1,\\ldots,6$).",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Unindexed-Label to Strong-Width Conversion ($L_M \\subseteq S_{\\frac12\\binom{2M}{M}}$)",
       "verification_record": {
         "audit_requested": [],
@@ -3811,8 +3925,8 @@
         }
       ],
       "statement": "Subexponential Cartesian-power covering growth implies hyper-$u$-amenability ($U$) under structural constraints on the covers (common coordinate order, finite output suffixes, countably many prefix tests), and an additional finite-coloring condition characterizes summable-ideal approximation ($S$).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Structured Cartesian-Cover Criterion for $(U)$ and $(S)$",
       "verification_record": {
         "audit_requested": [],
@@ -3856,8 +3970,8 @@
         }
       ],
       "statement": "For continuous actions on $\\sigma$-compact Polish spaces, establishes the partial hierarchy reversal $A \\Rightarrow S$ under a stabilizer-limit condition (covering amenable stabilizers and stabilizer maps continuous on countably many compact pieces, even when stabilizers are nonamenable).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Stabilizer-Controlled Reversal ($A \\Rightarrow S$) on $\\sigma$-Compact Polish Spaces",
       "verification_record": {
         "audit_requested": [],
@@ -3900,8 +4014,8 @@
         }
       ],
       "statement": "On a bounded-degree Borel forest $G$, if at arbitrarily large radii $R$ a single Borel probability kernel gives every pair at distance $\\le R$ overlap at least $\\exp(-o(R))$, then uniformly small edge defects are achieved by kernels with uniformly bounded propagation; otherwise, exponentially strong finitely additive obstructions exist.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Subexponential Overlap Alternative on Borel Forests",
       "verification_record": {
         "audit_requested": [],
@@ -3942,8 +4056,8 @@
         }
       ],
       "statement": "On the infinitely-often-one part of $E_0$, pointwise finite-lottery approximation can fail when constrained to a prescribed universally dense family: for any fixed sequence of column choices, gap lengths can be chosen to defeat them even though the iterated approximation limit vanishes (a selection-procedure obstruction within a hyperfinite relation).",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Failure of Selection from Prescribed Universally Dense Families",
       "verification_record": {
         "audit_requested": [],
@@ -4015,8 +4129,8 @@
         }
       ],
       "statement": "Establishes a necessary uniform approximation condition (single threshold, simultaneous applicability to every Borel restriction, finite-label approximation, and uniform kernel construction) for any amenable immediate successor of $E_0$, with treeability and non-domination consequences.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Necessary Uniform Approximation Condition for Amenable $E_0$-Successors",
       "verification_record": {
         "audit_requested": [],
@@ -4068,7 +4182,7 @@
         }
       ],
       "statement": "Establishes $(H) \\Rightarrow (S) \\Rightarrow (U) \\Rightarrow (R) \\Rightarrow (A)$: hyper-u-amenability $(U)$ equals finite expected coalescence time; locally finite u-amenability resolves Elek-Timar Q7.2(1); for treeable CBERs $(H) \\Leftrightarrow (S) \\Leftrightarrow (U)$.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Approximation Ladder $(H) \\Rightarrow (S) \\Rightarrow (U) \\Rightarrow (R) \\Rightarrow (A)$",
       "verification_record": {
@@ -4111,9 +4225,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Diffuse Borel homomorphisms from any positive subrelation $R$ of a nonsingular Bernoulli shift into a modular action, bi-Lipschitz doubling-space action, or compact isometric action force $\\mu$-hyperfiniteness\u2014separating shift successors from all finite-tower successors.",
-      "status": "proved",
-      "strength_tier": 2,
+      "statement": "Diffuse Borel homomorphisms from any positive subrelation $R$ of a nonsingular Bernoulli shift into a modular action, bi-Lipschitz doubling-space action, or compact isometric action force $\\mu$-hyperfiniteness—separating shift successors from all finite-tower successors.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Antimodularity & Strong-Ergodic Decomposition for Nonsingular Shifts",
       "verification_record": {
         "audit_requested": [
@@ -4196,8 +4310,8 @@
         }
       ],
       "statement": "Vaes-Wahl biased coin measures $\\mu_\\lambda$ on relative Kurtz-random points give continuum-many pairwise incomparable Borel & measure $E_0$-successors distinguished by closed Jacobian subgroups (extending to continuum $F_\\sigma$ type $\\mathrm{III}_1$ successors on one Cantor set $K$).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Biased-Coin & Single-Cantor-Set Type $\\mathrm{III}_1$ Successors",
       "verification_record": {
         "audit_requested": [],
@@ -4251,7 +4365,7 @@
         }
       ],
       "statement": "The fair $\\mathbb{F}_2$-Bernoulli shift on Kurtz-random points (and on any standard stronger algorithmic randomness class, all yielding the same degree) is an explicit Borel & measure $E_0$-successor with a computable $F_\\sigma$ Cantor section; Hall's theorem gives a free continuous action on all of Cantor space.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Explicit Binary-Shift Kurtz-Random & Full-Cantor Successors",
       "verification_record": {
@@ -4291,7 +4405,7 @@
       ],
       "statement": "Countable Boolean algebras are faithfully Borel complete (with Lean 4 formalization), strengthening Camerlo-Gao's Borel completeness theorem.",
       "status": "proved",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Faithful Borel Completeness of Countable Boolean Algebras (Lean)"
     },
     {
@@ -4322,8 +4436,8 @@
         }
       ],
       "statement": "Hyperfiniteness is equivalent to Borel pseudo-intersection (even in its single-function formulation) and to a Borel infinite-agreement property for sequences of finite alphabets associated with $\\operatorname{cov}(\\mathcal{M})$, answering questions from the Coskey-Schneider program.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Hyperfiniteness via Borel Cardinal Characteristics (Pseudo-Intersection & $\\operatorname{cov}(\\mathcal{M})$)"
     },
     {
@@ -4358,8 +4472,8 @@
         }
       ],
       "statement": "Exact tensorization of Hellinger affinity yields an exponential obstruction for non-amenable CBERs: $E$ is amenable iff $\\gamma^\\times(P_n) < b$ for each $b > 1$ (else $\\gamma(P_n) \\to \\infty$), and $(S)$ holds iff one exhaustion has $\\gamma^\\times(P_n) = 1$.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Hellinger Tensorization & Cartesian-Power Covering Dichotomy",
       "verification_record": {
         "audit_requested": [],
@@ -4405,7 +4519,7 @@
         }
       ],
       "statement": "For every countable ordinal $\\alpha \\ge 1$, $\\alpha$-amenability coincides with Borel amenability, collapsing the transfinite Frechet amenability hierarchy at level 1 (Problem 9.13).",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Collapse of Transfinite Frechet Amenability (Problem 9.13)"
     },
@@ -4438,7 +4552,7 @@
       ],
       "statement": "Every finite-index Borel extension of a Borel treeable CBER is Borel treeable (settling Jackson-Kechris-Louveau, Problem 10.7) via canonical median-subalgebra merging of finitely many trees.",
       "status": "proved",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Chen-Tserunyan-Tucker-Drob: Finite-Index Treeability (10.7)"
     },
     {
@@ -4468,8 +4582,8 @@
         }
       ],
       "statement": "Settles Problem 10.9 completely: (ii) $\\mu$-treeability passes to finite-index extensions (from Ch. 13); (i) there exists a measure-treeable CBER that is not treeable (amalgamated free product + Baire category & relative cost).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Measure-Treeable Non-Treeable CBER & $\\mu$-Treeable Finite Index (10.9)"
     },
     {
@@ -4497,7 +4611,7 @@
         }
       ],
       "statement": "Contractible simplicial $\\mathcal{C}_n$-structurability ($n \\ge 2$) is downward closed under $\\le_B$ for dimension $\\le n$ (aperiodic CBERs); exact dimension $n$ holds iff every class has $\\ge n+1$ points.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Borel Restrictions of $\\mathcal{C}_n$-Simplicial Structures (10.31)"
     },
@@ -4554,7 +4668,7 @@
         }
       ],
       "statement": "Strengthens Marks's measure universality of $\\cong^2_{\\mathrm{rec}}$ to comeager $\\mu$-conull continuous equivariant injections; Buried Gem (Thm 6.1): $\\bigsqcup_\\omega \\equiv_T \\le_B \\cong^2_{\\mathrm{rec}}$, hence $\\equiv_T <_B \\cong^2_{\\mathrm{rec}}$ via Steifer.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Partial Results on $\\cong^2_{\\mathrm{rec}}$ & $\\equiv_T <_B \\cong^2_{\\mathrm{rec}}$ (12.7)"
     },
@@ -4589,7 +4703,11 @@
       "statement": "In $\\mathrm{ZF}+\\mathrm{DC}$, every countable-to-1 Borel homomorphism of $\\equiv_T$ has range meeting every Turing cone, yielding $\\equiv_T \\sqcup \\equiv_T \\not\\le_B \\equiv_T$ so $\\equiv_T$ is weakly universal but not universal (Problem 12.22).",
       "status": "proved",
       "strength_tier": 3,
-      "title": "Steifer: Nonuniversality of Turing Equivalence (12.22)"
+      "title": "Steifer: Nonuniversality of Turing Equivalence (12.22)",
+      "headline": "turing",
+      "short_title": "Turing equivalence is not universal",
+      "summary": "Turing equivalence relates two reals when each computes the other. It is not the most complicated countable Borel equivalence relation: even two disjoint copies of it cannot be reduced to one.",
+      "importance": 3
     },
     {
       "axioms": "ZFC",
@@ -4615,7 +4733,7 @@
         }
       ],
       "statement": "Proves random-real stability on a cone for Borel homomorphisms $\\equiv_T \\to E_0$, forces Turing incomparability on a cone for any counterexample, and proves cone constancy for hyperarithmetic-invariant and finite-rank arithmetic maps.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Partial Cone Constancy for $\\equiv_T \\to E_0$ (Problem 12.25)"
     },
@@ -4647,8 +4765,8 @@
         }
       ],
       "statement": "Proposed independence for Problem 3.34: under CH (or $\\mathrm{cof}(\\mathcal{N})=\\aleph_1$), an $E_0$-successor $R$ inside the fair $\\mathbb{F}_2$-shift satisfies $R \\cong^q_B E_0$ despite $R \\not\\sim_M E_0$; from $\\omega$ Woodin cardinals + a measurable, every quotient isomorphism lifts; conull Pair is consistent from $\\mathrm{Con}(\\mathrm{ZFC})$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Independence of Quotient Borel Isomorphism (Problem 3.34)"
     },
     {
@@ -4676,7 +4794,7 @@
         }
       ],
       "statement": "Constructs two free continuous $\\mathbb{F}_2$-actions (via profinite $\\prod_{p\\in S}\\mathrm{SL}_2(\\mathbb{Z}_p)$, Ioana rigidity, and Saint Raymond separation) having neither a meet nor a join under $\\le_B$ (refuting Problem 13.3).",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Failure of Meets and Joins for CBER Degrees (Problem 13.3)"
     },
@@ -4707,8 +4825,8 @@
         }
       ],
       "statement": "Characterizes both hyperfiniteness-forcing (14.12) and universally structuring (14.13) $L_{\\omega_1\\omega}$ theories via quantifier-free interpretability over the auxiliary theory $U$ of rigid commutative magmas; every aperiodic CBER admits a Borel $\\mathbb{Q}\\times\\mathbb{Z}$ ordering.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Quantifier-Free Structurability Characterizations (14.12 & 14.13)"
     },
     {
@@ -4735,7 +4853,7 @@
         }
       ],
       "statement": "Proves Part I of Martin's Conjecture for countable-to-1 Borel maps ($f(x) \\ge_T x$ on a cone), equates compact/locally-compact/partial-homeomorphism zero-dimensional realizations, and rules out piecewise-continuous or jump-coding candidates (Problem 15.5).",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Countable-to-1 Martin's Conjecture & Compact Realization Constraints (15.5)"
     },
@@ -4764,7 +4882,7 @@
         }
       ],
       "statement": "Establishes generic hyperfiniteness $GH(G)$ for solvable/hyperabelian groups, locally finite-asdim ascending normal series, and tree products with finite edge groups; Buried Gem (Thm 6.1): $E$ hyperfinite $\\iff$ every Borel set with comeager sections admits a Borel selector invariant modulo $=^*$.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Generic Hyperfiniteness & Comeager-Section Selector Criterion (16.2)"
     },
@@ -4795,8 +4913,8 @@
         }
       ],
       "statement": "Quotient $Y/D$ of Kalton's quasi-Banach space by a discrete subgroup $D$ with $\\pi(D)$ dense in $\\ell^1$ is a non-locally compact abelian Polish group with property $EC(G)$ (refuting Problem 4.16); lacunary complete sections do characterize local compactness.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Kalton-Space Quotient Refuting Problem 4.16 ($EC(G)$)"
     },
     {
@@ -4826,7 +4944,7 @@
         }
       ],
       "statement": "Classwise equivalent Borel probability kernels on $E$ automatically yield a complete countable Borel section without assuming $\\sigma$-smoothness (answering Problem 4.18 via averaged conditional laws and martingale convergence).",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Countable Borel Sections from Equivalent Measures (Problem 4.18)"
     },
@@ -4852,7 +4970,7 @@
         }
       ],
       "statement": "Every CBER with infinitely many classes is Borel bireducible with isomorphism of countable models of a complete small first-order theory (answering Problem 4.27 positively, with an explicit $E_0$ theory).",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Realizing Every CBER by a Complete Small First-Order Theory (Problem 4.27)"
     },
@@ -4881,7 +4999,7 @@
         }
       ],
       "statement": "A profinite lossless expander of Grebik-Lutz has hyperfinite null restrictions and is therefore treeable, non-hyperfinite, and Borel-bounded (refuting Problem 8.25(i)); also proves all CBERs Borel-bounded $\\iff \\equiv_T$ Borel-bounded and rules out $\\sigma$-continuous shift bounds.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Borel-Bounded Non-Hyperfinite Treeable CBER (Problem 8.25(i))"
     },
@@ -4913,7 +5031,7 @@
       ],
       "statement": "Every Borel action of a countable solvable group (arbitrary stabilizers) generates a hyperfinite CBER everywhere, proved by derived-length induction with recurrent binary records and abelian grids (Lean-formalized).",
       "status": "proved",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Everywhere Hyperfiniteness for Countable Solvable Groups (Lean)"
     },
     {
@@ -4973,9 +5091,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Connects summable separation proportions of bounded finite lotteries, Borel property A for bounded-geometry metrics, and compact realizations of CBERs\u2014bridging coarse geometry and Borel finite-approximation theory.",
-      "status": "proved",
-      "strength_tier": 2,
+      "statement": "Connects summable separation proportions of bounded finite lotteries, Borel property A for bounded-geometry metrics, and compact realizations of CBERs—bridging coarse geometry and Borel finite-approximation theory.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Compact Realizations, Borel Property A & Summable Finite Approximations"
     },
     {
@@ -5030,7 +5148,7 @@
         }
       ],
       "statement": "Constructs a Borel family $(F_{t,c})_{2^{\\mathbb{N}} \\times [2,\\infty]}$ of pairwise incomparable Borel and measure successors of $E_0$ realizing every cost $c \\in [2,\\infty]$, with point-fiber collapse for cross-branch homomorphisms and compression-1 rigidity.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 3,
       "title": "Continuum Incomparable Borel Successors at Every Cost $[2,\\infty]$",
       "verification_record": {
@@ -5048,6 +5166,14 @@
         ],
         "status": "V3",
         "verdict": "correct_as_stated"
+      },
+      "headline": "successors",
+      "short_title": "Continuum-many successors of E₀",
+      "summary": "There is no single next step above $E_0$. Continuum-many pairwise incomparable relations lie strictly above $E_0$ with nothing strictly in between. This is already true among treeable relations, whose classes can be given the structure of a tree in a Borel way.",
+      "importance": 2,
+      "human_check": {
+        "state": "in_progress",
+        "note": "A group has started checking this result, for which there are many AI-written proofs. No one yet claims a full verification."
       }
     },
     {
@@ -5077,8 +5203,8 @@
         }
       ],
       "statement": "Reduces the Increasing Union Problem to $E_0(E, T)$ for a hyperfinite $E$ and Borel automorphism $T$ preserving $E$ (Prop. 2.1). For any commuting countable-to-1 pair $(S, A)$ with $S$ aperiodic, $E_0(E_S, A)$ is hyperfinite iff its shift cocycle $\\beta$ is an eventual coboundary, even modulo integers $q_n \\to \\infty$ (Thm 2.2).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Equal-Iterate Reduction & Eventual-Coboundary Criterion for $E_0(E_S, A)$",
       "verification_record": {
         "audit_requested": [],
@@ -5123,8 +5249,8 @@
         }
       ],
       "statement": "If $\\beta: H \\to \\Gamma$ is a Borel cocycle into a finitely generated group $\\Gamma$ whose free Borel actions have Borel asymptotic dimension $\\le m$, and $H = \\bigcup_n H_n$ with $\\ker\\beta \\cap H_n$ smooth for every $n$, then $H$ is hyperfinite (directly extending the $\\Gamma = \\mathbb{Z}$ theorem of `ordered-unions.tex`).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Smooth Stage-Kernel Hyperfiniteness for Finite-$\\mathrm{asdim}_B$ Group Cocycles",
       "verification_record": {
         "audit_requested": [],
@@ -5165,8 +5291,8 @@
         }
       ],
       "statement": "Constructs an explicit universal commuting pair $(S, A)$ on a Borel space $U$ inside Turing equivalence (Thm 4.1). Bounded recovery of points from deep iterates $S^i A^k y$ via partial Borel maps forces hyperfiniteness (Thm 4.2); with a Borel homomorphism $t: H \\to E_0$ as an oracle $t(y)[k]$, bounded recovery characterizes hyperfiniteness exactly (Thm 4.3).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Universal Commuting Pair & Bounded Recovery Characterization",
       "verification_record": {
         "audit_requested": [],
@@ -5209,9 +5335,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "On the universal pair $U$, the single recursion-theoretic test $d(y)(n) = \\max(\\{0\\} \\cup \\{\\Phi_e^y(n) : e \\le n\\})$ decides hyperfiniteness of $E_0(E_S, A)$ for all commuting pairs via an $H$-invariant bound or escape (Thm 5.2). Moreover, $H$ on $U$ (and any hhf $E$ up to a jump $(y \\oplus p)^{(\\alpha)}$) is non-hyperfinite iff every Borel homomorphism to $E_0$ has a fibre meeting a full Turing cone up to a real parameter $T$ (Thms 5.3\u20135.4).",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "On the universal pair $U$, the single recursion-theoretic test $d(y)(n) = \\max(\\{0\\} \\cup \\{\\Phi_e^y(n) : e \\le n\\})$ decides hyperfiniteness of $E_0(E_S, A)$ for all commuting pairs via an $H$-invariant bound or escape (Thm 5.2). Moreover, $H$ on $U$ (and any hhf $E$ up to a jump $(y \\oplus p)^{(\\alpha)}$) is non-hyperfinite iff every Borel homomorphism to $E_0$ has a fibre meeting a full Turing cone up to a real parameter $T$ (Thms 5.3–5.4).",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Single Universal Test for Commuting Pairs & Turing-Cone Fibre Dichotomy",
       "verification_record": {
         "audit_requested": [],
@@ -5251,9 +5377,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "For the transfinite increasing-union hierarchy $C_\\alpha$ starting from $C_0 = \\mathsf{HF}$, the finite stages exhaust $C_\\dagger = \\bigcup_{\\alpha < \\omega_1} C_\\alpha$ iff $C_r = C_{r+1}$ for some finite $r$ (Prop. 6.1). Each $C_\\alpha$ has a universal element $U_\\alpha$ via $L_{\\omega_1\\omega}$ structurability (Chen\u2013Kechris), $C_\\dagger$ has a universal element iff it collapses at some countable $\\alpha$, and any collapse occurs below lightface $\\delta^1_2$ (Thm 6.2).",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "For the transfinite increasing-union hierarchy $C_\\alpha$ starting from $C_0 = \\mathsf{HF}$, the finite stages exhaust $C_\\dagger = \\bigcup_{\\alpha < \\omega_1} C_\\alpha$ iff $C_r = C_{r+1}$ for some finite $r$ (Prop. 6.1). Each $C_\\alpha$ has a universal element $U_\\alpha$ via $L_{\\omega_1\\omega}$ structurability (Chen–Kechris), $C_\\dagger$ has a universal element iff it collapses at some countable $\\alpha$, and any collapse occurs below lightface $\\delta^1_2$ (Thm 6.2).",
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Iterated Union Hierarchy $C_\\alpha$: Universal Elements & $\\delta^1_2$ Stopping Bound",
       "verification_record": {
         "audit_requested": [],
@@ -5297,10 +5423,10 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Every finite-width $E$ admits a single Borel test $\\phi_E: X \\to \\mathbb{N}^{\\mathbb{N}}$ deciding hyperfiniteness of all Borel subrelations $D \\subseteq E$ via $D$-invariant escapes (Thm 6.3), characterizing $E \\in C_r$ by escapes invariant modulo the $r$-fold iterated Fr\u00e9chet ideal $\\mathrm{Fin}^r$ (Thm 6.4). Moreover, $C_r \\subseteq S_{r+1}$ for every finite $r$ (improving $S_{2^r}$ from `bounded-width.pdf`, Thm 6.5).",
-      "status": "proved",
-      "strength_tier": 3,
-      "title": "Single Subrelation Test, Iterated Fr\u00e9chet Invariance & Linear Width $C_r \\subseteq S_{r+1}$",
+      "statement": "Every finite-width $E$ admits a single Borel test $\\phi_E: X \\to \\mathbb{N}^{\\mathbb{N}}$ deciding hyperfiniteness of all Borel subrelations $D \\subseteq E$ via $D$-invariant escapes (Thm 6.3), characterizing $E \\in C_r$ by escapes invariant modulo the $r$-fold iterated Fréchet ideal $\\mathrm{Fin}^r$ (Thm 6.4). Moreover, $C_r \\subseteq S_{r+1}$ for every finite $r$ (improving $S_{2^r}$ from `bounded-width.pdf`, Thm 6.5).",
+      "status": "claimed",
+      "strength_tier": 1,
+      "title": "Single Subrelation Test, Iterated Fréchet Invariance & Linear Width $C_r \\subseteq S_{r+1}$",
       "verification_record": {
         "audit_requested": [],
         "dependency_caveats": [],
@@ -5343,8 +5469,8 @@
         }
       ],
       "statement": "For an hhf relation $H$ with a Borel homomorphism $\\pi: H \\to K$ into a hyperfinite $K$, any Borel family of probability measures $\\mu_z$ on fibres (or Polish product projection) admits an $H$-invariant hyperfinite Borel subset $Y'$ that is $\\mu_z$-conull (or comeager) in every fibre (Thm 7.1). Via ergodic decomposition and Nadkarni's theorem, if any non-hyperfinite hhf relation exists, a compressible one exists (Cor. 7.2).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Hyperfinite Quotient Fibres & Compressible Counterexample Reduction",
       "verification_record": {
         "audit_requested": [],
@@ -5386,9 +5512,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Extending Bursics\u2013Vidny\u00e1nszky's distance-coloring method, every CBER is hyperfinite on an invariant Borel set with complement in any $\\sigma$-centered Borel $\\sigma$-ideal (covering meager, Hechler, and eventually-different ideals, Thm 7.4), and on a positive Borel subset inside any positive set of an ideal whose forcing has the Laver property (Laver, Mathias, Miller, Sacks, Cor. 7.5).",
-      "status": "proved",
-      "strength_tier": 2,
+      "statement": "Extending Bursics–Vidnyánszky's distance-coloring method, every CBER is hyperfinite on an invariant Borel set with complement in any $\\sigma$-centered Borel $\\sigma$-ideal (covering meager, Hechler, and eventually-different ideals, Thm 7.4), and on a positive Borel subset inside any positive set of an ideal whose forcing has the Laver property (Laver, Mathias, Miller, Sacks, Cor. 7.5).",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Hyperfiniteness Off $\\sigma$-Centered Ideals & on Laver-Property Positive Sets",
       "verification_record": {
         "audit_requested": [],
@@ -5429,8 +5555,8 @@
         }
       ],
       "statement": "For $E = \\bigcup_n E_n$ hyperhyperfinite, $H^2(E, A) = 0$ iff every sequence of Borel 1-cocycles $e_n \\in Z^1(E_n, A)$ splits as $a_n - a_{n+1}|_{E_n}$ (Prop. 7.6). For any CBER $E$, vanishing of $H^2(E, A)$ for all Borel abelian groups $A$ is equivalent to $H^2(E, Z_1(E)) = 0$, equivalently a Borel additive 1-chain map $\\sigma: E \\to C_1(E)$ with $\\partial\\sigma(x,y) = y - x$ (Thm 7.7).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Second Borel Cohomology of hhf Relations as $\\lim^1$ & Universal Coefficient $Z_1(E)$",
       "verification_record": {
         "audit_requested": [],
@@ -5476,8 +5602,8 @@
         }
       ],
       "statement": "Multiplying any pmp $\\mathbb{F}_2$-action diagonally by a fixed Bernoulli factor produces a relation failing even randomized Borel non-domination; hence the source in the von Neumann dichotomy can fail randomized non-domination, ruling out bases of any cardinality for failure of Borel boundedness or non-domination under continuous classwise injective homomorphisms.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Diagonal Obstructions & Failure of Bases for Non-Borel-Boundedness",
       "verification_record": {
         "audit_requested": [
@@ -5516,7 +5642,7 @@
             },
             {
               "auditor_manuscript": "ms_amenability_audit_3",
-              "verdict": "V3: Slutsky Thms 1.1\u20131.2 correct as stated; direct finite-partition proof supplied"
+              "verdict": "V3: Slutsky Thms 1.1–1.2 correct as stated; direct finite-partition proof supplied"
             }
           ],
           "drops_dependencies": [
@@ -5553,8 +5679,8 @@
         }
       ],
       "statement": "Elementary proof that Borel amenability, measure hyperfiniteness, and finite Borel approximation modulo density-zero exceptional sets (even along any countable family of subsequences) are equivalent.",
-      "status": "proved",
-      "strength_tier": 1,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Elementary Equivalence: Amenability <=> Measure Hyperfiniteness <=> Density-1",
       "verification_record": {
         "audit_requested": [],
@@ -5627,8 +5753,8 @@
         }
       ],
       "statement": "For the generalized Bernoulli action of Thompson's group $F$, the overlap operator associated with a countable-to-1 Borel map from a free nonsingular $\\mathbb{F}_2$-action satisfies $\\|K_p\\| \\le \\sqrt{\\|\\lambda(p)\\|}$, supplying a quantitative obstruction underlying negative countable-to-1 homomorphism results.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Quantitative Free-Group Overlap Inequality ($\\|K_p\\| \\le \\sqrt{\\|\\lambda(p)\\|}$)"
     },
     {
@@ -5660,20 +5786,27 @@
           "verification": "ai_unverified"
         },
         {
-          "audits": [],
+          "audits": [
+            {
+              "auditor": "AI systems",
+              "verdict": "The original inner model theory proof was audited repeatedly by AI. The author has not checked it in detail."
+            }
+          ],
           "drops_dependencies": [],
           "location": "Theorem 1 (earlier Oct 19 higher-sharp / local-companion proof under Det(Sigma^1_{2n+1}))",
           "manuscript_id": "ms_even_projective_g0_oct",
           "techniques": [
             "tech_uniform_tree_ops"
           ],
-          "verification": "ai_unverified"
+          "verification": "ai_audited"
         }
       ],
       "statement": "Under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+2}$ digraph on a Polish space admits either a $\\Delta(\\Sigma^*_n(\\Pi^1_1))$ prewellordering $\\delta^1_{2n+1}$-coloring (via the club quantifier on $[\\delta^1_{2n+1}]^{\\aleph_0}$) or a continuous homomorphism from $\\mathbb{G}_0$; under $\\mathrm{Det}({<}\\omega^2\\text{-}\\boldsymbol{\\Pi}^1_{2n+1})$, the coloring is $\\Delta(\\Game((\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_{2n+1}))$, hence $\\boldsymbol{\\Delta}^1_{2n+3}$ and $\\aleph_0$-universally Baire, making the alternatives mutually exclusive.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 3,
-      "title": "The $\\mathbb{G}_0$ Dichotomy at Even Projective Levels ($\\boldsymbol{\\Sigma}^1_{2n+2}$)"
+      "title": "The $\\mathbb{G}_0$ Dichotomy at Even Projective Levels ($\\boldsymbol{\\Sigma}^1_{2n+2}$)",
+      "headline": "g0",
+      "importance": 2
     },
     {
       "axioms": "ZF+DC",
@@ -5700,7 +5833,7 @@
         }
       ],
       "statement": "For any boldface inductive-like pointclass $\\Gamma$ with the scale property, every $\\Delta_\\Gamma$ digraph on a Polish space admits either a $\\Delta_\\Gamma$ prewellordering coloring or a continuous homomorphism from $\\mathbb{G}_0$, proved by admissible recursion inside the global companion.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Inductive-Like $\\mathbb{G}_0$ Dichotomy via Global Companion"
     },
@@ -5733,18 +5866,25 @@
           "verification": "ai_unverified"
         },
         {
-          "audits": [],
+          "audits": [
+            {
+              "auditor": "AI systems",
+              "verdict": "The original inner model theory proof was audited repeatedly by AI. The author has not checked it in detail."
+            }
+          ],
           "drops_dependencies": [],
           "location": "Theorem 1 (earlier Oct 14 higher-sharp / local-companion proof)",
           "manuscript_id": "ms_projective_g0_oct",
           "techniques": [],
-          "verification": "ai_unverified"
+          "verification": "ai_audited"
         }
       ],
       "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+1}$ digraph on a Polish space admits either a $\\boldsymbol{\\Delta}^1_{2n+1}$ prewellordering coloring or a continuous homomorphism from $G_0$ (mutually exclusive), with elementary integer-game proofs of Kechris-Martin ordinal quantifier closure, $\\boldsymbol{\\Delta}^1_{2n+1}$-coded Souslin representations, and cofinality characterizations below $\\delta^1_{2n+1}$.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 3,
-      "title": "The $G_0$ Dichotomy at Odd Projective Levels ($\\boldsymbol{\\Sigma}^1_{2n+1}$)"
+      "title": "The $G_0$ Dichotomy at Odd Projective Levels ($\\boldsymbol{\\Sigma}^1_{2n+1}$)",
+      "headline": "g0",
+      "importance": 2
     },
     {
       "axioms": "ZFC",
@@ -5783,7 +5923,7 @@
       ],
       "statement": "Proves Hales-Jewett with prescribed rational variable density for finite group actions and deduces the Homogeneous Dual Ramsey Theorem (whenever $k \\mid m$, plus prescribed rational class proportions), showing the ground set size cannot always be a power of two; fully formalized in Lean.",
       "status": "proved",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Homogeneous Dual Ramsey Theorem via Prescribed-Density Hales-Jewett (Lean)"
     },
     {
@@ -5811,9 +5951,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "In ZFC, the global closure assertions $P \\subseteq H$ (every CBER with a hyperfinite-to-one Borel homomorphism to $E_0$ is hyperfinite), $Q \\subseteq H$ (every CBER with a hyperfinite-to-one invariant Borel map to equality is hyperfinite), and uniformization of Borel families of hyperfinite restrictions ($(\\Delta_{\\omega^\\omega}\\times E)\\restriction B$ hyperfinite whenever every $E\\restriction B_s$ is) are equivalent\u2014and each implies the Increasing Union Conjecture.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "In ZFC, the global closure assertions $P \\subseteq H$ (every CBER with a hyperfinite-to-one Borel homomorphism to $E_0$ is hyperfinite), $Q \\subseteq H$ (every CBER with a hyperfinite-to-one invariant Borel map to equality is hyperfinite), and uniformization of Borel families of hyperfinite restrictions ($(\\Delta_{\\omega^\\omega}\\times E)\\restriction B$ hyperfinite whenever every $E\\restriction B_s$ is) are equivalent—and each implies the Increasing Union Conjecture.",
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Equivalence of Hyperfinite-Fiber Closure Problems ($P\\subseteq H \\iff Q\\subseteq H$)",
       "verification_record": {
         "audit_requested": [],
@@ -5851,9 +5991,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "If $E$ is a nonhyperfinite increasing union of hyperfinite Borel equivalence relations, then there is a Borel family of hyperfinite restrictions of this same $E$ admitting no jointly Borel sequence of finite exhaustions\u2014localizing failure of uniformization inside the counterexample itself.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "If $E$ is a nonhyperfinite increasing union of hyperfinite Borel equivalence relations, then there is a Borel family of hyperfinite restrictions of this same $E$ admitting no jointly Borel sequence of finite exhaustions—localizing failure of uniformization inside the counterexample itself.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Local Failure of Uniform Finite Exhaustion Inside Increasing Unions",
       "verification_record": {
         "audit_requested": [],
@@ -5892,8 +6032,8 @@
         }
       ],
       "statement": "If $E$ is nonamenable and $h: E \\to E_0$ is a Borel homomorphism, then some point fiber $E \\restriction h^{-1}(y)$ is nonamenable; in particular $P(E) \\Rightarrow A(E)$, establishing the negative side of a potential hyperfinite-to-one von Neumann dichotomy.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Reflection of Nonamenability to Individual Point Fibers ($P \\Rightarrow A$)",
       "verification_record": {
         "audit_requested": [],
@@ -5932,8 +6072,8 @@
         }
       ],
       "statement": "For treeable CBERs, the hyperfinite-to-one von Neumann dichotomy is equivalent to compact reflection for $P$ (whenever $E$ fails $P$, some compact restriction in an appropriate Polish presentation also fails $P$); for arbitrary CBERs, it is equivalent to compact reflection plus hyper-$u$-amenability $\\Rightarrow P$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Compact Reflection Reduction of the Hyperfinite-to-One Dichotomy",
       "verification_record": {
         "audit_requested": [],
@@ -5973,9 +6113,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "For amenable treeable CBERs (and likewise for $W_2$, finite-width, or increasing-union-of-hyperfinite classes), either every relation in the class satisfies $Q$, or $Q$ is uniformly $\\boldsymbol{\\Pi}^1_2$-hard in Borel families from that class\u2014so any $\\boldsymbol{\\Sigma}^1_2$ upper bound for $Q$ would prove $Q$ holds universally on the class.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "For amenable treeable CBERs (and likewise for $W_2$, finite-width, or increasing-union-of-hyperfinite classes), either every relation in the class satisfies $Q$, or $Q$ is uniformly $\\boldsymbol{\\Pi}^1_2$-hard in Borel families from that class—so any $\\boldsymbol{\\Sigma}^1_2$ upper bound for $Q$ would prove $Q$ holds universally on the class.",
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Universal Validity or $\\boldsymbol{\\Pi}^1_2$-Hardness Dichotomy for $Q$",
       "verification_record": {
         "audit_requested": [],
@@ -6013,9 +6153,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "General complexity amplification lemma: if $E$ fails $Q$ and admits a Borel family $U_u$ of hyperfinite restrictions with $K_\\sigma$ non-membership sections, then every $\\boldsymbol{\\Pi}^1_2$ set $A$ reduces via an Arsenin\u2013Kunugui Borel family $B_{p,s}$ of invariant subsets (all hyperfinite for $p\\in A$, some equal to $X$ for $p\\notin A$).",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "General complexity amplification lemma: if $E$ fails $Q$ and admits a Borel family $U_u$ of hyperfinite restrictions with $K_\\sigma$ non-membership sections, then every $\\boldsymbol{\\Pi}^1_2$ set $A$ reduces via an Arsenin–Kunugui Borel family $B_{p,s}$ of invariant subsets (all hyperfinite for $p\\in A$, some equal to $X$ for $p\\notin A$).",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Parametrized $\\boldsymbol{\\Pi}^1_2$-Hardness Amplification Lemma",
       "verification_record": {
         "audit_requested": [],
@@ -6054,8 +6194,8 @@
         }
       ],
       "statement": "Exactly one holds: either $E$ satisfies $Q$, or in every appropriate Polish presentation making a generating action continuous there is a nonempty invariant $G_\\delta$ orbit-closure fiber $Y$ on which every orbit is dense and $E\\restriction Y$ is nonhyperfinite.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Orbit-Closure Topological Dichotomy for $Q(E)$",
       "verification_record": {
         "audit_requested": [],
@@ -6094,8 +6234,8 @@
         }
       ],
       "statement": "If an amenable treeable CBER fails $Q$, then in every sufficiently fine presentation there is an invariant subspace $Y \\cong \\omega^\\omega$ with every orbit dense and every nonempty relatively open subset nonhyperfinite, yet every compact and $\\sigma$-compact subset hyperfinite.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Baire-Space Localization of Potential Obstructions to $Q$",
       "verification_record": {
         "audit_requested": [],
@@ -6133,9 +6273,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "On the Baire-space obstruction $Y$ of HF08, constructs a continuous $d: Y \\to \\omega^\\omega$ whose image is dominating on every nonempty relatively open subset even after removing any Borel hyperfinite restriction\u2014while the invariant eventual-domination sets $Y_u$ can remain meager, explaining compatibility with generic hyperfiniteness.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "On the Baire-space obstruction $Y$ of HF08, constructs a continuous $d: Y \\to \\omega^\\omega$ whose image is dominating on every nonempty relatively open subset even after removing any Borel hyperfinite restriction—while the invariant eventual-domination sets $Y_u$ can remain meager, explaining compatibility with generic hyperfiniteness.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Pervasive Continuous Domination Compatible with Generic Hyperfiniteness",
       "verification_record": {
         "audit_requested": [],
@@ -6174,8 +6314,8 @@
         }
       ],
       "statement": "If the invariant quotient Boolean algebra $\\mathbb{C}_E \\subseteq \\operatorname{Bor}(X)/\\mathcal{H}_E$ modulo hyperfinite restrictions has only two elements ($\\mathbb{C}_E = 2$), then $E$ is an immediate successor of $E_0$ under Borel reducibility.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Two-Element Invariant Quotient Criterion ($\\mathbb{C}_E = 2 \\Rightarrow E_0$-Successor)",
       "verification_record": {
         "audit_requested": [
@@ -6217,8 +6357,8 @@
         }
       ],
       "statement": "For any $\\mathbb{C}_E = 2$ relation and diffuse Borel homomorphism $f: E \\to F$ (every class preimage $E\\restriction A_z$ hyperfinite), the quotient algebra $\\mathbb{D}_f$ either collapses $\\omega_1$ or is ccc; in the ccc case, if $K = E\\cap\\ker f$ is nonhyperfinite then forcing with $\\mathbb{D}_f$ produces a generic $E_0 <_B E\\restriction A_{\\dot z} <_B E$, destroying successorhood.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Forcing Alternative for Diffuse Homomorphisms from Successors",
       "verification_record": {
         "audit_requested": [
@@ -6256,8 +6396,8 @@
         }
       ],
       "statement": "If $\\mathbb{C}_E = 2$ and forcing with $\\mathbb{B}_E = \\operatorname{Bor}(X)/\\mathcal{H}_E$ preserves both $\\omega_1$ and immediate successorhood of $E$, then every diffuse Borel homomorphism from $E$ to a CBER has hyperfinite kernel.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Hyperfinite Kernels of Forcing-Absolute Successors",
       "verification_record": {
         "audit_requested": [
@@ -6299,8 +6439,8 @@
         }
       ],
       "statement": "If $f: E \\to F$ is a Borel homomorphism into a hyperfinite relation with hyperfinite kernel $E\\cap\\ker f$, then $E$ is an increasing union of hyperfinite relations and admits a Borel classwise linear order embeddable into the lexicographic order on $\\mathbb{Z}\\times\\mathbb{Z}$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Lexicographic $\\mathbb{Z}\\times\\mathbb{Z}$ Orderability from Hyperfinite Kernels",
       "verification_record": {
         "audit_requested": [
@@ -6341,8 +6481,8 @@
         }
       ],
       "statement": "If $E$ is nonhyperfinite and either an increasing union of hyperfinite relations or amenable but not hyper-$u$-amenable, then $E^* = \\Delta_{2^\\omega}\\times E$ is not an immediate successor of $E_0$; hence if $E$ is a successor, $E <_B E^*$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Strict Degree Growth Under Continuum Disjoint Copies ($E <_B E^*$)",
       "verification_record": {
         "audit_requested": [
@@ -6384,8 +6524,8 @@
         }
       ],
       "statement": "If $E^* \\not\\le_B E$ and $f: E \\to F$ is a Borel homomorphism coded by $a$, then in every forcing extension $E \\le_B E\\restriction A_z \\Rightarrow z \\in L[a]$; hence at most $\\aleph_1$ parameters (countably many if $\\omega_1^{L[a]} < \\omega_1$) yield nonhyperfinite class preimages for a successor, and any new nonhyperfinite preimage in an extension gives a strict intermediate degree.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Constructibility Bounds on Positive Fibers ($E \\le_B E\\restriction A_z \\Rightarrow z \\in L[a]$)",
       "verification_record": {
         "audit_requested": [
@@ -6431,8 +6571,8 @@
         }
       ],
       "statement": "The set of codes of hypersmooth Borel equivalence relations is $\\boldsymbol{\\Sigma}^1_2$-complete (hence not $\\boldsymbol{\\Pi}^1_1$ and not effective), proved by combining Lupini's $E_0(E_0, T)$ with the Frisch-Shinko-Vidnyanszky criterion via a uniformity theorem (Theorem G) for level processes with externally supplied resets.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Hypersmoothness Is $\\boldsymbol{\\Sigma}^1_2$-Complete"
     },
     {
@@ -6461,7 +6601,7 @@
       ],
       "statement": "Observed corollary of Grebik's unconditional anti-basis theorem: if every non-hyperfinite $E' \\le_B E$ strictly bounds a non-amenable $E'' <_B E'$, then for ANY class $\\mathcal{E}$ sitting between the hyperfinites and Borel amenables, the minimal non-$\\mathcal{E}$ relations fail to form a $\\le_B$-basis for the non-$\\mathcal{E}$ relations.",
       "status": "claimed",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "No Minimal Basis for Any Class $\\mathcal{E}$ Between Hyperfinite and Amenable"
     },
     {
@@ -6493,8 +6633,8 @@
           "verification": "email_claim"
         }
       ],
-      "statement": "Continuum-many Borel $E_0$-successors have a single non-hyperfinite measure class containing no $\\sigma$-finite invariant measure\u2014refuting invariant-measure hyperfiniteness $\\Rightarrow$ measure hyperfiniteness and yielding an elementary refutation of the Borel-reducibility von Neumann basis conjecture without invoking non-amenability of Thompson's group $F$.",
-      "status": "proved",
+      "statement": "Continuum-many Borel $E_0$-successors have a single non-hyperfinite measure class containing no $\\sigma$-finite invariant measure—refuting invariant-measure hyperfiniteness $\\Rightarrow$ measure hyperfiniteness and yielding an elementary refutation of the Borel-reducibility von Neumann basis conjecture without invoking non-amenability of Thompson's group $F$.",
+      "status": "claimed",
       "strength_tier": 2,
       "title": "Invariant-Measure Hyperfiniteness $\\neq$ Measure Hyperfiniteness & Thompson-Free Borel vN Refutation"
     },
@@ -6526,7 +6666,7 @@
       ],
       "statement": "The nonamenable $\\mathrm{II}_1$ factor $L(F)$ of Thompson's group $F$ contains no copy of $L(\\mathbb{F}_2)$; a generalized Bernoulli action of $F$ yields an ergodic pmp nonamenable CBER whose positive restrictions contain no free pmp $\\mathbb{F}_2$ orbit relation, refuting Problems 8.50 and 8.51.",
       "status": "proved",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Jiang-Wu: Thompson's Group $L(F)$ & Dynamic von Neumann-Day"
     },
     {
@@ -6561,8 +6701,8 @@
         }
       ],
       "statement": "Constructs a non-measure-hyperfinite CBER into which no free pmp $\\mathbb{F}_2$-action by Lipschitz homeomorphisms of the standard binary Cantor space admits a measure-hyperfinite-to-1 Borel homomorphism, even after restriction to an invariant conull set.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Failure of Lipschitz Cantor-Action Bases (Even with Measure-Hyperfinite Fibers)",
       "verification_record": {
         "audit_requested": [],
@@ -6623,8 +6763,8 @@
         }
       ],
       "statement": "Dynamical lossless expansion for an isometric pmp action on a Polish metric space forces $\\mathrm{asdim}_B \\le 1$ and Borel hyperfiniteness on every null Borel restriction, upgrading Grebik-Lutz to Borel successors of $E_0$.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Lossless Expansion => Borel Hyperfiniteness on Null Sets",
       "verification_record": {
         "audit_requested": [],
@@ -6668,7 +6808,7 @@
       ],
       "statement": "A fully supported, measure-preserving, essentially free, isometric dynamical lossless-expanding action of $\\mathbb{F}_d$ ($d \\ge 2$) on a compact metric space generates a finite disjoint union of direct successors of $E_0$ under measure reducibility.",
       "status": "proved",
-      "strength_tier": 1,
+      "strength_tier": 2,
       "title": "Lossless Expansion => Measure-Reducibility Successor of $E_0$"
     },
     {
@@ -6698,10 +6838,14 @@
           "verification": "human_checked"
         }
       ],
-      "statement": "Constructs a continuous open surjection $T: 2^{\\mathbb{N}} \\to 2^{\\mathbb{N}}$ preserving $E_0$ and fair Bernoulli measure (conjugate to a one-sided full shift on a Cantor alphabet) such that $H_r = (T^r \\times T^r)^{-1}(E_0)$ are strictly increasing, $F_\\sigma$, and continuously bireducible with $E_0$, yet their union $E_0(E_0, T)$ (and $E_t(E_0, T)$) is $F_\\sigma$ and not hypersmooth\u2014refuting Kechris-Louveau (1997, Problem 1.2) and Kechris Problem 7.39 (hypersmooth part).",
+      "statement": "Constructs a continuous open surjection $T: 2^{\\mathbb{N}} \\to 2^{\\mathbb{N}}$ preserving $E_0$ and fair Bernoulli measure (conjugate to a one-sided full shift on a Cantor alphabet) such that $H_r = (T^r \\times T^r)^{-1}(E_0)$ are strictly increasing, $F_\\sigma$, and continuously bireducible with $E_0$, yet their union $E_0(E_0, T)$ (and $E_t(E_0, T)$) is $F_\\sigma$ and not hypersmooth—refuting Kechris-Louveau (1997, Problem 1.2) and Kechris Problem 7.39 (hypersmooth part).",
       "status": "proved",
       "strength_tier": 3,
-      "title": "Lupini: Non-Hypersmooth Increasing Union of Hypersmooth Relations"
+      "title": "Lupini: Non-Hypersmooth Increasing Union of Hypersmooth Relations",
+      "headline": "hypersmooth",
+      "short_title": "Hyperhypersmooth is not hypersmooth",
+      "summary": "A relation is hypersmooth if it is an increasing union of countably many smooth ones. An increasing union of hypersmooth relations need not be hypersmooth. The same question for hyperfinite relations is still open.",
+      "importance": 3
     },
     {
       "axioms": "ZFC",
@@ -6733,9 +6877,17 @@
         }
       ],
       "statement": "Unconditional construction of a free $\\mathbb{F}_\\infty$ (and $\\mathbb{F}_2$) action strictly above $E_0$ whose every non-hyperfinite invariant restriction has a strictly smaller non-hyperfinite restriction in both $\\le_B$ and $\\le_m$, refuting a Borel successor basis unconditionally.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 3,
-      "title": "Unconditional Failure of a Borel Successor Basis"
+      "title": "Unconditional Failure of a Borel Successor Basis",
+      "headline": "no_basis",
+      "short_title": "The successors are not a basis",
+      "summary": "Some relations above $E_0$ have no successor of $E_0$ at or below them. So the successors, although there are continuum-many, do not account for every way of failing to be hyperfinite.",
+      "importance": 3,
+      "human_check": {
+        "state": "in_progress",
+        "note": "A group has started checking this result. No one yet claims a full verification."
+      }
     },
     {
       "axioms": "ZFC",
@@ -6753,7 +6905,7 @@
           "audits": [
             {
               "auditor_manuscript": "ms_successor_basis_audit",
-              "verdict": "V3: correct in ZFC with SU03\u2013SU04 spectral details supplied; leaves open measure-hyperfinite non-hyperfinite Borel successors"
+              "verdict": "V3: correct in ZFC with SU03–SU04 spectral details supplied; leaves open measure-hyperfinite non-hyperfinite Borel successors"
             }
           ],
           "drops_dependencies": [
@@ -6782,7 +6934,7 @@
         }
       ],
       "statement": "Constructs a projectively separable treeable CBER with no non-atomic strongly ergodic quasi-invariant measure, ruling out minimal non-measure-hyperfinite CBERs forming a basis under any quasi-order from $\\le_B$ to countable-to-1 $\\le_m$.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 3,
       "title": "Projective Separability & Failure of Measure-Successor Bases",
       "verification_record": {
@@ -6799,6 +6951,12 @@
         ],
         "status": "V3",
         "verdict": "correct_with_substantive_proof_details_supplied"
+      },
+      "headline": "no_basis",
+      "importance": 3,
+      "human_check": {
+        "state": "in_progress",
+        "note": "A group has started checking this result. No one yet claims a full verification."
       }
     },
     {
@@ -6828,8 +6986,8 @@
         }
       ],
       "statement": "Generalized $\\mathbb{F}_\\infty$ Bernoulli shift producing a treeable Borel & measure successor of $E_0$ with continuum-many pairwise singular witnesses and no SMC measure successor below it.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Non-SMC Treeable Successor with Continuum Witness Classes"
     },
     {
@@ -6856,8 +7014,8 @@
         }
       ],
       "statement": "The Bernoulli shift of an infinite word-hyperbolic group with Kazhdan's property (T) restricts on a conull set to a nontreeable SMC Borel successor of $E_0$, using finite $\\mathrm{asdim}_B$ of u-amenable $\\delta$-hyperbolic graphs.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Nontreeable SMC Borel Successor (Hyperbolic Property (T))"
     },
     {
@@ -6888,8 +7046,8 @@
         }
       ],
       "statement": "Every nonhyperfinite measure-hyperfinite CBER is Borel bireducible with a restriction to an invariant null set for each prescribed probability measure (without needing any successor hypothesis).",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Null-Set Self-Reproduction of Nonhyperfinite Measure-Hyperfinite CBERs"
     },
     {
@@ -6919,8 +7077,8 @@
         }
       ],
       "statement": "Characterizes $\\sigma\\mathcal{W}$ via shrinking failure-interval bounds $w_d(D_b(A)) \\to 0$ on ordered lotteries, lifts finite width across discrete linear quotients under finite-palette condition $(P)$, and isolates a width-2 synchronization test.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Ordered Lotteries, $\\sigma\\mathcal{W}$ Characterization & Discrete Quotients"
     },
     {
@@ -6952,8 +7110,8 @@
         }
       ],
       "statement": "In $\\mathrm{ZF}+\\mathrm{DC}$, for very uniformly analytic families $F$ (equivalence relations) and $(G_i)_{i\\in\\omega}$ (digraphs) on $P\\times X$ ($P=\\omega_1^\\omega$), either there are countably many very uniformly bi-analytic $F_\\sigma$-invariant sets $D_j$ and a cover $B_m$ with indices $i_m$ preventing $(G_{i_m})_\\sigma$-edges on $D_j$-fibers, or at some $\\sigma$ a continuous $\\pi:2^\\omega\\to X$ sends $\\mathbb{H}_0$ into $F_\\sigma$ and every $\\mathbb{G}_0^i$ into $(G_i)_\\sigma$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Uniform Sequential Local Coloring Dichotomy",
       "verification_record": {
         "audit_requested": [],
@@ -6997,8 +7155,8 @@
         }
       ],
       "statement": "Under analytic determinacy, for a dual-$(\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_1$ equivalence relation $E$ not continuously embedding $\\mathbb{E}_0$, either $E$ admits a $\\boldsymbol{\\Delta}^1_3$, $\\aleph_0$-universally Baire classification by marked countable wellorders, or at some limit $\\delta>\\omega$ a single continuous $\\pi:2^\\omega\\to L_\\delta$ inside one $E$-class and one $f_\\delta$-fiber sends $\\mathbb{H}_0$ into $K^-_\\delta$ and every $\\mathbb{G}_0^i$ into $G_{\\delta,i}$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Single Continuous Obstruction for Rejected Entries",
       "verification_record": {
         "audit_requested": [],
@@ -7042,8 +7200,8 @@
         }
       ],
       "statement": "When $\\mathbb{E}_0$ does not continuously embed into $E$, either there are very uniformly bi-analytic $K^-_\\delta$-invariant separators for the bounded-intersection conflict relation $Y_\\delta$ (enabling enlarged tables with joint reflection), or at an active $\\delta$ continuous maps $a,b:2^\\omega\\to X$ into one $E$-class satisfy $(a(c),b(c))\\in Y_\\delta$ and $c\\mathrel{\\mathbb{G}_0}d \\Rightarrow a(c)\\mathrel{K^-_\\delta}b(d)$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Uniform Separation of Joint-Reflection Conflicts",
       "verification_record": {
         "audit_requested": [],
@@ -7084,8 +7242,8 @@
         }
       ],
       "statement": "A countable family of uniformly analytic tests on ordinal-indexed classification tables (allowing arbitrary finite ordinal arguments) can be assembled into an additional table and reflected simultaneously with the original table while preserving the insertion property.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Reflection of an Entire Countable Language",
       "verification_record": {
         "audit_requested": [],
@@ -7124,8 +7282,8 @@
         }
       ],
       "statement": "Counterexample on $X=\\mathrm{LO}\\times 2^\\omega$ with $E=\\Delta_X\\cup C^2$ and epsilon-number club $D=\\{\\gamma<\\omega_1:\\omega^\\gamma=\\gamma\\}$: valid tables can have relatively closed, cofinal agreement sets of order type $\\delta$ while exhibiting the PH03 two-map obstruction, refuting that closed cofinal agreement automatically implies joint reflection.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Failure of Joint Reflection Despite Closed Cofinal Agreement",
       "verification_record": {
         "audit_requested": [],
@@ -7163,8 +7321,8 @@
         }
       ],
       "statement": "On a club of countable limit ordinals $\\delta$, joint reflection forces $(\\forall j<n\\;\\rho_j(x,y)<\\delta)\\Rightarrow \\rho_n(x,y)<\\delta$ for every odd $n$, separating rejected-entry rank control from accepted-entry (even-index) rank control.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Reduction of Rank Control to Accepted Entries",
       "verification_record": {
         "audit_requested": [],
@@ -7206,7 +7364,7 @@
         }
       ],
       "statement": "In $\\mathrm{ZF}+\\mathrm{DC}$ with analytic determinacy, for any equivalence relation $E$ given by a $\\boldsymbol{\\Delta}^1_2$ pullback of a nested first-entry relation $R=(B\\setminus\\bigcup_n A_n)\\cup\\bigcup_n[(A_n\\setminus\\bigcup_{k<n}A_k)\\cap D_n]$ ($A_n$ analytic, $D_n\\in\\mathcal{D}$, $B$ coanalytic), either $E$ admits a $\\boldsymbol{\\Delta}^1_3$, $\\aleph_0$-universally Baire classification by marked countable wellorders, or $\\mathbb{E}_0$ continuously embeds into $E$. Covers $\\omega\\text{-}\\boldsymbol{\\Pi}^1_1$, its dual, and $(\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_1$ unconditionally.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 3,
       "title": "Ulm-Type Dichotomy at the First Limit of the Difference Hierarchy",
       "verification_record": {
@@ -7221,6 +7379,14 @@
         ],
         "status": "V1",
         "verdict": "audited_revision_located"
+      },
+      "headline": "ulm",
+      "short_title": "Ulm-type dichotomy",
+      "summary": "Assuming analytic determinacy, certain equivalence relations beyond the analytic and coanalytic ones satisfy a sharp alternative: either their classes can be classified by countable well-ordered invariants, in the spirit of Ulm's theorem, or $\\mathbb{E}_0$ embeds continuously.",
+      "importance": 2,
+      "human_check": {
+        "state": "planned",
+        "note": "The author plans to check this proof next."
       }
     },
     {
@@ -7250,8 +7416,8 @@
         }
       ],
       "statement": "Generalizes PH07 from $\\omega$ to any nonzero countable ordinal length $\\tau$, provided that for every nonzero limit ordinal $\\lambda<\\tau$ the cumulative entry relation $C_\\lambda=\\bigcup_{i<\\lambda}A_i$ has Borel vertical sections (with no condition at the terminal ordinal $\\tau$).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Transfinite Extension Through Borel-Section Limits",
       "verification_record": {
         "audit_requested": [],
@@ -7294,8 +7460,8 @@
         }
       ],
       "statement": "For first-entry equivalence relations (and $\\boldsymbol{\\Delta}^1_2$ pullbacks) of length $\\tau$, the Ulm-type dichotomy holds if for every $x$ and nonzero limit $\\lambda<\\tau$, either $(C_\\lambda)_x$ is Borel or every $(A_j)_x$ ($\\lambda\\le j<\\tau$) is Borel (choice may depend on $x$). For dual-$(\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_1$, it suffices that for each $x$ at least one of $(C_\\omega)_x$ or $(A_\\omega)_x$ is Borel.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Mixed Borel-Section Ulm-Type Dichotomy",
       "verification_record": {
         "audit_requested": [],
@@ -7335,9 +7501,9 @@
           "verification": "ai_audited"
         }
       ],
-      "statement": "Exhibits valid separating tables and closed representations where no individual finite entry test has a fixed high root, yet their union and the final analytic test have high roots at the empty condition and comeagerly $y\\not\\mathrel{E}x$ with $\\rho_\\omega(x,y)\\ge\\theta$ on a club\u2014obstructing distributing rank highness over countable unions.",
-      "status": "proved",
-      "strength_tier": 2,
+      "statement": "Exhibits valid separating tables and closed representations where no individual finite entry test has a fixed high root, yet their union and the final analytic test have high roots at the empty condition and comeagerly $y\\not\\mathrel{E}x$ with $\\rho_\\omega(x,y)\\ge\\theta$ on a club—obstructing distributing rank highness over countable unions.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Failure of Rank Highness to Distribute Over Countable Unions",
       "verification_record": {
         "audit_requested": [],
@@ -7380,8 +7546,8 @@
         }
       ],
       "statement": "For dual-$(\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_1$, the Ulm-type dichotomy holds if each class $C$ has $x\\in C$, $\\vec z\\in C^\\omega$, and $K<\\omega$ such that for all odd $n=2k+1$ ($k\\ge K$) and arbitrarily large $\\nu<\\omega_1$, an analytic $U$ separates $M(\\vec z)\\cap D_{x,n,\\nu}$ from $(B_n)_x\\cap D_{x,n,\\nu}$ (using countably many class representatives without uniformity).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Classification by Separation Using Countably Many Class Representatives",
       "verification_record": {
         "audit_requested": [],
@@ -7421,8 +7587,8 @@
         }
       ],
       "statement": "Strengthens PH11: when $\\mathbb{E}_0$ does not continuously embed into $E$, the class-separation hypothesis need only hold after restricting $M(\\vec z)$ to a single ordinal-table fiber $\\{y:f_\\delta(y)=t_\\delta(x)\\land H_\\delta(t_\\delta(x),y)\\}$ at stationarily many stages $\\delta$ (with $\\vec z, K$ depending on $\\delta$).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Localized Separation at Stationarily Many Ordinal Stages",
       "verification_record": {
         "audit_requested": [],
@@ -7462,9 +7628,9 @@
           "verification": "ai_audited"
         }
       ],
-      "statement": "Constructs valid separating tables where a condition $q$ with $k$ distinct ordinary row ordinals has least attainable rejected index exactly $m(q)=2k+1$, defeating local separation at every $2\\ell+1\\ge 2k+1$\u2014showing finitely many ordinary rows push rejected indices up without eliminating them (eliminated in this example by a cofinal-agreement row requirement).",
-      "status": "proved",
-      "strength_tier": 2,
+      "statement": "Constructs valid separating tables where a condition $q$ with $k$ distinct ordinary row ordinals has least attainable rejected index exactly $m(q)=2k+1$, defeating local separation at every $2\\ell+1\\ge 2k+1$—showing finitely many ordinary rows push rejected indices up without eliminating them (eliminated in this example by a cofinal-agreement row requirement).",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Exact Growth of the Least Attainable Rejected Index ($m(q)=2k+1$)",
       "verification_record": {
         "audit_requested": [],
@@ -7509,8 +7675,8 @@
         }
       ],
       "statement": "Strengthens PH06 using two ordinary rows to eliminate the separate accepted-entry rank hypothesis: if $\\mathbb{E}_0$ does not continuously embed into $E$ and each class has a representative $x$ and cutoff $l<\\omega$ avoiding first-rank-reaching-$\\delta$ conflicts $D_{\\delta,k}(x,y)$ for all $k\\ge l$ on a club of $\\delta$, then the $\\boldsymbol{\\Delta}^1_3$, $\\aleph_0$-universally Baire classification exists.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Tail Rank Control Suffices for Classification",
       "verification_record": {
         "audit_requested": [],
@@ -7553,8 +7719,8 @@
         }
       ],
       "statement": "For very uniformly analytic equivalence relations $F_\\sigma$ and conflict families $Y_{\\sigma,k}\\subseteq X^2\\setminus F_\\sigma$, either countably many very uniformly bi-analytic $F_\\sigma$-invariant sets eventually separate $(x,y)\\in Y_{\\sigma,k}$ for $k\\ge l(\\sigma,x)$, or at some $\\sigma$ continuous maps $a,b_i:2^\\omega\\to X$ satisfy $\\exists k\\ge i\\;(a(c),b_i(c))\\in Y_{\\sigma,k}$ and $c\\mathrel{\\mathbb{G}_0^i}e\\Rightarrow a(c)\\mathrel{F_\\sigma}b_i(e)$ (inside one $E$-class under AD if $\\mathbb{E}_0\\not\\sqsubseteq_c E$).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Sequential Uniform Separation Dichotomy",
       "verification_record": {
         "audit_requested": [],
@@ -7596,8 +7762,8 @@
         }
       ],
       "statement": "Either the Ulm-type classification holds or at some limit $\\delta>\\omega$ continuous maps $a,b_i:2^\\omega\\to X$ inside a single $E$-class realize the PH15 sequential obstruction for rejected-entry conflicts with $b_i\\to a$ uniformly and eventual agreement $f_\\beta(b_i(c))=f_\\beta(a(c))$ for every $\\beta\\in Z_\\delta(a(c))$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Uniformly Convergent Sequential Continuous Obstruction",
       "verification_record": {
         "audit_requested": [],
@@ -7635,9 +7801,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Constructs valid table systems for an easily classifiable equivalence relation (using arrays of binary sequences where $b_i$ complements row $i$ of $a$) that nevertheless exhibit the PH16 sequential obstruction on a club of stages\u2014separating presentation-dependent obstructions from intrinsic unclassifiability.",
-      "status": "proved",
-      "strength_tier": 2,
+      "statement": "Constructs valid table systems for an easily classifiable equivalence relation (using arrays of binary sequences where $b_i$ complements row $i$ of $a$) that nevertheless exhibit the PH16 sequential obstruction on a club of stages—separating presentation-dependent obstructions from intrinsic unclassifiability.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Presentation-Dependent Sequential Obstructions in Classifiable Relations",
       "verification_record": {
         "audit_requested": [],
@@ -7676,9 +7842,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Constructs valid dual-$(\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_1$ presentations where, on a club of limit stages $\\delta$, a compact set $C\\subseteq L^0_\\delta$ inside one $E$-class and one $f_\\delta$-fiber has $K^-_\\delta\\restriction C \\cong \\mathbb{E}_0$, admits a continuous map sending $\\mathbb{G}_0^i\\to G_{\\delta,i}$ and $\\mathbb{H}_0\\to K^-_\\delta$, and has no nonempty relatively open subset covered by countably many relative Borel $G_{\\delta,i}$-independent sets\u2014yet $E$ admits a $\\boldsymbol{\\Delta}^1_2$ real invariant with $\\aleph_0$-universally Baire bit tests.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "Constructs valid dual-$(\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_1$ presentations where, on a club of limit stages $\\delta$, a compact set $C\\subseteq L^0_\\delta$ inside one $E$-class and one $f_\\delta$-fiber has $K^-_\\delta\\restriction C \\cong \\mathbb{E}_0$, admits a continuous map sending $\\mathbb{G}_0^i\\to G_{\\delta,i}$ and $\\mathbb{H}_0\\to K^-_\\delta$, and has no nonempty relatively open subset covered by countably many relative Borel $G_{\\delta,i}$-independent sets—yet $E$ admits a $\\boldsymbol{\\Delta}^1_2$ real invariant with $\\aleph_0$-universally Baire bit tests.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Failure of the Compact Covering Criterion",
       "verification_record": {
         "audit_requested": [],
@@ -7721,8 +7887,8 @@
         }
       ],
       "statement": "For uniformly analytic, transport-invariant $B_\\delta$ (containing every point on a club) and a countable family of analytic search predicates, there are uniformly analytic $L_\\delta\\subseteq B_\\delta$ (containing every point on a club under AD, stationarily in $\\mathrm{ZF}+\\mathrm{DC}$) such that every $x\\in L_\\delta$ lies in a countable $M\\subseteq L_\\delta$ closed under successful analytic searches and reflecting high rank ($\\forall j<n\\;\\rho_j(a,y)<\\nu<\\delta\\le\\rho_n(a,y)$) to a genuine first-entry witness at index $n$ inside $M$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Reflection of Analytic Searches",
       "verification_record": {
         "audit_requested": [],
@@ -7761,8 +7927,8 @@
         }
       ],
       "statement": "Applying PH19 to $B_\\delta=L^0_\\delta$: whenever $a\\mathrel{G_{\\delta,i}}y$ is witnessed at odd $n=2k+1$, every witnessing set $M$ contains a sequence $z_r\\to y$ with genuine first entry at $n$, identical earlier ranks $\\rho_j(a,z_r)=\\rho_j(a,y)$ ($j<n$), $f_\\beta(z_r)\\to f_\\beta(y)$ for all $\\beta<\\delta$, and $f_\\delta(z_r)\\ne f_\\delta(a)=f_\\delta(y)$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Approximation of Rank Conflicts by Genuine Rejections",
       "verification_record": {
         "audit_requested": [],
@@ -7803,9 +7969,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Strengthens PH19\u2013PH20 by synchronizing an analytic search tree with a finite product of odd-entry presentation trees: any finite diagram of directed rank-conflict edges and positive $K^-_\\delta$-edges over finitely many fixed vertices in $M$ can be simultaneously realized inside $M$ with genuine rejected entries and preserved earlier ranks and positive bounds.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "Strengthens PH19–PH20 by synchronizing an analytic search tree with a finite product of odd-entry presentation trees: any finite diagram of directed rank-conflict edges and positive $K^-_\\delta$-edges over finitely many fixed vertices in $M$ can be simultaneously realized inside $M$ with genuine rejected entries and preserved earlier ranks and positive bounds.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Simultaneous Realization of Finite Conflict Diagrams",
       "verification_record": {
         "audit_requested": [],
@@ -7847,8 +8013,8 @@
         }
       ],
       "statement": "Extends PH21 to countably many prescribed countable diagrams (with finitely many fixed vertices in $M$) by delayed activation of presentation trees, provided all positive edges lie in a common $K_\\mu$ ($\\mu<\\delta$) and all earlier ranks on conflict edges are bounded by a common $\\nu<\\delta$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Simultaneous Realization of Countable Bounded Diagrams",
       "verification_record": {
         "audit_requested": [],
@@ -7887,8 +8053,8 @@
         }
       ],
       "statement": "For simultaneous continuous configurations from the local coloring dichotomy, on a club of stages $\\delta$, both common ordinal bounds required by PH22 fail locally inside every nonempty source cylinder: positive witnessing bounds $\\mu$ and earlier rank bounds $\\nu$ are each unbounded in $\\delta$ (the latter even for a single tag).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Local Unboundedness of the Continuous Obstruction",
       "verification_record": {
         "audit_requested": [],
@@ -7924,7 +8090,7 @@
         }
       ],
       "statement": "Notes that analytic determinacy implies $x^\\#$ exists for all reals, so Martin's theorem yields $\\alpha\\text{-}\\boldsymbol{\\Pi}^1_1$ determinacy for all $\\alpha<\\omega^2$; hence the immediate barrier to extending classification past $\\omega+1$ lies in compression and uniform reflection machinery rather than payoff determinacy.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 1,
       "title": "Determinacy Requirements Below $\\omega^2$",
       "verification_record": {
@@ -7962,7 +8128,7 @@
       ],
       "statement": "Constructs triangle-free diameter-$\\le 2$ Borel 3-colorable graphings and bipartite diameter-$\\le 3$ Borel 2-colorable graphings with Borel outdegree-$\\le 2$ orientations for Polish group actions.",
       "status": "proved",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Low-Diameter & Outdegree-2 Borel Graphings of Polish Group Actions"
     },
     {
@@ -7988,7 +8154,7 @@
       ],
       "statement": "Provisional research node investigating whether forcing with the ideal of hyperfinite restrictions can rule out amenable immediate successors of $E_0$ (generic fiber construction, $\\sigma$-FAM-linkedness, preservation of hyper-$u$-amenability).",
       "status": "claimed",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Forcing with the Ideal of Hyperfinite Restrictions",
       "verification_record": {
         "audit_requested": [
@@ -8027,9 +8193,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Provisional research node investigating whether a hypothetical amenable $E_0$-successor can be decomposed via diffuse homomorphisms to $E_0$ with hyperfinite kernels (point fibers vs. class preimages, intermediate forcing models, Frisch\u2013Shinko\u2013Vidny\u00e1nszky hardness).",
+      "statement": "Provisional research node investigating whether a hypothetical amenable $E_0$-successor can be decomposed via diffuse homomorphisms to $E_0$ with hyperfinite kernels (point fibers vs. class preimages, intermediate forcing models, Frisch–Shinko–Vidnyánszky hardness).",
       "status": "claimed",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Hyperfinite Kernels and Successor Quotients",
       "verification_record": {
         "audit_requested": [
@@ -8068,9 +8234,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Provisional research node investigating whether product treeings and agreement properties of Borel colorings (two-strip argument, Naryshkin\u2013Vaccaro) yield new structural criteria for hyperfiniteness; central open question is whether amenability implies the agreement property.",
+      "statement": "Provisional research node investigating whether product treeings and agreement properties of Borel colorings (two-strip argument, Naryshkin–Vaccaro) yield new structural criteria for hyperfiniteness; central open question is whether amenability implies the agreement property.",
       "status": "claimed",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Product Treeings and Coloring Agreement",
       "verification_record": {
         "audit_requested": [
@@ -8111,7 +8277,7 @@
       ],
       "statement": "Provisional candidate-counterexample node developing a cyclic subgroup model contrasting the hyperfinite cofinite domain $D_0$ against the density-one domain (where failure of continuous, literally invariant, or relatively open choices does not yet defeat arbitrary Borel choices).",
       "status": "claimed",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Cyclic Density-One Subgroup Model",
       "verification_record": {
         "audit_requested": [
@@ -8152,9 +8318,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "Provisional method-barrier node targeting negative results for randomized eventual-difference procedures using restricted observations ($b_k = k + 2$), sparse pair reconstruction, and conditional random thinning\u2014a barrier to restricted observation schemes rather than unrestricted Borel maps.",
+      "statement": "Provisional method-barrier node targeting negative results for randomized eventual-difference procedures using restricted observations ($b_k = k + 2$), sparse pair reconstruction, and conditional random thinning—a barrier to restricted observation schemes rather than unrestricted Borel maps.",
       "status": "claimed",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Restricted Cyclic-Observation Obstructions",
       "verification_record": {
         "audit_requested": [
@@ -8197,7 +8363,7 @@
       ],
       "statement": "Provisional candidate-counterexample & method-barrier node on deterministic row selection from finite partition alphabets, obstructing synchronization via common finite quotients and introducing the concrete candidate relation $J$ (Sec. 11) whose hyperfiniteness is open.",
       "status": "claimed",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Row Selection and the Candidate Relation $J$",
       "verification_record": {
         "audit_requested": [
@@ -8240,7 +8406,7 @@
       ],
       "statement": "Provisional research node on positive hyperfiniteness results for eventual translation relations and sharp logarithmic/iterated-logarithmic thresholds uniform over finite quotient sequences, leaving open whether fixed quotient sequences outside the summability regime are hyperfinite.",
       "status": "claimed",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Sharp Eventual-Translation Thresholds",
       "verification_record": {
         "audit_requested": [
@@ -8279,7 +8445,7 @@
       ],
       "statement": "Provisional research node deriving algebraic degree-structure consequences from immediate $E_0$-successors and projectively separable relations: cardinal-algebra quotients by measure-hyperfinite degrees, successor atoms and successor-free ideals, disjoint-sum multiplicity profiles, product factorization/cancellation, and embeddability.",
       "status": "claimed",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Cardinal Algebras and the Algebraic Structure of Successor Degrees",
       "verification_record": {
         "audit_requested": [
@@ -8329,8 +8495,8 @@
         }
       ],
       "statement": "Almost-sure randomized coalescence $(R)$ (Elek-Timar's second relaxation) is equivalent to amenability together with randomized Borel non-domination.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Characterization of Almost-Sure Randomized Coalescence $(R)$",
       "verification_record": {
         "audit_requested": [],
@@ -8420,8 +8586,8 @@
         }
       ],
       "statement": "On the space $X$ of binary-tree Turing-degree splittings ($x_s \\equiv_T x_{s0}\\oplus x_{s1}$), the Thompson-style subtree-rearrangement relation $E$ is a nonamenable CBER whose root map $\\pi(x)=x_\\varnothing$ satisfies $\\pi([x]_E)=[\\pi(x)]_{\\equiv_T}$, yet no positive-measure restriction of a free pmp $\\mathbb{F}_2$-action admits a countable-to-1 Borel homomorphism into $E$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Splitting Turing Degrees with Countable-to-One $\\mathbb{F}_2$ Obstruction",
       "verification_record": {
         "audit_requested": [],
@@ -8460,8 +8626,8 @@
         }
       ],
       "statement": "For any standard Borel $Y \\cong Y \\times \\mathbb{Z} \\times Y$, the natural Borel action of $G = \\mathbb{Z}^{(D)} \\rtimes \\mathsf{F}$ (interior dyadic integer labels + Thompson's group $\\mathsf{F}$) satisfies the same countable-to-1 free pmp $\\mathbb{F}_2$ obstruction as SD01 via compatible local clopen coordinate systems.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Integer-Labelled Thompson Obstruction ($\\mathbb{Z}^{(D)} \\rtimes \\mathsf{F}$)",
       "verification_record": {
         "audit_requested": [],
@@ -8497,8 +8663,8 @@
         }
       ],
       "statement": "The invariant Borel essential splitting region $X_\\infty \\subseteq X$ consists of trees whose root degree cannot be recovered from any proper forest omitting a nonempty clopen set; on $X \\setminus X_\\infty$, every root-dependent test $x \\mapsto d(\\pi(x))$ admits a Borel bound.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Localization of Unbounded Root Tests to the Essential Splitting Region $X_\\infty$",
       "verification_record": {
         "audit_requested": [],
@@ -8536,9 +8702,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "The restriction $E \\restriction X_\\infty$ remains nonamenable (inheriting the countable-to-1 free-group obstruction from SD01) and its root projection contains the entire Turing cone above $0'$ (via Martin-L\u00f6f random labelings and Ku\u010dera\u2013G\u00e1cs coding).",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "The restriction $E \\restriction X_\\infty$ remains nonamenable (inheriting the countable-to-1 free-group obstruction from SD01) and its root projection contains the entire Turing cone above $0'$ (via Martin-Löf random labelings and Kučera–Gács coding).",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Nonamenability & Full Turing Cone on the Essential Splitting Region",
       "verification_record": {
         "audit_requested": [],
@@ -8577,9 +8743,9 @@
           "verification": "ai_unverified"
         }
       ],
-      "statement": "For any prescribed countable lists of local proper-forest tests $L_j$ and global tests $H_j$, there is an invariant Borel $B \\subseteq X$ with $\\pi(B) = C_a$, essential splitting, nonamenable fibers, and $L_j(u) \\le^* f <^* d(\\pi(x))$, yet a single invariant Borel function bounds $d\\circ\\pi$ and every $H_j$ on $B$\u2014obstructing proving SDQ01 from domination of prescribed local tests.",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "For any prescribed countable lists of local proper-forest tests $L_j$ and global tests $H_j$, there is an invariant Borel $B \\subseteq X$ with $\\pi(B) = C_a$, essential splitting, nonamenable fibers, and $L_j(u) \\le^* f <^* d(\\pi(x))$, yet a single invariant Borel function bounds $d\\circ\\pi$ and every $H_j$ on $B$—obstructing proving SDQ01 from domination of prescribed local tests.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Simultaneous Local Domination & Global Boundedness (Method Obstruction)",
       "verification_record": {
         "audit_requested": [],
@@ -8621,8 +8787,8 @@
         }
       ],
       "statement": "Using independent Haar-distributed $r_t \\in 2^\\omega$ at interior dyadics with $r_0=0, r_1=p$ and interval increments $c_s = r_{l_s} + r_{h_s}$ (so $c_s = c_{s0} + c_{s1}$), the distribution of every fixed proper forest is independent of the global parameter $p$, while the full tree recovers $p$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Additive Mod-2 Encoding Invisible to Proper Forests",
       "verification_record": {
         "audit_requested": [],
@@ -8658,8 +8824,8 @@
         }
       ],
       "statement": "On the distinguished subspace $W \\subseteq X$, $E\\restriction W$ and the binary Thompson orbit equivalence relation $F$ admit countable-to-1 Borel homomorphisms in both directions; hence $E\\restriction W$ is Borel bounded iff $F$ is Borel bounded.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Bidirectional Countable-to-One Comparison with the Binary Thompson Relation",
       "verification_record": {
         "audit_requested": [],
@@ -8703,8 +8869,8 @@
         }
       ],
       "statement": "For the binary Thompson relation $F$, the canonical test $d$ has a Borel bound iff $d\\circ\\pi$ has a Borel bound on $E\\restriction W$ iff every finite Baire-class test has a Borel bound for $F$; moreover, if these hold yet $F$ is not Borel bounded, the least Baire class of an unbounded test is a nonzero limit ordinal.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Canonical Root Test Controls All Finite Baire-Class Tests on $F$",
       "verification_record": {
         "audit_requested": [],
@@ -8743,8 +8909,8 @@
         }
       ],
       "statement": "Given an eventual-equality-respecting Borel bound $b$, constructs a Borel homomorphism $J: F \\to F$ with $x \\oplus p \\oplus b(x) \\le_T J(x)$ by scaling $x$ into one half-interval and encoding $b(x)$ in disjoint dyadic intervals on the other half, allowing bounds for $d$ to control Turing jumps and pointwise limits.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Encoding Borel Bounds and Turing Jumps into Thompson Configurations",
       "verification_record": {
         "audit_requested": [],
@@ -8775,7 +8941,12 @@
       ],
       "proofs": [
         {
-          "audits": [],
+          "audits": [
+            {
+              "auditor": "Author; ChatGPT; Gemini",
+              "verdict": "Checked by the author, who wrote and revised the paper jointly with ChatGPT. Also audited repeatedly by ChatGPT and Gemini."
+            }
+          ],
           "drops_dependencies": [],
           "location": "Main Dichotomy & Uniform Tree-Operator Framework",
           "manuscript_id": "ms_sigma12_g0",
@@ -8783,13 +8954,17 @@
             "tech_mt01_tree_calculus",
             "tech_uniform_tree_ops"
           ],
-          "verification": "ai_unverified"
+          "verification": "human_checked"
         }
       ],
       "statement": "Higher-projective analogue of the classical $G_0$ dichotomy for $\\boldsymbol{\\Sigma}^1_2$ relations, replacing countable Borel colorings by prewellordering colorings of length at most $\\omega_1$, with controlled descriptive complexity and $\\boldsymbol{\\Delta}^1_3$ comparison under AD via a uniform tree-operator framework.",
       "status": "proved",
       "strength_tier": 3,
-      "title": "The $\\boldsymbol{\\Sigma}^1_2$ $G_0$ Dichotomy"
+      "title": "The $\\boldsymbol{\\Sigma}^1_2$ $G_0$ Dichotomy",
+      "headline": "g0",
+      "short_title": "G₀ dichotomies in the projective hierarchy",
+      "summary": "The classical $G_0$ dichotomy says that an analytic graph either has a countable Borel coloring or receives a continuous homomorphism from one canonical graph, $\\mathbb{G}_0$. Analogues hold throughout the projective hierarchy, with colorings by ordinals. What is new is that each level needs at most local determinacy assumptions. That such results follow from the full axiom of determinacy was already well known.",
+      "importance": 2
     },
     {
       "axioms": "ZFC",
@@ -8823,8 +8998,8 @@
         }
       ],
       "statement": "Non-measure-hyperfiniteness is characterized by a smooth-to-1 homomorphism from a free continuous mixing pmp $\\mathbb{F}_2$-action on Cantor space; any quasi-invariant probability $\\mu$ can be prescribed as the pushforward iff the target is $\\mu$-nowhere hyperfinite (with mixing source for ergodic $\\mu$).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Mixing Cantor-Action Bases & Prescribed Marginals for Nonamenability",
       "verification_record": {
         "audit_requested": [],
@@ -8872,8 +9047,8 @@
         }
       ],
       "statement": "Lying above a single-measure-class (SMC) measure successor is equivalent to solid ergodicity of a witness (and hyper-u-amenability on null sets); for treeable/free-group actions this equates to SMC Borel successors, singular-measure TV bounds, and Borel edge splittings.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Solid Ergodicity Characterization of SMC Successors"
     },
     {
@@ -8905,8 +9080,8 @@
         }
       ],
       "statement": "Within a branch of the finite-cover successor family, every Borel isomorphism between positive restrictions of intermediate relations preserves the unnormalized measure (forcing equality of original masses) with no measure-compatibility hypothesis.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Exact Unnormalized Measure Rigidity on Successor Branches",
       "verification_record": {
         "audit_requested": [],
@@ -8952,8 +9127,8 @@
         }
       ],
       "statement": "Substantive simplifications of the finite-cover successor construction (single incidence count, bidirectional absolute-continuity alternative, finite max-flow/compactness, direct spectral-gap contradiction, scalar counting for a single successor), paired with an example showing coordinatewise scalar estimates cannot replace twisted spectral estimates for the full family.",
-      "status": "proved",
-      "strength_tier": 2,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Elementary Simplifications of Finite-Cover Successors & Twisted-Energy Barrier",
       "verification_record": {
         "audit_requested": [],
@@ -8997,8 +9172,8 @@
         }
       ],
       "statement": "Extends strong-convergence spectral machinery beyond CGVTvH26 to edge-dependent mixed spectral estimates for random lifts with exponent $4r$, separating order-one diagrams for noncommensurable words and controlling varying character weights on commensurable words via positivity of scalar walk coefficients.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Mixed Spectral Estimates for Random Lifts (Exponent $4r$)",
       "verification_record": {
         "audit_requested": [],
@@ -9044,9 +9219,9 @@
           "verification": "ai_audited"
         }
       ],
-      "statement": "Propagates uniform spectral gaps through successive abelian homology covers by retaining the original conjugation representation on the orthogonal complement of its commutant and applying Fourier decomposition on finite abelian torsors (without requiring cover connectivity, monodromy surjectivity, or Greb\u00edk\u2013Lutz lossless expansion).",
-      "status": "proved",
-      "strength_tier": 3,
+      "statement": "Propagates uniform spectral gaps through successive abelian homology covers by retaining the original conjugation representation on the orthogonal complement of its commutant and applying Fourier decomposition on finite abelian torsors (without requiring cover connectivity, monodromy surjectivity, or Grebík–Lutz lossless expansion).",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Uniform Spectral Propagation Through Abelian Homology Covers",
       "verification_record": {
         "audit_requested": [],
@@ -9092,8 +9267,8 @@
         }
       ],
       "statement": "Separates null-set hyperfiniteness from random-lift towers: full support of the invariant measure, isometric free-group dynamics, and a dynamical small-set edge inequality ($|E(H_n[A])|\\le(1+\\eta)|A|$ via max-flow/min-cut on labelled Schreier multigraphs) directly yield null-set hyperfiniteness without discrete finite towers or zero-dimensionality.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Dynamical Small-Set Expansion $\\Rightarrow$ Null-Set Hyperfiniteness",
       "verification_record": {
         "audit_requested": [],
@@ -9137,8 +9312,8 @@
         }
       ],
       "statement": "Both the linear action $\\mathrm{SL}_2(\\mathbb{Z}) \\curvearrowright \\mathbb{T}^2$ (via Gaussian concavity & torsion blow-up) and explicit $\\arccos(-3/5)$ rotations of $\\mathbb{S}^2$ (via Benoist-de Saxce flattening & reversible walk entropy) are SMC Borel successors on the full spaces.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Full-Space Borel Successors: $\\mathrm{SL}_2(\\mathbb{Z}) \\curvearrowright \\mathbb{T}^2$ & Sphere Rotations"
     },
     {
@@ -9166,7 +9341,7 @@
       ],
       "statement": "Constructs continuum-many free continuous $\\mathbb{F}_2$-actions on Cantor space failing Borel boundedness and pairwise incomparable under countable-to-1 Borel homomorphisms (via Bourgain-Varju + Ioana rigidity); any non-Borel-bounded Borel $E_0$-successor needs uncountably many disjoint self-bireducible restrictions.",
       "status": "claimed",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Continuum Incomparable Non-Borel-Bounded Treeable CBERs",
       "verification_record": {
         "audit_requested": [
@@ -9214,8 +9389,8 @@
         }
       ],
       "statement": "In ZFC, the image of some Turing cone under any Borel homomorphism $\\equiv_T \\to =^*$ is non-dominating, proving $\\equiv_T$ is not Borel-bounded (refuting Problem 8.25(ii)); under $\\mathrm{ZF}+\\mathrm{AD}$, the Baire ultrafilter is not Rudin-Keisler below Martin measure.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Turing Equivalence Fails Borel Boundedness in ZFC (Problem 8.25(ii))"
     },
     {
@@ -9248,9 +9423,9 @@
           "verification": "ai_audited"
         }
       ],
-      "statement": "Constructs a full-outer-measure nonstandard subspace of a profinite completion of $\\mathbb{F}_2$ (selected with countable fibers under a dyadic quotient) admitting a prohibited countable-to-1 homomorphism\u2014proving that the standard Borel category hypothesis is essential to the isometric-action obstruction.",
-      "status": "proved",
-      "strength_tier": 2,
+      "statement": "Constructs a full-outer-measure nonstandard subspace of a profinite completion of $\\mathbb{F}_2$ (selected with countable fibers under a dyadic quotient) admitting a prohibited countable-to-1 homomorphism—proving that the standard Borel category hypothesis is essential to the isometric-action obstruction.",
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Failure of the Isometric Obstruction Outside the Standard Borel Category",
       "verification_record": {
         "audit_requested": [],
@@ -9298,9 +9473,17 @@
         }
       ],
       "statement": "Every nonamenable CBER admits a continuous classwise injective (locally finite-to-1) homomorphism from a free pmp $\\mathbb{F}_2$ action, but Thompson's group $F \\curvearrowright 2^D$ admits no countable-to-1 Borel homomorphism from any positive restriction of a free pmp $\\mathbb{F}_2$ action.",
-      "status": "proved",
+      "status": "claimed",
       "strength_tier": 3,
-      "title": "von Neumann Conjecture for CBERs (Classwise Injective vs. Countable-to-1)"
+      "title": "von Neumann Conjecture for CBERs (Classwise Injective vs. Countable-to-1)",
+      "headline": "von_neumann",
+      "short_title": "von Neumann dichotomy",
+      "summary": "Every countable Borel equivalence relation is either amenable or contains the trace of a free group: it receives a continuous homomorphism, injective on each class, from the orbit relation of a free measure-preserving action of the free group on two generators. In general this map cannot be made countable-to-one.",
+      "importance": 2,
+      "human_check": {
+        "state": "in_progress",
+        "note": "The author is checking this proof now."
+      }
     },
     {
       "axioms": "ZFC",
@@ -9335,8 +9518,8 @@
         }
       ],
       "statement": "Every amenable treeable CBER and every increasing union of hyperfinite CBERs has strong width at most 2 ($W_2$); throughout the increasing-union closure of finite-width relations, hyperfiniteness $\\iff$ Borel non-domination; width $M$ yields polynomial arbitrary Cartesian-power covers $N_k(P) = O(k^2)$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Bounded-Width Strata ($W_M$), Width-2 Unions & Polynomial Covers",
       "verification_record": {
         "audit_requested": [],
@@ -9384,8 +9567,8 @@
         }
       ],
       "statement": "Independently certifies FA & BW, sharpens $W_M \\subseteq S_{2^{M-1}}$ and $L_M \\subseteq S_{\\binom{2M}{M}/2}$ via exterior/tensor bilinear forms, gives ordered-cover criteria for $(U)/(S)$, and proves $A \\Leftrightarrow R \\Leftrightarrow U \\Leftrightarrow S$ for continuous actions on $\\sigma$-compact Polish spaces with amenable stabilizer-core quotients.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 1,
       "title": "Audit + Bilinear Width Bounds & Stabilizer-Core $A \\Leftrightarrow S$"
     },
     {
@@ -9402,7 +9585,7 @@
       "proofs": [],
       "statement": "Can the exhaustion and tolerance quantifiers in AD01 be interchanged to bridge amenability and hyperfiniteness / $\\mathsf{P}(E)$?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Interchange Exhaustion & Tolerance Quantifiers?"
     },
     {
@@ -9419,7 +9602,7 @@
       "proofs": [],
       "statement": "Can compact witnesses be obtained for positive intrinsic kernel defects beyond the compact-relaxation barrier AD09?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Compact Witnesses for Intrinsic Positive Defects?"
     },
     {
@@ -9436,7 +9619,7 @@
       "proofs": [],
       "statement": "Can positive intrinsic defect be preserved under shrinking domains (AD11) with uniformly bounded original edge lengths?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Shrinking Intrinsic Defects with Uniformly Bounded Edge Lengths?"
     },
     {
@@ -9453,7 +9636,7 @@
       "proofs": [],
       "statement": "Can Borel amenability be characterized through increasing-union and generalized-homomorphism closure operations?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Characterize Amenability via Union & Homomorphism Closures?"
     },
     {
@@ -9470,7 +9653,7 @@
       "proofs": [],
       "statement": "Does bounded width ($W_M$) admit a quantitative characterization in terms of uniform or intrinsic kernel defects?",
       "status": "open",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Open Problem: Quantitative Defect Characterization of Bounded Width?"
     },
     {
@@ -9487,7 +9670,7 @@
       "proofs": [],
       "statement": "Can random partition approximations of every amenable CBER be derandomized to obtain a Borel sequence with classwise well-founded separation trees?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Derandomize Partitions to Well-Founded Trees?"
     },
     {
@@ -9504,7 +9687,7 @@
       "proofs": [],
       "statement": "Can a Borel sequence of finite partitions with classwise well-founded separation trees always be replaced by one with classwise finite-height trees?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Replace Well-Founded Separation Trees by Finite-Height Trees?"
     },
     {
@@ -9521,7 +9704,7 @@
       "proofs": [],
       "statement": "Does every Borel amenable CBER admit deterministic polynomial Cartesian-power triangular covers at the $k/\\log k$ coordinate-order scale?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Deterministic Polynomial Cartesian-Power Covers for Amenable CBERs?"
     },
     {
@@ -9538,7 +9721,7 @@
       "proofs": [],
       "statement": "Do integer-cocycle extensions with finite-width kernel always preserve finite width?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Do Integer-Cocycle Extensions Preserve Finite Width?"
     },
     {
@@ -9555,7 +9738,7 @@
       "proofs": [],
       "statement": "Is every hyperhyperfinite ($\\mathsf{HHF}$) $\\mathbb{Z}*\\mathbb{Z}$-orderable CBER (equivalently, every $\\mathsf{HHF}$ relation with a hyperfinite integer-cocycle kernel) hyperfinite?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Hyperfiniteness of $\\mathsf{HHF}$ $\\mathbb{Z}*\\mathbb{Z}$-Orderable Relations?"
     },
     {
@@ -9572,7 +9755,7 @@
       "proofs": [],
       "statement": "What is the precise quantitative relationship between cyclic coboundary approximation bounds $w_q(d)$ and strong width?",
       "status": "open",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Open Problem: Cyclic Approximation Bounds vs. Strong Width?"
     },
     {
@@ -9589,7 +9772,7 @@
       "proofs": [],
       "statement": "Does every Borel amenable CBER have finite width (or lie in $\\sigma\\mathcal{W}$)? Is $W_2$ closed under countable increasing unions?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Amenable $\\Rightarrow$ Finite Width & Closure of $W_2$?"
     },
     {
@@ -9606,7 +9789,7 @@
       "proofs": [],
       "statement": "Does Borel boundedness together with Borel amenability imply hyperfiniteness?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Borel Bounded + Amenable $\\Rightarrow$ Hyperfinite?"
     },
     {
@@ -9623,7 +9806,7 @@
       "proofs": [],
       "statement": "Is there a countable-to-1 basis for non-Borel-bounded nonamenable CBERs?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Countable-to-1 Basis for Non-Borel-Bounded Nonamenable CBERs?"
     },
     {
@@ -9640,7 +9823,7 @@
       "proofs": [],
       "statement": "For every commuting countable-to-1 pair $(S, A)$, is the shift cocycle $\\beta \\bmod 2$ always an eventual coboundary? (A negative answer refutes the Increasing Union Problem.)",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Is $\\beta \\bmod 2$ Always an Eventual Coboundary?"
     },
     {
@@ -9657,7 +9840,7 @@
       "proofs": [],
       "statement": "Does $C_1 = C_2$ (every increasing union of hhf relations is hhf), and can a counterexample to the union conjecture be pushed up one stage?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Does $C_1 = C_2$ & Pushing Up Counterexamples?"
     },
     {
@@ -9674,7 +9857,7 @@
       "proofs": [],
       "statement": "Does $H^2(E, A) = 0$ hold for every hyperhyperfinite CBER $E$ and Borel abelian group $A$? (A nonzero $H^2$ would refute both the union conjecture and treeability of $E$.)",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Does $H^2(E, A) = 0$ for Every hhf Relation?"
     },
     {
@@ -9691,7 +9874,7 @@
       "proofs": [],
       "statement": "Can an explicit (non-random) tower of 2-lifts producing a lossless expander be constructed?",
       "status": "open",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Open Problem: Explicit 2-Lift Lossless Expander?"
     },
     {
@@ -9708,7 +9891,7 @@
       "proofs": [],
       "statement": "Does generic hyperfiniteness $GH(G)$ hold for the first Grigorchuk group and all exact or amenable countable groups?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Generic Hyperfiniteness for Grigorchuk & Exact Groups?"
     },
     {
@@ -9725,7 +9908,7 @@
       "proofs": [],
       "statement": "Does every Borel amenable CBER satisfy $P(E)$ (admit a hyperfinite-to-one Borel homomorphism to $E_0$)?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Does Every Amenable CBER Satisfy $P$?"
     },
     {
@@ -9742,7 +9925,7 @@
       "proofs": [],
       "statement": "Does every amenable treeable CBER satisfy $Q(E)$ (admit an invariant Borel map to equality with hyperfinite point fibers)?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Does Every Amenable Treeable CBER Satisfy $Q$?"
     },
     {
@@ -9759,7 +9942,7 @@
       "proofs": [],
       "statement": "Does failure of $P(E)$ always reflect to a compact restriction in an appropriate Polish presentation?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Does Failure of $P$ Reflect to Compact Restrictions?"
     },
     {
@@ -9776,7 +9959,7 @@
       "proofs": [],
       "statement": "Is $Q$ expressible by a $\\boldsymbol{\\Sigma}^1_2$ condition within Borel families of amenable treeable CBERs?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Is $Q$ Expressible by a $\\boldsymbol{\\Sigma}^1_2$ Condition?"
     },
     {
@@ -9793,7 +9976,7 @@
       "proofs": [],
       "statement": "Must an amenable immediate $E_0$-successor with $\\mathbb{C}_E = 2$ admit a diffuse Borel homomorphism to $E_0$?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Diffuse Homomorphism to $E_0$ for $\\mathbb{C}_E = 2$ Amenable Successors?"
     },
     {
@@ -9810,7 +9993,7 @@
       "proofs": [],
       "statement": "Under what conditions is immediate $E_0$-successorhood forcing-absolute?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: When Is Immediate Successorhood Forcing-Absolute?"
     },
     {
@@ -9827,7 +10010,7 @@
       "proofs": [],
       "statement": "Can the constructibility restriction on positive fibers ($E \\le_B E\\restriction A_z \\Rightarrow z \\in L[a]$) be strengthened?",
       "status": "open",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Open Problem: Strengthen Constructibility Bounds on Positive Fibers?"
     },
     {
@@ -9844,7 +10027,7 @@
       "proofs": [],
       "statement": "Can a countable-to-one analogue of Lupini's future-only finite-set selection obstruction separate $\\mathsf{HHF}$ from $\\mathsf{HF}$ (settling the Increasing Union Problem and making hyperfiniteness $\\boldsymbol{\\Sigma}^1_2$-complete)?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Countable-to-One Analogue of Lupini's Obstruction ($\\mathsf{HHF} \\neq \\mathsf{HF}$)?"
     },
     {
@@ -9861,7 +10044,7 @@
       "proofs": [],
       "statement": "Can immediate $E_0$-successors be constructed with non-almost-periodic Radon-Nikodym cocycles?",
       "status": "open",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Open Problem: Successors with Non-Almost-Periodic Radon-Nikodym Cocycles?"
     },
     {
@@ -9878,7 +10061,7 @@
       "proofs": [],
       "statement": "Does there exist a Borel successor of $E_0$ that fails Borel boundedness (necessarily admitting uncountably many disjoint invariant restrictions bireducible with itself)?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Non-Borel-Bounded Successor of $E_0$?"
     },
     {
@@ -9895,7 +10078,7 @@
       "proofs": [],
       "statement": "Establish the unrestricted Ulm-type dichotomy for the dual of $(\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_1$.",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Unrestricted Dual First-Limit Ulm-Type Dichotomy?"
     },
     {
@@ -9912,7 +10095,7 @@
       "proofs": [],
       "statement": "Find admissible presentations and row predicates eliminating simultaneous continuous rank conflicts.",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Admissible Presentations Eliminating Continuous Conflicts?"
     },
     {
@@ -9927,9 +10110,9 @@
         47
       ],
       "proofs": [],
-      "statement": "Extend analytic search reflection (PH19\u2013PH22) to countable diagrams with cofinal ordinal bounds.",
+      "statement": "Extend analytic search reflection (PH19–PH22) to countable diagrams with cofinal ordinal bounds.",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Analytic Search Reflection with Cofinal Ordinal Bounds?"
     },
     {
@@ -9946,7 +10129,7 @@
       "proofs": [],
       "statement": "Determine whether the continuous rank-conflict obstructions can be made intrinsic to the underlying equivalence relation rather than presentation-dependent.",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Can Continuous Obstructions Be Made Intrinsic?"
     },
     {
@@ -9963,7 +10146,7 @@
       "proofs": [],
       "statement": "Extend the Ulm-type classification dichotomy to subsequent countable levels of the projective difference hierarchy.",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Classification at Higher Countable Difference Levels?"
     },
     {
@@ -9980,7 +10163,7 @@
       "proofs": [],
       "statement": "Can the large cardinal assumption ($\\omega$ Woodin cardinals + measurable above) be eliminated from the positive consistency proof of QBI / Lift in Problem 3.34?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Optimal Consistency Strength for Problem 3.34?"
     },
     {
@@ -9997,7 +10180,7 @@
       "proofs": [],
       "statement": "Is there a relative von Neumann dichotomy for CBERs?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Relative von Neumann Dichotomy?"
     },
     {
@@ -10014,7 +10197,7 @@
       "proofs": [],
       "statement": "Does the canonical root test $x \\mapsto d(\\pi(x))$ admit a Borel bound on the essential splitting region $X_\\infty$? (A negative answer would settle Q07 negatively.)",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Does the Canonical Root Test Lack a Borel Bound on $X_\\infty$?"
     },
     {
@@ -10031,7 +10214,7 @@
       "proofs": [],
       "statement": "Is the binary Thompson orbit equivalence relation $F$ Borel bounded?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Is the Binary Thompson Relation Borel Bounded?"
     },
     {
@@ -10048,7 +10231,7 @@
       "proofs": [],
       "statement": "Does the canonical recursion-theoretic test $d$ admit a Borel bound for the binary Thompson relation $F$?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Does the Canonical Test $d$ Have a Borel Bound for $F$?"
     },
     {
@@ -10065,7 +10248,7 @@
       "proofs": [],
       "statement": "Can the SD08/SD09 accessibility and jump-encoding argument be extended through limit Baire classes?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Extend Accessibility Through Limit Baire Classes?"
     },
     {
@@ -10082,7 +10265,7 @@
       "proofs": [],
       "statement": "Can non-Borel-boundedness be transferred through a classwise surjective Borel homomorphism with controlled fibers?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: Transfer Non-Borel-Boundedness Across Controlled Fibers?"
     },
     {
@@ -10099,7 +10282,7 @@
       "proofs": [],
       "statement": "Can the failure of minimal elements below $E$ in `successorbasis.pdf` be strengthened from countable-to-1 to smooth-to-1 or measure-hyperfinite-to-1 homomorphisms?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Smooth-to-1 Strengthening of Anti-Basis Theorem?"
     },
     {
@@ -10116,7 +10299,7 @@
       "proofs": [],
       "statement": "Which Borel graphings admit Borel spanning subtreeings?",
       "status": "open",
-      "strength_tier": 2,
+      "strength_tier": 1,
       "title": "Open Problem: Borel Spanning Subtreeings of Borel Graphings?"
     },
     {
@@ -10133,7 +10316,7 @@
       "proofs": [],
       "statement": "What is the structure of successors of $E_0$-successors, at finite and countable heights?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Structure of Successors of Successors?"
     },
     {
@@ -10150,7 +10333,7 @@
       "proofs": [],
       "statement": "Does hyper-u-amenability $(U)$ imply finite-lottery summable-ideal approximation $(S)$? Do general base-one arbitrary covers imply $(U)$?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 1,
       "title": "Open Problem: $(U) \\Rightarrow (S)$ & Unrestricted Base-1 Covers?"
     },
     {
@@ -10167,7 +10350,7 @@
       "proofs": [],
       "statement": "Can the higher-projective $\\boldsymbol{\\Sigma}^1_2$ $G_0$ dichotomy methods yield further Ulm-type dichotomies?",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: Higher-Projective Ulm-Type Dichotomies?"
     },
     {
@@ -10184,7 +10367,7 @@
       "proofs": [],
       "statement": "Does width two ($W_2$) imply hyperfiniteness? Equivalently, is every increasing union of hyperfinite CBERs Borel non-dominating? (Would settle the Increasing Union Problem.)",
       "status": "open",
-      "strength_tier": 3,
+      "strength_tier": 2,
       "title": "Open Problem: $W_2 \\Rightarrow$ Hyperfiniteness?"
     },
     {
@@ -10211,8 +10394,8 @@
         }
       ],
       "statement": "Explicit amenable CBER $\\mathcal{U}$ on a $\\Pi^0_3$ space with one continuous test $d: \\mathcal{U} \\to \\omega^\\omega$ reducing Borel boundedness, hyperfiniteness (via $b_n = 2 + \\lfloor n^{1/3}\\rfloor$ avoidance), and randomized coalescence (sharp $\\sum 1/b_n = \\infty$ threshold) of ALL amenable CBERs to $d$.",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Universal Amenable Relation $\\mathcal{U}$ & Continuous Test $d$",
       "verification_record": {
         "audit_requested": [
@@ -10252,8 +10435,8 @@
         }
       ],
       "statement": "Single invariant effective $G_\\delta$ free domain $U \\subseteq 2^{\\mathbb{F}_2}$ with $E|_U$ amenable and universal for all amenable treeable CBERs (and containing no point Kurtz-random for any computable probability).",
-      "status": "proved",
-      "strength_tier": 3,
+      "status": "claimed",
+      "strength_tier": 2,
       "title": "Universal Effective $G_\\delta$ Domain for Amenable Treeable CBERs"
     }
   ],
@@ -10477,6 +10660,113 @@
       "description": "Equivariant tree-operator recursion and uniform ordinal-parametrized separation for higher-projective dichotomies.",
       "id": "tech_uniform_tree_ops",
       "name": "Equivariant Tree Operators & Uniform Ordinal Reflection"
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "id": "goal_hyperfinite_amenable",
+      "kind": "goal",
+      "importance": 1,
+      "title": "Is hyperfinite the same as amenable?",
+      "summary": "Hyperfinite relations are the ones built up from finite pieces, and all of them are amenable. The central open question is whether the converse holds. Two special cases are open as well. Must an increasing union of hyperfinite relations be hyperfinite? And must a relation be hyperfinite if its classes can be ordered, in a Borel way, like subsets of $\\mathbb{Z}\\times\\mathbb{Z}$ with the lexicographic order?",
+      "node_ids": [
+        "prob_hyp_vs_amen",
+        "prob_cber_union",
+        "prob_hf_over_hf"
+      ]
+    },
+    {
+      "order": 2,
+      "id": "successors",
+      "kind": "result",
+      "importance": 2,
+      "title": "Continuum-many successors of E₀",
+      "summary": "There is no single next step above $E_0$. Continuum-many pairwise incomparable relations lie strictly above $E_0$ with nothing strictly in between. This is already true among treeable relations, whose classes can be given the structure of a tree in a Borel way.",
+      "node_ids": [
+        "fg_continuum_borel_successors"
+      ]
+    },
+    {
+      "order": 3,
+      "id": "g0",
+      "kind": "result",
+      "importance": 2,
+      "title": "G₀ dichotomies in the projective hierarchy",
+      "summary": "The classical $G_0$ dichotomy says that an analytic graph either has a countable Borel coloring or receives a continuous homomorphism from one canonical graph, $\\mathbb{G}_0$. Analogues hold throughout the projective hierarchy, with colorings by ordinals. What is new is that each level needs at most local determinacy assumptions. That such results follow from the full axiom of determinacy was already well known.",
+      "node_ids": [
+        "fg_sigma12_g0_dichotomy",
+        "fg_g0_odd_levels",
+        "fg_g0_even_levels"
+      ]
+    },
+    {
+      "order": 4,
+      "id": "ulm",
+      "kind": "result",
+      "importance": 2,
+      "title": "Ulm-type dichotomy",
+      "summary": "Assuming analytic determinacy, certain equivalence relations beyond the analytic and coanalytic ones satisfy a sharp alternative: either their classes can be classified by countable well-ordered invariants, in the spirit of Ulm's theorem, or $\\mathbb{E}_0$ embeds continuously.",
+      "node_ids": [
+        "fg_ph07_first_limit_ulm"
+      ]
+    },
+    {
+      "order": 5,
+      "id": "von_neumann",
+      "kind": "result",
+      "importance": 2,
+      "title": "von Neumann dichotomy",
+      "summary": "Every countable Borel equivalence relation is either amenable or contains the trace of a free group: it receives a continuous homomorphism, injective on each class, from the orbit relation of a free measure-preserving action of the free group on two generators. In general this map cannot be made countable-to-one.",
+      "node_ids": [
+        "fg_von_neumann_cber"
+      ]
+    },
+    {
+      "order": 6,
+      "id": "no_basis",
+      "kind": "result",
+      "importance": 3,
+      "title": "The successors are not a basis",
+      "summary": "Some relations above $E_0$ have no successor of $E_0$ at or below them. So the successors, although there are continuum-many, do not account for every way of failing to be hyperfinite.",
+      "node_ids": [
+        "fg_no_borel_basis_uncond",
+        "fg_no_successor_basis"
+      ]
+    },
+    {
+      "order": 7,
+      "id": "turing",
+      "kind": "result",
+      "importance": 3,
+      "title": "Turing equivalence is not universal",
+      "summary": "Turing equivalence relates two reals when each computes the other. It is not the most complicated countable Borel equivalence relation: even two disjoint copies of it cannot be reduced to one.",
+      "node_ids": [
+        "fg_ch18_steifer_nonuniv"
+      ]
+    },
+    {
+      "order": 8,
+      "id": "hypersmooth",
+      "kind": "result",
+      "importance": 3,
+      "title": "Hyperhypersmooth is not hypersmooth",
+      "summary": "A relation is hypersmooth if it is an increasing union of countably many smooth ones. An increasing union of hypersmooth relations need not be hypersmooth. The same question for hyperfinite relations is still open.",
+      "node_ids": [
+        "fg_lupini_hypersmooth_unions"
+      ]
+    },
+    {
+      "order": 9,
+      "id": "goal_dichotomies",
+      "kind": "goal",
+      "importance": 2,
+      "title": "How far does the G₀ dichotomy reach?",
+      "summary": "The $\\mathbb{G}_0$ dichotomy is the driving force behind many other dichotomy theorems, in which either a problem has a well-behaved solution or one canonical obstacle appears inside it. The goal is to find how far this method reaches beyond the classical setting.",
+      "node_ids": [
+        "goal_g0_dichotomies",
+        "open_ulm_dichotomies"
+      ]
     }
   ]
 }
