@@ -1078,6 +1078,21 @@ window.ISLAND_DATA = {
         "horizon_tier": "distant_open",
         "pos": [2, -36],
         "reference": "Folklore; Gao-Xiao, An order analysis of hyperfinite Borel equivalence relations (arXiv:2404.17516), Problem 2.13"
+      },
+      {
+        "id": "bg_ccm16_smooth_ideal",
+        "title": "Relative Glimm-Effros Dichotomy (The Smooth Ideal)",
+        "kind": "theorem",
+        "status": "proved",
+        "cluster": "e0_successors",
+        "statement": "Suppose that $F \\subseteq E$ are countable Borel equivalence relations. Either $E$ has $\\sigma$-bounded-finite-index over $F$, or $\\mathbb{E}_0$ embeds continuously into the restriction of $E$ to a set meeting each $F$-class in at most one point, but not both.",
+        "aliases": [
+          "CCM16",
+          "The Smooth Ideal"
+        ],
+        "horizon_tier": "bedrock",
+        "pos": [-27, 3],
+        "reference": "J. Clemens, C. Conley & B. Miller, The smooth ideal, Proc. Lond. Math. Soc. 112 (2016), 57-80"
       }
     ],
     "edges": [
@@ -1266,6 +1281,12 @@ window.ISLAND_DATA = {
         "note": "These relations are amenable, so this is a special case.",
         "to": "prob_hyp_vs_amen",
         "type": "special_case_of"
+      },
+      {
+        "from": "bg_ccm16_smooth_ideal",
+        "note": "The Glimm-Effros dichotomy, for a countable Borel equivalence relation, is the case in which $F$ is equality.",
+        "to": "bg_djk94_hkl90",
+        "type": "generalizes"
       }
     ]
   },
@@ -1274,7 +1295,7 @@ window.ISLAND_DATA = {
       "baseline_ref": "background.json",
       "role": "foreground",
       "schema_version": "0.3",
-      "window": "2026-12-01 to 2026-12-25 (Email Chain, Kechris CBER Book, Dec 2026 arXiv/Hexagon, Projective G_0 & Hypersmooth Unions)",
+      "window": "2026-12-01 to 2026-12-26 (Email Chain, Kechris CBER Book, Dec 2026 arXiv/Hexagon, Projective G_0 & Hypersmooth Unions, Relative Amenability)",
       "timeline": [
         {
           "date": "2026-12-13",
@@ -1318,7 +1339,11 @@ window.ISLAND_DATA = {
         },
         {
           "date": "2026-12-25",
-          "label": "Dec 25 (All Updates)"
+          "label": "Dec 25 (Projective G_0 & Cohomology)"
+        },
+        {
+          "date": "2026-12-26",
+          "label": "Dec 26 (All Updates)"
         }
       ],
       "featured": {
@@ -1331,7 +1356,8 @@ window.ISLAND_DATA = {
         "fg_turing_not_bb": "ZFC breakthrough: Turing equivalence fails Borel boundedness without Martin's Conjecture.",
         "fg_von_neumann_cber": "Central dichotomy: direct Borel von Neumann proof & Thompson-group countable-to-1 obstruction.",
         "fg_width_and_unions": "Key prospect: places increasing unions & amenable treeables in width W_2.",
-        "ut_universal_amenable_test": "High-prospect focal target: compresses all amenable CBERs to a single continuous test d."
+        "ut_universal_amenable_test": "High-prospect focal target: compresses all amenable CBERs to a single continuous test d.",
+        "fg_relative_vn": "New: the von Neumann dichotomy for one relation inside another."
       }
     },
     "tour": [
@@ -1363,7 +1389,7 @@ window.ISLAND_DATA = {
         "kind": "result",
         "importance": 2,
         "title": "G₀ dichotomies in the projective hierarchy",
-        "summary": "The classical $G_0$ dichotomy says that an analytic graph either has a countable Borel coloring or receives a continuous homomorphism from one canonical graph, $\\mathbb{G}_0$. Analogues hold throughout the projective hierarchy, with colorings by ordinals. What is new is that each level needs at most local determinacy assumptions. That such results follow from the full axiom of determinacy was already well known.",
+        "summary": "The classical $G_0$ dichotomy says that an analytic graph either has a countable Borel coloring or receives a continuous homomorphism from one canonical graph, $\\mathbb{G}_0$. Analogues hold throughout the projective hierarchy, with colorings by ordinals. What is new is that each level needs at most local determinacy assumptions. That such results follow from the full axiom of determinacy was already well known. The newest proofs use only determinacy, through games, and no inner model theory.",
         "node_ids": [
           "fg_sigma12_g0_dichotomy",
           "fg_g0_odd_levels",
@@ -1385,7 +1411,7 @@ window.ISLAND_DATA = {
         "kind": "result",
         "importance": 2,
         "title": "von Neumann dichotomy",
-        "summary": "Every countable Borel equivalence relation is either amenable or contains the trace of a free group: it receives a continuous homomorphism, injective on each class, from the orbit relation of a free measure-preserving action of the free group on two generators. In general this map cannot be made countable-to-one.",
+        "summary": "Every countable Borel equivalence relation is either amenable or contains the trace of a free group: it receives a continuous homomorphism, injective on each class, from the orbit relation of a free measure-preserving action of the free group on two generators. In general this map cannot be made countable-to-one. There is also a relative version, for one relation inside another.",
         "node_ids": ["fg_von_neumann_cber"]
       },
       {
@@ -3792,8 +3818,8 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "projective_hierarchies",
         "date": "2026-12-25",
-        "statement": "Under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+2}$ digraph on a Polish space admits either a $\\Delta(\\Sigma^*_n(\\Pi^1_1))$ prewellordering $\\delta^1_{2n+1}$-coloring (via the club quantifier on $[\\delta^1_{2n+1}]^{\\aleph_0}$) or a continuous homomorphism from $\\mathbb{G}_0$; under $\\mathrm{Det}({<}\\omega^2\\text{-}\\boldsymbol{\\Pi}^1_{2n+1})$, the coloring is $\\Delta(\\Game((\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_{2n+1}))$, hence $\\boldsymbol{\\Delta}^1_{2n+3}$ and $\\aleph_0$-universally Baire, making the alternatives mutually exclusive.",
-        "axioms": "ZF+DC + Det(Delta^1_{2n}) / Det(<omega^2-Pi^1_{2n+1})",
+        "statement": "Under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+2}$ digraph on a Polish space admits either a continuous homomorphism from $\\mathbb{G}_0$ or a prewellordering coloring of length at most $\\boldsymbol{\\delta}^1_{2n+1}$ defined by the club quantifier on the countable subsets of $\\boldsymbol{\\delta}^1_{2n+1}$. Under $\\mathrm{Det}((\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_{2n+1})$, which follows from $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n+2})$, every such coloring is $\\Delta(\\Game((\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_{2n+1}))$, hence $\\boldsymbol{\\Delta}^1_{2n+3}$ and $\\aleph_0$-universally Baire, so the alternatives are mutually exclusive. The stronger hypothesis in this second part cannot be weakened to $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$. The proof uses no inner models.",
+        "axioms": "ZF+DC + Det(Delta^1_{2n}); for exclusivity, Det((omega+1)-Pi^1_{2n+1})",
         "horizon_tier": "frontier",
         "pos": [-58, 39],
         "proof_traits": [
@@ -3804,7 +3830,7 @@ window.ISLAND_DATA = {
           {
             "audits": [],
             "drops_dependencies": ["Higher sharps & local companions (replaced by Kueker open games, club quantifier on [delta^1_{2n+1}]^{aleph_0}, and Solovay games)"],
-            "location": "Theorems 1 & 2",
+            "location": "Theorem 2, Remark 6.3",
             "manuscript_id": "ms_even_levels_g0",
             "techniques": ["tech_first_failure_games"],
             "verification": "ai_unverified"
@@ -3858,7 +3884,7 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "projective_hierarchies",
         "date": "2026-12-25",
-        "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+1}$ digraph on a Polish space admits either a $\\boldsymbol{\\Delta}^1_{2n+1}$ prewellordering coloring or a continuous homomorphism from $G_0$ (mutually exclusive), with elementary integer-game proofs of Kechris-Martin ordinal quantifier closure, $\\boldsymbol{\\Delta}^1_{2n+1}$-coded Souslin representations, and cofinality characterizations below $\\delta^1_{2n+1}$.",
+        "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+1}$ digraph on a Polish space admits either a $\\boldsymbol{\\Delta}^1_{2n+1}$ prewellordering coloring or a continuous homomorphism from $\\mathbb{G}_0$, but not both. The proof uses only games on the integers and trees on ordinals: no inner models, sharps, or generic extensions.",
         "axioms": "ZF+DC + Det(Delta^1_{2n})",
         "horizon_tier": "frontier",
         "pos": [-60, 36],
@@ -3870,7 +3896,7 @@ window.ISLAND_DATA = {
           {
             "audits": [],
             "drops_dependencies": ["Inner models, higher sharps, and generic extensions (pure integer games & trees on ordinals)"],
-            "location": "Theorems 1-4",
+            "location": "Theorem 1",
             "manuscript_id": "ms_g0_odd_levels",
             "techniques": ["tech_first_failure_games"],
             "verification": "ai_unverified"
@@ -6504,7 +6530,7 @@ window.ISLAND_DATA = {
         "cluster": "projective_hierarchies",
         "date": "2026-12-15",
         "statement": "Higher-projective analogue of the classical $G_0$ dichotomy for $\\boldsymbol{\\Sigma}^1_2$ relations, replacing countable Borel colorings by prewellordering colorings of length at most $\\omega_1$, with controlled descriptive complexity and $\\boldsymbol{\\Delta}^1_3$ comparison under AD via a uniform tree-operator framework.",
-        "summary": "The classical $G_0$ dichotomy says that an analytic graph either has a countable Borel coloring or receives a continuous homomorphism from one canonical graph, $\\mathbb{G}_0$. Analogues hold throughout the projective hierarchy, with colorings by ordinals. What is new is that each level needs at most local determinacy assumptions. That such results follow from the full axiom of determinacy was already well known.",
+        "summary": "The classical $G_0$ dichotomy says that an analytic graph either has a countable Borel coloring or receives a continuous homomorphism from one canonical graph, $\\mathbb{G}_0$. Analogues hold throughout the projective hierarchy, with colorings by ordinals. What is new is that each level needs at most local determinacy assumptions. That such results follow from the full axiom of determinacy was already well known. The newest proofs use only determinacy, through games, and no inner model theory.",
         "axioms": "ZFC (+ AD comparison)",
         "horizon_tier": "frontier",
         "pos": [-56, 36],
@@ -6939,7 +6965,7 @@ window.ISLAND_DATA = {
         "cluster": "e0_successors",
         "date": "2026-12-17",
         "statement": "Every nonamenable CBER admits a continuous classwise injective (locally finite-to-1) homomorphism from a free pmp $\\mathbb{F}_2$ action, but Thompson's group $F \\curvearrowright 2^D$ admits no countable-to-1 Borel homomorphism from any positive restriction of a free pmp $\\mathbb{F}_2$ action.",
-        "summary": "Every countable Borel equivalence relation is either amenable or contains the trace of a free group: it receives a continuous homomorphism, injective on each class, from the orbit relation of a free measure-preserving action of the free group on two generators. In general this map cannot be made countable-to-one.",
+        "summary": "Every countable Borel equivalence relation is either amenable or contains the trace of a free group: it receives a continuous homomorphism, injective on each class, from the orbit relation of a free measure-preserving action of the free group on two generators. In general this map cannot be made countable-to-one. There is also a relative version, for one relation inside another.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-24, 4],
@@ -7759,6 +7785,267 @@ window.ISLAND_DATA = {
           }
         ],
         "strength_tier": 2
+      },
+      {
+        "id": "fg_relative_vn",
+        "title": "Relative von Neumann Dichotomy",
+        "short_title": "Relative von Neumann dichotomy",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "e0_successors",
+        "date": "2026-12-26",
+        "statement": "Suppose that $F \\subseteq E$ are countable Borel equivalence relations on a Polish space. Then exactly one of the following holds: (1) $E$ is hereditarily amenable relative to $F$, that is, every Borel subequivalence relation of every class-bijective extension of $E$ is amenable relative to the pullback of $F$; (2) there is a continuous homomorphism to $E$, from the orbit equivalence relation of a free continuous action of $\\mathbb{F}_2$ on $2^{\\mathbb{N}}$ preserving an ergodic Borel probability measure of full support, that sends distinct related points to $F$-inequivalent points. In particular, (2) holds whenever $E$ is not amenable relative to $F$. Moreover, (1) is equivalent to amenability of a single relation $E^{\\perp F}$ on partial transversals of $F$, whose smoothness is equivalent to $E$ having $\\sigma$-bounded-finite-index over $F$.",
+        "summary": "This is the von Neumann dichotomy for a pair of relations, one inside the other. Either the larger relation is amenable relative to the smaller one, in a strong hereditary sense, or a free group action maps into the larger relation so that distinct related points stay apart even modulo the smaller one. It is the analogue for amenability of the relative Glimm-Effros dichotomy of Clemens, Conley and Miller.",
+        "axioms": "ZFC",
+        "horizon_tier": "frontier",
+        "pos": [-22, 3],
+        "proof_traits": ["unifying"],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [],
+            "location": "Theorems 1, 2 & 4.4, Proposition 4.5",
+            "manuscript_id": "ms_relative_amenability",
+            "techniques": [],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 2
+      },
+      {
+        "id": "fg_relative_vn_normal",
+        "title": "Relative von Neumann Dichotomy over Amenable or Normal Subrelations",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "e0_successors",
+        "date": "2026-12-26",
+        "statement": "Suppose that $F \\subseteq E$ are countable Borel equivalence relations and $F$ is amenable or normal in $E$. Then either $E$ is amenable relative to $F$, or the free-group witness of the relative von Neumann dichotomy exists, but not both: no hereditary condition is needed. When $F$ is amenable, relative amenability is just amenability, so the witness that $E$ is not amenable can always be chosen transverse to a given amenable $F$. For a free probability-measure-preserving action of $\\Gamma$ and a subgroup $\\Lambda$, relative amenability of the orbit equivalence relations is co-amenability of $\\Lambda$ in $\\Gamma$.",
+        "axioms": "ZFC",
+        "horizon_tier": "frontier",
+        "pos": [-20, 2],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [],
+            "location": "Theorem 3, Propositions 5.1, 5.5 & 5.6",
+            "manuscript_id": "ms_relative_amenability",
+            "techniques": [],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 1
+      },
+      {
+        "id": "bar_relative_restrictions",
+        "title": "Barrier: Relative Amenability of Every Restriction Is Not Enough",
+        "kind": "barrier",
+        "status": "claimed",
+        "cluster": "e0_successors",
+        "date": "2026-12-26",
+        "statement": "BARRIER: There are treeable countable Borel equivalence relations $F \\subseteq E$ such that $E \\restriction A$ is amenable relative to $F \\restriction A$ for every Borel set $A$, yet $E$ contains the orbit equivalence relation $R$ of a free probability-measure-preserving Borel action of $\\mathbb{F}_2$ for which $R \\cap F$ is equality. So hereditary relative amenability cannot be replaced by relative amenability of all Borel restrictions.",
+        "axioms": "ZFC",
+        "horizon_tier": "cliff",
+        "pos": [-22, -1],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [],
+            "location": "Proposition 6.4 (using actions of Grebík & Lutz)",
+            "manuscript_id": "ms_relative_amenability",
+            "techniques": [],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 1
+      },
+      {
+        "id": "fg_relative_property_t",
+        "title": "Relative Amenability for Actions of Groups with Property (T)",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "e0_successors",
+        "date": "2026-12-26",
+        "statement": "Let $E$ be the orbit equivalence relation of a Borel action of a countable group with property (T) preserving a Borel probability measure $\\mu$, and let $F \\subseteq E$ be a Borel equivalence relation. Then exactly one of the following holds: $E$ has $\\sigma$-bounded-finite-index over $F$ on a $\\mu$-conull Borel set; or there is a Borel set $B$ of positive measure such that, for every $\\mu$-null Borel set $N$, the restriction of $E$ to $B \\setminus N$ is not amenable relative to that of $F$.",
+        "axioms": "ZFC",
+        "horizon_tier": "frontier",
+        "pos": [-19, -2],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [],
+            "location": "Theorem 4",
+            "manuscript_id": "ms_relative_amenability",
+            "techniques": [],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 1
+      },
+      {
+        "id": "fg_relative_coset_spaces",
+        "title": "Relative Amenability of Group-Subgroup Pairs via Coset Spaces",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "e0_successors",
+        "date": "2026-12-26",
+        "statement": "For a countable group $\\Gamma$ and $\\Lambda \\le \\Gamma$, hereditary amenability of the orbit equivalence relation of $\\Gamma$ relative to that of $\\Lambda$ depends only on the action of $\\Gamma$ on $\\Gamma/\\Lambda$. It holds for every Borel action of $\\Gamma$ if and only if it holds for some free action preserving a Borel probability measure, if and only if there are Borel functions assigning to each non-empty $A \\subseteq \\Gamma/\\Lambda$ probability measures $p_n(A)$ on $A$ with $\\|p_n(\\gamma A) - \\gamma_* p_n(A)\\|_1 \\to 0$ for all $\\gamma \\in \\Gamma$. It can also be read off from a single restriction of the orbit equivalence relation of the binary shift of $\\Gamma$.",
+        "axioms": "ZFC",
+        "horizon_tier": "frontier",
+        "pos": [-17, 2],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [],
+            "location": "Theorem 5",
+            "manuscript_id": "ms_relative_amenability",
+            "techniques": [],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 1
+      },
+      {
+        "id": "fg_relative_extensive_amenability",
+        "title": "Extensive Amenability & Stabilizers in Thompson's Group",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "e0_successors",
+        "date": "2026-12-26",
+        "statement": "If the action of a countable group $\\Gamma$ on $\\Gamma/\\Lambda$ is extensively amenable, then the orbit equivalence relation of $\\Gamma$ is hereditarily amenable relative to that of $\\Lambda$, for every Borel action of $\\Gamma$. There are examples in which the subrelation is neither amenable nor normal. Extensive amenability is not necessary: the conclusion also holds for the pointwise stabilizers in Thompson's group of non-empty finite sets of dyadic rationals in $(0,1)$, although the action of Thompson's group on those dyadic rationals is not extensively amenable.",
+        "axioms": "ZFC",
+        "horizon_tier": "frontier",
+        "pos": [-16, 6],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [],
+            "location": "Propositions 8.3 & 8.5, Example 8.4",
+            "manuscript_id": "ms_relative_amenability",
+            "techniques": [],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 1
+      },
+      {
+        "id": "open_relative_subrelations",
+        "title": "Open Problem: Do Subrelations of $E$ Itself Detect the Relative Dichotomy?",
+        "kind": "open_boundary",
+        "status": "open",
+        "cluster": "e0_successors",
+        "date": "2026-12-26",
+        "statement": "Suppose that every Borel equivalence relation $E^\\prime \\subseteq E$ is amenable relative to $E^\\prime \\cap F$. Is $E$ hereditarily amenable relative to $F$? The answer is yes when $F$ is amenable or normal in $E$, and for the orbit equivalence relations of a countable group and a subgroup on the free part of the binary shift.",
+        "axioms": "ZFC",
+        "horizon_tier": "near_open",
+        "pos": [-24, 0],
+        "proofs": [],
+        "strength_tier": 1
+      },
+      {
+        "id": "open_relative_subgroups",
+        "title": "Open Problem: Do Subgroups Detect Amenability on Subsets of $\\Gamma/\\Lambda$?",
+        "kind": "open_boundary",
+        "status": "open",
+        "cluster": "e0_successors",
+        "date": "2026-12-26",
+        "statement": "Suppose that every subgroup of $\\Gamma$ acts amenably on each of its orbits in $\\Gamma/\\Lambda$. Is the action of $\\Gamma$ on $\\Gamma/\\Lambda$ amenable on subsets, that is, does it satisfy the condition that characterizes hereditary relative amenability of the orbit equivalence relations?",
+        "axioms": "ZFC",
+        "horizon_tier": "near_open",
+        "pos": [-15, 3],
+        "proofs": [],
+        "strength_tier": 1
+      },
+      {
+        "id": "fg_odd_level_closure",
+        "title": "Closure of $\\boldsymbol{\\Pi}^1_{2n+1}$ under Ordinal Quantifiers, by Games Alone",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-26",
+        "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, there are ordinals $\\kappa_c$, for $c \\in \\mathbb{N}^{<\\mathbb{N}}$, such that the ordinals below them are coded by $\\boldsymbol{\\Pi}^1_{2n}$ sets of reals, and $\\boldsymbol{\\Pi}^1_{2n+1}$ and $\\boldsymbol{\\Sigma}^1_{2n+1}$ are closed under both quantifiers over them, as well as over the well-ordered set $D$ of finite sequences of integers and such ordinals. For $n = 1$ this is the closure theorem of Kechris and Martin, with a different description of the ordinals. Zhu proved theorems of this kind for all $n$ by means of higher sharps. The new proof uses only games on the integers and trees on ordinals.",
+        "axioms": "ZF+DC + Det(Delta^1_{2n})",
+        "horizon_tier": "frontier",
+        "pos": [-64, 34],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": ["Inner models, higher sharps, and generic extensions"],
+            "location": "Theorem 2",
+            "manuscript_id": "ms_g0_odd_levels",
+            "techniques": ["tech_first_failure_games"],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 2
+      },
+      {
+        "id": "fg_odd_level_souslin",
+        "title": "Souslin Representations of $\\boldsymbol{\\Sigma}^1_{2n+1}$ Sets by $\\boldsymbol{\\Delta}^1_{2n+1}$-Coded Trees",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-26",
+        "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+1}$ set of reals is the projection of a tree on $\\mathbb{N} \\times D$ that is $\\boldsymbol{\\Delta}^1_{2n+1}$ in the codes, where $D$ is the well-ordered set from the closure theorem. For $n = 1$ this is due to Martin and Solovay. Together with closure, this is what keeps the colorings in the odd-level $\\mathbb{G}_0$ dichotomy inside $\\boldsymbol{\\Delta}^1_{2n+1}$.",
+        "axioms": "ZF+DC + Det(Delta^1_{2n})",
+        "horizon_tier": "frontier",
+        "pos": [-63, 37],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": ["Inner models, higher sharps, and generic extensions"],
+            "location": "Theorem 3",
+            "manuscript_id": "ms_g0_odd_levels",
+            "techniques": ["tech_first_failure_games"],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 2
+      },
+      {
+        "id": "fg_odd_level_cofinalities",
+        "title": "Cofinalities of Limit Ordinals Below $\\boldsymbol{\\delta}^1_{2n+1}$",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-26",
+        "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every limit ordinal $\\beta < \\boldsymbol{\\delta}^1_{2n+1}$ either has cofinality $\\omega$, or is the supremum of the range of a function $\\varphi \\colon A \\to \\beta$ on a $\\boldsymbol{\\Delta}^1_{2n+1}$ set $A$ of reals that is bounded below $\\beta$ on every $\\boldsymbol{\\Sigma}^1_1$ subset of $A$, and whose values can be compared at level $2n+1$ with the ranks of nodes in a $\\boldsymbol{\\Delta}^1_{2n+1}$-coded tree that represents $\\beta$. This is used to define the colorings at even levels.",
+        "axioms": "ZF+DC + Det(Delta^1_{2n})",
+        "horizon_tier": "frontier",
+        "pos": [-66, 35],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [],
+            "location": "Theorem 4",
+            "manuscript_id": "ms_g0_odd_levels",
+            "techniques": ["tech_first_failure_games"],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 1
+      },
+      {
+        "id": "fg_g0_souslin_club",
+        "title": "A $\\mathbb{G}_0$ Dichotomy for All $\\kappa$-Souslin Digraphs, via Clubs",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-26",
+        "statement": "Suppose that $\\kappa$ is an infinite ordinal and $G$ is a digraph on $\\mathbb{N}^\\mathbb{N}$ that is the projection of a tree $S$ on $\\kappa \\times \\mathbb{N}^2 \\times \\mathbb{N}$. Then there is a continuous homomorphism from $\\mathbb{G}_0$ to $G$, or $G$ has a prewellordering coloring that is $\\Delta(\\Sigma^{\\clubsuit}_S(\\boldsymbol{\\Pi}^1_1))$, that is, both it and its complement are defined by applying an isomorphism-invariant $\\boldsymbol{\\Pi}^1_1$ condition to the restrictions of $S$ to a club of countable subsets of $\\kappa$. No determinacy is assumed.",
+        "axioms": "ZF+DC",
+        "horizon_tier": "frontier",
+        "pos": [-55, 40],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [],
+            "location": "Theorem 1",
+            "manuscript_id": "ms_even_levels_g0",
+            "techniques": [],
+            "verification": "ai_unverified"
+          }
+        ],
+        "strength_tier": 2
       }
     ],
     "manuscripts": [
@@ -8179,7 +8466,7 @@ window.ISLAND_DATA = {
       {
         "audience": "human",
         "authors": ["Ben Miller (with Claude)"],
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "file": "even-levels.pdf",
         "id": "ms_even_levels_g0",
         "role": "draft",
@@ -8229,7 +8516,7 @@ window.ISLAND_DATA = {
       {
         "audience": "human",
         "authors": ["Ben Miller (with Claude)"],
-        "date": "2026-12-25",
+        "date": "2026-12-26",
         "file": "g0-odd-levels.pdf",
         "id": "ms_g0_odd_levels",
         "role": "draft",
@@ -8506,6 +8793,16 @@ window.ISLAND_DATA = {
         "id": "ms_quotient_fibers",
         "role": "draft",
         "title": "Hyperfinite Kernels and Successors of E_0",
+        "verification": "ai_unverified"
+      },
+      {
+        "audience": "human",
+        "authors": ["Ben Miller (with Claude, ChatGPT & Gemini)"],
+        "date": "2026-12-26",
+        "file": "relative-amenability-v5.pdf",
+        "id": "ms_relative_amenability",
+        "role": "draft",
+        "title": "Relative Amenability of Countable Borel Equivalence Relations",
         "verification": "ai_unverified"
       },
       {
@@ -10729,6 +11026,108 @@ window.ISLAND_DATA = {
         "note": "Produces relations of this kind.",
         "to": "prob_hf_over_hf",
         "type": "relates_to"
+      },
+      {
+        "from": "fg_relative_vn",
+        "note": "The von Neumann dichotomy is the case in which $F$ is equality.",
+        "to": "fg_von_neumann_cber",
+        "type": "generalizes"
+      },
+      {
+        "from": "fg_relative_vn",
+        "note": "Gives a relative von Neumann dichotomy for countable Borel equivalence relations.",
+        "to": "open_relative_vn",
+        "type": "resolves"
+      },
+      {
+        "from": "fg_relative_vn",
+        "note": "The analogue for amenability. The earlier dichotomy also shows when the relation on partial transversals is smooth.",
+        "to": "bg_ccm16_smooth_ideal",
+        "type": "relates_to"
+      },
+      {
+        "from": "fg_relative_vn_normal",
+        "note": "Relative amenability is already hereditary when $F$ is amenable or normal in $E$.",
+        "to": "fg_relative_vn",
+        "type": "extends"
+      },
+      {
+        "from": "bar_relative_restrictions",
+        "note": "Rules out a version of the dichotomy that only looks at Borel restrictions.",
+        "to": "fg_relative_vn",
+        "type": "blocks_strategy"
+      },
+      {
+        "from": "fg_relative_property_t",
+        "note": "For property (T), restrictions suffice after discarding an invariant null set.",
+        "to": "fg_relative_vn",
+        "type": "extends"
+      },
+      {
+        "from": "fg_relative_coset_spaces",
+        "note": "Characterizes the first alternative for a countable group and a subgroup.",
+        "to": "fg_relative_vn",
+        "type": "extends"
+      },
+      {
+        "from": "fg_relative_extensive_amenability",
+        "note": "Gives a sufficient condition, and examples showing that it is not necessary.",
+        "to": "fg_relative_coset_spaces",
+        "type": "extends"
+      },
+      {
+        "from": "open_relative_subrelations",
+        "note": "Asks whether the extensions in the definition of hereditary relative amenability are needed.",
+        "to": "fg_relative_vn",
+        "type": "open_boundary_of"
+      },
+      {
+        "from": "open_relative_subgroups",
+        "note": "Asks whether subgroups are enough to decide the condition on the coset space.",
+        "to": "fg_relative_coset_spaces",
+        "type": "open_boundary_of"
+      },
+      {
+        "from": "fg_g0_odd_levels",
+        "note": "Closure keeps the recursion that builds the coloring at the same level.",
+        "to": "fg_odd_level_closure",
+        "type": "depends_on"
+      },
+      {
+        "from": "fg_g0_odd_levels",
+        "note": "Supplies the tree from which the coloring or the homomorphism is built.",
+        "to": "fg_odd_level_souslin",
+        "type": "depends_on"
+      },
+      {
+        "from": "fg_g0_even_levels",
+        "note": "Handles the limit ordinals of uncountable cofinality.",
+        "to": "fg_odd_level_cofinalities",
+        "type": "depends_on"
+      },
+      {
+        "from": "fg_g0_even_levels",
+        "note": "The even levels are obtained by applying this to suitably coded trees.",
+        "to": "fg_g0_souslin_club",
+        "type": "depends_on"
+      },
+      {
+        "from": "fg_g0_souslin_club",
+        "note": "Analytic digraphs are the case $\\kappa = \\omega$.",
+        "to": "bg_kst99_g0",
+        "type": "relates_to"
+      },
+      {
+        "from": "fg_odd_level_closure",
+        "note": "Theorems of this kind were first proved for all $n$ with higher sharps. Here the proof uses only games.",
+        "to": "bg_zhu17_higher_sharps",
+        "type": "relates_to"
+      },
+      {
+        "from": "fg_odd_level_souslin",
+        "note": "The trees are built on the well-ordered set from the closure theorem.",
+        "to": "fg_odd_level_closure",
+        "type": "depends_on"
       }
     ]
   }
