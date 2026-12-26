@@ -331,6 +331,26 @@ button.active {
   z-index: 19;
 }
 #drop-hud.visible { display: flex; }
+#btn-beach {
+  backdrop-filter: blur(10px);
+  background: rgba(60, 24, 40, 0.78);
+  border: 1px solid rgba(255, 176, 120, 0.7);
+  border-radius: 999px;
+  color: #ffe9d6;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  left: 50%;
+  padding: 10px 16px;
+  position: fixed;
+  top: 64px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 14;
+}
+#btn-beach[hidden] { display: none; }
+#btn-beach:hover { background: rgba(96, 38, 50, 0.9); }
 #left-panel {
   backdrop-filter: blur(14px);
   background: var(--panel);
@@ -940,6 +960,7 @@ html.no-keys .key-hint, html.no-keys .nav-hints { display: none; }
   #walk-hud button { padding: 9px 8px; }
   #drop-hud { border-radius: 14px; white-space: normal; width: max-content; }
   #drop-hud button { flex-shrink: 0; padding: 9px 12px; }
+  #btn-beach { font-size: 12px; left: 8px; padding: 11px 9px; transform: none; }
 }
 @media (max-width: 600px) {
   #walk-hud { bottom: 66px; flex-wrap: wrap; row-gap: 0; }
@@ -1003,7 +1024,7 @@ html.no-keys .key-hint, html.no-keys .nav-hints { display: none; }
     <button id="btn-mode" aria-label="Toggle first-person walk mode or aerial overview" title="Toggle First-Person Walk Mode / Aerial Overview (Shortcut: V)">🥾 Walk Island</button>
     <button id="btn-sound" aria-label="Toggle ambient soundscape" aria-pressed="false" title="Toggle Procedural Spatial Soundscape (Ocean, Waterfalls, Birds, Footsteps)">🔇 Sound Off</button>
     <button class="active" id="btn-quality" aria-label="Toggle graphics quality preset" title="Toggle Graphics Preset (Ultra: GTAO + Bloom + SMAA / Balanced: Direct MSAA)">✨ Ultra</button>
-    <button id="btn-theme" aria-label="Cycle time of day and atmosphere" title="Cycle Atmosphere (Local Time / Sunlit Day / Golden Hour / Moonlit Night)">🌅 Golden Hour</button>
+    <button id="btn-theme" aria-label="Cycle time of day and atmosphere" title="Cycle Atmosphere (Local Time / Sunrise / Sunlit Day / Sunset / Moonlit Night)">🕒 Local</button>
     <button id="btn-overview" aria-label="Reset camera to archipelago overview" title="Reset Aerial View (Shortcut: R)">Overview</button>
     <button class="primary" id="btn-tour" aria-label="Start guided tour of key results">🧭 Tour</button>
     <button id="btn-primer" aria-label="Open plain-language math primer">📖 Primer</button>
@@ -1062,6 +1083,7 @@ html.no-keys .key-hint, html.no-keys .nav-hints { display: none; }
   <div id="insp-body"></div>
 </aside>
 
+<button id="btn-beach" hidden>🏖 Watch the sunset</button>
 <div id="walk-hud">
   <span class="compass" id="hud-compass">N</span>
   <span id="hud-location">Walking the Archipelago · WASD/Arrows: walk · Shift+Arrows: look</span>
@@ -1129,7 +1151,7 @@ html.no-keys .key-hint, html.no-keys .nav-hints { display: none; }
     <div class="legend-grid">
       <div class="legend-item"><strong>Overlook Benches &amp; Proof Verification</strong>Marble + laurel = Proof checked by computer (Lean); Oak + brass lantern = Proof checked by a person; Cedar + teal marker = Proof written, reviewed by AI only; Driftwood + fluttering pages = Proof written, not yet independently checked; Trail signpost = Announced, no proof available here. Barrier/obstruction results appear as standard theorems with crimson arcs pointing to the strategies they rule out.</div>
       <div class="legend-item"><strong>Three-Tier Tropical Sky for Open Questions</strong>Scarlet Macaws circle low above localized open problems; Magnificent Frigatebirds glide high above distant difficult problems; sculpted cumulus clouds mark overarching horizon goals.</div>
-      <div class="legend-item"><strong>Live Astronomical Sun &amp; Phased Moon</strong>Defaults to Local Time, tracking the Sun, Moon, and lunar phase in real time (auto-updating every minute). Cycle the atmosphere button for Sunlit Day, Golden Hour, or Moonlit Night.</div>
+      <div class="legend-item"><strong>Live Astronomical Sun &amp; Phased Moon</strong>Defaults to Local Time, tracking the Sun, Moon, and lunar phase in real time (auto-updating every minute). Cycle the atmosphere button for Sunrise, Sunlit Day, Sunset, or Moonlit Night. When the sun is low, a button offers a view from the beach.</div>
       <div class="legend-item"><strong>Stone Lecterns &amp; Opened Black Boxes</strong>Limestone lecterns hold bound Problem Books: Amber clasp = Open; Sky half-open = Partial progress; Violet partially open = Resolution claimed; Emerald wide-open with wildflowers = Resolved (proved). Proofs eliminating heavy dependencies (<code>drops_dependencies</code>) display an opened matte-black box beside the bench.</div>
       <div class="legend-item"><strong>Functional Tropical Wildlife &amp; Scenery (<code>proof_traits</code>)</strong>🦎 Green Iguana / 🐢 Island Turtle = Playful trick · 🧰 Treasure Chest = Surprising spin-off · 🦜 Toco Toucan = Unifying synthesis · 🦋 Butterflies = Probabilistic · 🌳 Ancient Banyan / Oak = Deep machinery · 🪨 Balance Stones = Delicate · 🐬 Coastal Dolphin Pods &amp; Outrigger Canoes = Offshore landmarks.</div>
       <div class="legend-item"><strong>Drop-to-Walk, Wide Lens &amp; Controls</strong>Press <code>V</code> to drop a pin anywhere on an island or timber bridge; use <code>WASD</code>/Arrows to walk (<code>Shift+WASD</code> to jog, <code>Shift+Arrows</code> or drag to look), and adjust Walk FOV, On-Trail Lock, or Wide Panini Lens in the Walk HUD.</div>
@@ -1146,7 +1168,7 @@ html.no-keys .key-hint, html.no-keys .nav-hints { display: none; }
     </div>
     <p>Everything this page knows about the research is in one file beside it, <code>island-data.js</code>. To see your own field as an island, give <a href="island-data-prompt.md" target="_blank" rel="noopener">the prompt</a> to an AI you have been working with, and put the <code>island-data.js</code> it writes in this page's folder.</p>
     <p id="data-source"></p>
-    <p id="page-version">Page version: 26 December 2026, no. 6</p>
+    <p id="page-version">Page version: 26 December 2026, no. 7</p>
     <div class="file-row">
       <label for="file-data">To preview another data file, choose it or drop it anywhere on this page</label>
       <input accept=".js,.json,.txt" id="file-data" type="file" />
@@ -1880,7 +1902,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     strengthens: 0xfbbf24
   };
 
-  const THEME_ORDER = ["live", "daylight", "golden", "night"];
+  const THEME_ORDER = ["live", "sunrise", "daylight", "golden", "night"];
   const THEME_PRESETS = {
     daylight: {
       ambientColor: 0xcfe0ff,
@@ -1915,36 +1937,70 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       sunIntensity: 4.35
     },
     golden: {
-      ambientColor: 0xd3daff,
-      ambientIntensity: 0.38,
+      ambientColor: 0xc9b8f0,
+      ambientIntensity: 0.40,
       auroraBoost: 0.68,
-      bloomStrength: 0.24,
-      gradeContrast: 1.10,
-      gradeHighlights: 0xfff2da,
-      gradeSaturation: 1.14,
-      gradeShadows: 0xe6e6ff,
-      gradeVignette: 0.26,
-      cloudColor: 0xffc68f,
-      cloudOpacity: 0.74,
-      envIntensity: 0.80,
-      exposure: 1.16,
-      fogColor: 0xcdb3a6,
+      bloomStrength: 0.27,
+      gradeContrast: 1.12,
+      gradeHighlights: 0xfff0d8,
+      gradeSaturation: 1.22,
+      gradeShadows: 0xe8e2ff,
+      gradeVignette: 0.28,
+      cloudColor: 0xffb98a,
+      cloudOpacity: 0.86,
+      dusk: { belt: 0xc0568c, dark: 0x4a2a5c, high: 0xc22d6e, lit: 0xff9440, low: 0xff9a1f, mid: 0xff4a1c, shade: 0x43386f },
+      envIntensity: 0.86,
+      exposure: 1.18,
+      fogColor: 0xb5768a,
       fogDensity: 0.00080,
-      hemiGround: 0x565c47,
-      hemiIntensity: 1.16,
-      hemiSky: 0xdcd6ea,
-      label: "🌅 Golden Hour",
-      oceanDeep: 0x05405f,
-      oceanShallow: 0x23a69f,
-      rimColor: 0xffd296,
-      rimIntensity: 1.05,
-      skyHorizon: 0xf5844c,
-      skyMid: 0xa07c92,
-      skyZenith: 0x1c2f61,
-      starOpacity: 0.18,
-      sunColor: 0xffd08a,
-      sunDir: new THREE.Vector3(0.76, 0.018, -0.65).normalize(),
-      sunIntensity: 4.5
+      hemiGround: 0x5e4a48,
+      hemiIntensity: 1.34,
+      hemiSky: 0xd9b4e0,
+      label: "🌇 Sunset",
+      oceanDeep: 0x10305e,
+      oceanShallow: 0x2a8f9c,
+      rimColor: 0xff9e6b,
+      rimIntensity: 1.15,
+      skyHorizon: 0xd9607a,
+      skyMid: 0x6a3f94,
+      skyZenith: 0x18225e,
+      starOpacity: 0.16,
+      sunColor: 0xffb066,
+      sunDir: new THREE.Vector3(-0.90, 0.048, -0.42).normalize(),
+      sunIntensity: 4.7
+    },
+    sunrise: {
+      ambientColor: 0xdcdcff,
+      ambientIntensity: 0.44,
+      auroraBoost: 0.60,
+      bloomStrength: 0.18,
+      gradeContrast: 1.10,
+      gradeHighlights: 0xfff8ea,
+      gradeSaturation: 1.24,
+      gradeShadows: 0xeae8ff,
+      gradeVignette: 0.18,
+      cloudColor: 0xffdcc8,
+      cloudOpacity: 0.80,
+      dusk: { belt: 0xf08fc0, dark: 0x6d62b0, high: 0xff6f9f, lit: 0xffb06e, low: 0xffcf62, mid: 0xff8a55, shade: 0x5f80d0 },
+      envIntensity: 0.92,
+      exposure: 1.14,
+      fogColor: 0xe6b9bd,
+      fogDensity: 0.00095,
+      hemiGround: 0x6a6a5a,
+      hemiIntensity: 1.22,
+      hemiSky: 0xe2d8f8,
+      label: "🌅 Sunrise",
+      oceanDeep: 0x125a96,
+      oceanShallow: 0x3cc8c4,
+      rimColor: 0xffd9c0,
+      rimIntensity: 1.0,
+      skyHorizon: 0xf7b7a6,
+      skyMid: 0x7d8df0,
+      skyZenith: 0x1c5fc8,
+      starOpacity: 0.0,
+      sunColor: 0xffd2a0,
+      sunDir: new THREE.Vector3(0.978, 0.055, 0.208).normalize(),
+      sunIntensity: 4.4
     },
     night: {
       ambientColor: 0x3b5998,
@@ -2046,6 +2102,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   let activeTechId = null;
   let activeTheme = "live";
   let isNightPreset = false;
+  let lowSun = false; // sunrise or sunset, chosen or by the clock
   let activeTimelineSteps = [];
   let activeVerFilter = "all";
   let ambientMotes = null;
@@ -2145,6 +2202,8 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   let selectedNodeId = null;
   let skyMesh = null;
   let skyMap = null;
+  const duskUniforms = { uLowSun: { value: 0 } };
+  for (const k of ["Belt", "Dark", "High", "Lit", "Low", "Mid", "Shade"]) duskUniforms["uDusk" + k] = { value: new THREE.Color() };
   let smaaPass = null;
   let starField = null;
   let techBridgeGroup = null;
@@ -4490,6 +4549,26 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
 
     // Atmospheric Sky Dome
     const skyGeom = new THREE.SphereGeometry(980, 72, 48);
+    // The colours of the sky while the sun is low: gold to rose above the sun, a pink band over blue shade opposite
+    const duskGLSL = `
+        uniform vec3 uDuskBelt;
+        uniform vec3 uDuskDark;
+        uniform vec3 uDuskHigh;
+        uniform vec3 uDuskLit;
+        uniform vec3 uDuskLow;
+        uniform vec3 uDuskMid;
+        uniform vec3 uDuskShade;
+        uniform float uLowSun;
+        vec3 duskSky(vec3 col, vec3 d, vec3 sunDir) {
+          float h = max(d.y, 0.0);
+          float az = dot(d.xz, sunDir.xz) / max(length(d.xz) * length(sunDir.xz), 0.0001);
+          float toward = smoothstep(-0.65, 1.0, az);
+          vec3 warm = mix(uDuskLow, uDuskMid, smoothstep(0.0, mix(0.05, 0.15, toward), h));
+          warm = mix(warm, uDuskHigh, smoothstep(0.06, mix(0.20, 0.36, toward), h));
+          vec3 cool = mix(uDuskShade, uDuskBelt, smoothstep(0.0, 0.14, h));
+          return mix(col, mix(cool, warm, toward), (1.0 - smoothstep(0.12, 0.62, h)) * uLowSun);
+        }
+`;
     const skyNoiseGLSL = `
 
         float sHash(vec2 p) {
@@ -4520,6 +4599,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
 `;
     const cloudShader = `
 ${skyNoiseGLSL}
+${duskGLSL}
         uniform vec3 uCloudColor;
         uniform float uCloudOpacity;
         uniform float uDirectOutput;
@@ -4555,7 +4635,7 @@ ${skyNoiseGLSL}
           // The upper half of the sky, seen from below, on a disc: overhead in the middle, horizon at the rim
           vec2 q0 = vUv * 2.0 - 1.0;
           float rr = dot(q0, q0);
-          vec3 added = vec3(0.0);
+          vec3 added = vec3(0.0), sky = vec3(0.0);
           float through = 1.0;
           if (rr < 1.02) {
           vec3 vWorldDir = vec3(2.0 * q0.x, 1.0 - rr, 2.0 * q0.y) / (1.0 + rr);
@@ -4566,35 +4646,26 @@ ${skyNoiseGLSL}
           float sunDot = max(cosTheta, 0.0001);
 
           // 1. Rayleigh-inspired zenith/horizon scattering + tropical sunset horizon bands
-          float sunsetAmt = smoothstep(0.30, 0.02, sunDir.y) * smoothstep(-0.14, -0.02, sunDir.y);
+          float sunsetAmt = uLowSun;
           vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.24, pow(h, 0.82)));
           col = mix(col, uZenith, smoothstep(0.18, 0.86, h));
           float horizonBelt = exp(-d.y * d.y * 64.0);
           col = mix(col, mix(uHorizon, uSunColor, 0.20), horizonBelt * 0.28);
 
-          if (sunsetAmt > 0.005) {
-            float az = clamp(dot(normalize(vec2(d.x, d.z)), normalize(vec2(sunDir.x, sunDir.z))), 0.0, 1.0);
-            float dyR = d.y - 0.008;
-            float dyO = d.y - 0.068;
-            float dyY = d.y - 0.125;
-            float redBand = exp(-dyR * dyR * 220.0) * (0.34 + 0.66 * pow(az, 1.4));
-            float orangeBand = exp(-dyO * dyO * 78.0) * (0.28 + 0.72 * pow(az, 1.6));
-            float yellowWash = exp(-dyY * dyY * 46.0) * (0.20 + 0.80 * pow(az, 1.8));
-            col = mix(col, vec3(0.88, 0.20, 0.14), redBand * 0.66 * sunsetAmt);
-            col = mix(col, vec3(0.98, 0.48, 0.14), orangeBand * 0.52 * sunsetAmt);
-            col = mix(col, vec3(1.00, 0.78, 0.36), yellowWash * 0.32 * sunsetAmt);
-          }
+          if (uLowSun > 0.005) col = duskSky(col, d, sunDir);
 
           // 2. Purely radial atmospheric glow + crisp round solar/lunar disc (naturally occluded by 3D ocean)
           float angDist = 1.0 - sunDot;
           float softHalo = exp(-angDist * 42.0) * 0.24 + exp(-angDist * 8.0) * (0.12 + 0.12 * sunsetAmt);
-          float diskEdge0 = mix(0.99944, 0.99924, sunsetAmt);
-          float diskEdge1 = mix(0.99966, 0.99948, sunsetAmt);
+          float diskEdge0 = mix(0.99944, 0.99890, sunsetAmt);
+          float diskEdge1 = mix(0.99966, 0.99912, sunsetAmt);
           float sunDisk = smoothstep(diskEdge0, diskEdge1, cosTheta) * 1.75;
-          vec3 glowCol = mix(uSunColor, vec3(1.0, 0.70, 0.28), sunsetAmt * 0.60);
-          vec3 diskCol = mix(uSunColor, vec3(1.0, 0.90, 0.56), sunsetAmt * 0.65);
+          vec3 glowCol = mix(uSunColor, uDuskLow, sunsetAmt * 0.75);
+          vec3 diskCol = mix(uSunColor, mix(uDuskLow, vec3(1.0, 0.93, 0.66), 0.55), sunsetAmt * 0.8);
           float sunVis = smoothstep(-0.04, 0.015, sunDir.y);
           col += (glowCol * softHalo) * sunVis;
+
+          sky = col;
 
           // 2c. Thin ice cloud far above everything else: long combed streaks and faint ripples
           if (d.y > 0.02) {
@@ -4610,11 +4681,58 @@ ${skyNoiseGLSL}
             float wisp = smoothstep(0.34, 0.86, comb * 0.74 + hair * 0.36) * cover;
             float toSun = pow(sunDot, 6.0);
             vec3 wCol = mix(mix(uHorizon, uCloudColor, 0.62), uSunColor * 1.06, 0.25 + 0.45 * toSun);
-            wCol = mix(wCol, mix(vec3(0.93, 0.42, 0.34), vec3(1.0, 0.72, 0.40), toSun), sunsetAmt * 0.72);
+            wCol = mix(wCol, mix(uDuskHigh, uDuskLit, smoothstep(0.25, 0.97, cosTheta)) * 1.12, sunsetAmt * 0.88);
             float wAmt = 0.62 * smoothstep(0.03, 0.26, d.y) * mix(1.0, 0.16, smoothstep(0.0, 0.6, uMoonVis));
             float veil = wisp * wAmt;
-            added = max(col, wCol) * veil;
+            added = mix(max(col, wCol), wCol, uLowSun * 0.7) * veil;
             through = 1.0 - veil;
+          }
+
+          if (uLowSun > 0.005) {
+            vec2 sunAz = normalize(sunDir.xz);
+            float toSun = smoothstep(-0.1, 0.98, cosTheta);
+            vec3 lit = mix(mix(uDuskHigh, uDuskBelt, 0.4), uDuskLit * 1.25, toSun);
+
+            // 2d. A broken field of small high clouds, lit from below and from the side of the sun
+            if (d.y > 0.05) {
+              vec2 p = d.xz / (d.y + 0.10) * 1.15 + vec2(uTime * 0.006, uTime * 0.002);
+              vec2 along = vec2(dot(p, vec2(0.80, 0.60)), dot(p, vec2(-0.60, 0.80)));
+              vec2 cell = along * vec2(1.9, 4.6) + (sFbm(along * 1.3 + 2.0) - 0.5) * 2.4;
+              float here = sFbm(cell);
+              float next = sFbm(cell + vec2(dot(sunAz, vec2(0.80, 0.60)), dot(sunAz, vec2(-0.60, 0.80))) * 0.34);
+              float field = smoothstep(0.38, 0.58, sFbm(along * 0.42 + vec2(9.1, 4.4)));
+              float puff = smoothstep(0.42, 0.68, here) * field * smoothstep(0.05, 0.20, d.y) * uLowSun;
+              float side = clamp(0.55 + (here - next) * 3.2, 0.0, 1.0);
+              vec3 pCol = mix(mix(uDuskDark, uMid, 0.35), lit, side);
+              float a = puff * 0.74;
+              added = mix(added, pCol, a);
+              through *= 1.0 - a;
+            }
+
+            // 2e. Far out over the sea: thin bars of cloud, and heaped clouds standing on the horizon
+            float turn = atan(d.x * sunAz.y - d.z * sunAz.x, dot(d.xz, sunAz));
+            float behind = 1.0 - smoothstep(2.5, 3.0, abs(turn));
+            float bars = smoothstep(0.50, 0.66, sFbm(vec2(turn * 3.1 + uTime * 0.002, d.y * 44.0 + sFbm(vec2(turn * 5.0, 3.0)) * 1.6)));
+            bars *= smoothstep(0.035, 0.07, d.y) * (1.0 - smoothstep(0.12, 0.24, d.y)) * behind * uLowSun;
+            vec3 barCol = mix(mix(uDuskDark, uDuskHigh, 0.35), lit * 1.15, toSun * 0.55 + 0.30 * smoothstep(0.66, 0.50, sFbm(vec2(turn * 3.1 + uTime * 0.002, d.y * 44.0 - 0.7))));
+            added = mix(added, barCol, bars * 0.72);
+            through *= 1.0 - bars * 0.72;
+
+            float mass = smoothstep(0.42, 0.66, sFbm(vec2(turn * 2.3 + 7.0, 1.5))) * smoothstep(0.10, 0.34, abs(turn)) * behind;
+            float top = mass * (0.045 + 0.13 * sFbm(vec2(turn * 6.5, 5.0)) ) * (0.72 + 0.62 * sFbm(vec2(turn * 21.0, d.y * 26.0)));
+            float heap = smoothstep(0.0, 0.007, top - d.y) * step(0.004, top) * uLowSun;
+            float edge = 1.0 - smoothstep(0.0, 0.030, top - d.y);
+            float lump = sFbm(vec2(turn * 24.0, d.y * 40.0));
+            vec3 heapCol = mix(uDuskDark, mix(uDuskDark, lit, 0.55), smoothstep(0.35, 0.70, lump));
+            heapCol = mix(heapCol, lit * 1.2, edge * (0.35 + 0.65 * toSun));
+            heapCol = mix(duskSky(col, vec3(d.x, 0.02, d.z), sunDir), heapCol, smoothstep(-0.01, 0.06, d.y) * 0.85);
+            added = mix(added, heapCol, heap * 0.92);
+            through *= 1.0 - heap * 0.92;
+
+            // 2f. Broad shafts of light fanning out from the sun
+            float fan = atan(d.y - sunDir.y + 0.02, turn);
+            float shaft = smoothstep(0.44, 0.70, sNoise(vec2(fan * 6.0 + 3.0, uTime * 0.012)) * 0.65 + sNoise(vec2(fan * 15.0, 7.0 - uTime * 0.01)) * 0.35);
+            added += uDuskLow * shaft * pow(max(cosTheta, 0.0), 5.0) * smoothstep(0.02, 0.16, d.y) * (1.0 - smoothstep(0.35, 0.75, d.y)) * 0.20 * uLowSun * step(0.0, sunDir.y);
           }
 
           // 3. 16-step volumetric raymarched cumulus cloud slab (above horizon)
@@ -4641,10 +4759,9 @@ ${skyNoiseGLSL}
                 float lit = mix(0.28, 1.0, beer) * (0.65 + 0.35 * powder);
 
                 vec3 ambCol = mix(uMid, uHorizon, 0.55) * 0.58;
-                vec3 sunsetUnder = mix(vec3(0.86, 0.24, 0.18), vec3(1.0, 0.58, 0.20), pow(sunDot, 2.0));
-                ambCol = mix(ambCol, sunsetUnder * 0.82, sunsetAmt * 0.55);
+                ambCol = mix(ambCol, mix(uDuskDark, uDuskHigh, 0.30), sunsetAmt * 0.85);
                 vec3 sunCol = uCloudColor * uSunColor * (0.95 + 0.55 * silverLining);
-                sunCol = mix(sunCol, vec3(1.0, 0.76, 0.34) * (1.05 + 0.55 * silverLining), sunsetAmt * 0.52);
+                sunCol = mix(sunCol, mix(uDuskHigh, uDuskLit, smoothstep(-0.1, 0.9, cosTheta)) * (1.0 + 0.35 * min(silverLining, 2.0)), sunsetAmt * 0.85);
                 vec3 cCol = mix(ambCol, sunCol, lit);
 
                 float alphaStep = 1.0 - exp(-dens * stepLen * 0.52);
@@ -4684,6 +4801,7 @@ ${skyNoiseGLSL}
           }
 
           }
+          if (uLowSun > 0.005) added += sky * through;
           gl_FragColor = vec4(added, through);
         }
       `;
@@ -4691,6 +4809,7 @@ ${skyNoiseGLSL}
       depthWrite: false,
       side: THREE.BackSide,
       uniforms: {
+        ...duskUniforms,
         uCloudColor: { value: new THREE.Color(THEME_PRESETS.daylight.cloudColor) },
         uCloudOpacity: { value: THEME_PRESETS.daylight.cloudOpacity },
         uDirectOutput: { value: qualityMode === "ultra" ? 0.0 : 1.0 },
@@ -4732,6 +4851,7 @@ ${skyNoiseGLSL}
         uniform vec3 uZenith;
         varying vec3 vWorldDir;
 ${skyNoiseGLSL}
+${duskGLSL}
         void main() {
           vec3 d = normalize(vWorldDir);
           vec3 sunDir = normalize(uSunDir);
@@ -4740,35 +4860,28 @@ ${skyNoiseGLSL}
           float sunDot = max(cosTheta, 0.0001);
 
           // 1. Rayleigh-inspired zenith/horizon scattering + tropical sunset horizon bands
-          float sunsetAmt = smoothstep(0.30, 0.02, sunDir.y) * smoothstep(-0.14, -0.02, sunDir.y);
-          vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.24, pow(h, 0.82)));
+          float sunsetAmt = uLowSun;
+          bool painted = uLowSun > 0.005 && d.y > 0.0; // then the map below holds the sky as well as the clouds
+          vec3 col = vec3(0.0);
+          if (!painted) {
+          col = mix(uHorizon, uMid, smoothstep(0.0, 0.24, pow(h, 0.82)));
           col = mix(col, uZenith, smoothstep(0.18, 0.86, h));
           float horizonBelt = exp(-d.y * d.y * 64.0);
           col = mix(col, mix(uHorizon, uSunColor, 0.20), horizonBelt * 0.28);
 
-          if (sunsetAmt > 0.005) {
-            float az = clamp(dot(normalize(vec2(d.x, d.z)), normalize(vec2(sunDir.x, sunDir.z))), 0.0, 1.0);
-            float dyR = d.y - 0.008;
-            float dyO = d.y - 0.068;
-            float dyY = d.y - 0.125;
-            float redBand = exp(-dyR * dyR * 220.0) * (0.34 + 0.66 * pow(az, 1.4));
-            float orangeBand = exp(-dyO * dyO * 78.0) * (0.28 + 0.72 * pow(az, 1.6));
-            float yellowWash = exp(-dyY * dyY * 46.0) * (0.20 + 0.80 * pow(az, 1.8));
-            col = mix(col, vec3(0.88, 0.20, 0.14), redBand * 0.66 * sunsetAmt);
-            col = mix(col, vec3(0.98, 0.48, 0.14), orangeBand * 0.52 * sunsetAmt);
-            col = mix(col, vec3(1.00, 0.78, 0.36), yellowWash * 0.32 * sunsetAmt);
+          if (uLowSun > 0.005) col = duskSky(col, d, sunDir);
           }
 
           // 2. Purely radial atmospheric glow + crisp round solar/lunar disc (naturally occluded by 3D ocean)
           float angDist = 1.0 - sunDot;
           float softHalo = exp(-angDist * 42.0) * 0.24 + exp(-angDist * 8.0) * (0.12 + 0.12 * sunsetAmt);
-          float diskEdge0 = mix(0.99944, 0.99924, sunsetAmt);
-          float diskEdge1 = mix(0.99966, 0.99948, sunsetAmt);
+          float diskEdge0 = mix(0.99944, 0.99890, sunsetAmt);
+          float diskEdge1 = mix(0.99966, 0.99912, sunsetAmt);
           float sunDisk = smoothstep(diskEdge0, diskEdge1, cosTheta) * 1.75;
-          vec3 glowCol = mix(uSunColor, vec3(1.0, 0.70, 0.28), sunsetAmt * 0.60);
-          vec3 diskCol = mix(uSunColor, vec3(1.0, 0.90, 0.56), sunsetAmt * 0.65);
+          vec3 glowCol = mix(uSunColor, uDuskLow, sunsetAmt * 0.75);
+          vec3 diskCol = mix(uSunColor, mix(uDuskLow, vec3(1.0, 0.93, 0.66), 0.55), sunsetAmt * 0.8);
           float sunVis = smoothstep(-0.04, 0.015, sunDir.y);
-          col += (glowCol * softHalo + diskCol * sunDisk) * sunVis;
+          col += (painted ? diskCol * sunDisk : glowCol * softHalo + diskCol * sunDisk) * sunVis;
 
           // 2b. Astronomically Phased Moon with subtle lunar maria & silvery halo
           vec3 moonDir = normalize(uMoonDir);
@@ -4812,6 +4925,8 @@ ${skyNoiseGLSL}
           if (uDirectOutput > 0.5) {
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
+            float grey = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+            gl_FragColor.rgb = clamp((mix(vec3(grey), gl_FragColor.rgb, 1.0 + 0.30 * uLowSun) - 0.5) * (1.0 + 0.08 * uLowSun) + 0.5, 0.0, 1.0);
           }
         }
       `
@@ -4827,6 +4942,7 @@ ${skyNoiseGLSL}
       depthWrite: false,
       side: THREE.BackSide,
       uniforms: {
+        ...duskUniforms,
         uGround: { value: new THREE.Color(0x165e73) },
         uHorizon: { value: new THREE.Color(0xd2ecfc) },
         uMid: { value: new THREE.Color(0x5ba3d9) },
@@ -4842,6 +4958,7 @@ ${skyNoiseGLSL}
         }
       `,
       fragmentShader: `
+${duskGLSL}
         uniform vec3 uGround;
         uniform vec3 uHorizon;
         uniform vec3 uMid;
@@ -4854,6 +4971,7 @@ ${skyNoiseGLSL}
           float h = d.y;
           vec3 skyCol = mix(uHorizon, uMid, smoothstep(0.0, 0.28, max(h, 0.0)));
           skyCol = mix(skyCol, uZenith, smoothstep(0.20, 0.85, max(h, 0.0)));
+          skyCol = duskSky(skyCol, d, normalize(uSunDir));
           vec3 col = h >= 0.0 ? skyCol : mix(uHorizon * 0.72, uGround, smoothstep(0.0, 0.38, -h));
           float sunDot = max(dot(d, normalize(uSunDir)), 0.0001);
           col += uSunColor * pow(sunDot, 14.0) * 0.45;
@@ -5087,7 +5205,7 @@ ${skyNoiseGLSL}
     const SIZE = isMobile ? 1024 : 1536, STRIPS = isMobile ? 16 : 24;
     const makeTarget = () => new THREE.WebGLRenderTarget(SIZE, SIZE, { depthBuffer: false, magFilter: THREE.LinearFilter, minFilter: THREE.LinearFilter, type: THREE.HalfFloatType });
     let [older, newer, next] = [makeTarget(), makeTarget(), makeTarget()];
-    const names = ["uCloudColor", "uCloudOpacity", "uHorizon", "uMid", "uMoonVis", "uSunColor", "uSunDir", "uTime", "uZenith"];
+    const names = [...Object.keys(duskUniforms), "uCloudColor", "uCloudOpacity", "uHorizon", "uMid", "uMoonVis", "uSunColor", "uSunDir", "uTime", "uZenith"];
     const uniforms = {};
     for (const n of names) uniforms[n] = { value: null };
     const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ blending: THREE.NoBlending, depthTest: false, depthWrite: false, fragmentShader, uniforms, vertexShader: SCREEN_VERTEX }));
@@ -5103,7 +5221,7 @@ ${skyNoiseGLSL}
       }
     };
     // Has the light changed too much to fade over? (A new time of day was chosen, or the page has just opened)
-    const lookJumped = () => names.some(n => {
+    const lookJumped = () => (live.uLowSun.value > 0.005) !== (uniforms.uLowSun.value > 0.005) || names.some(n => {
       const v = live[n].value, u = uniforms[n].value;
       if (n === "uTime") return Math.abs(v - u) > 30;
       if (typeof v === "number") return Math.abs(v - u) > 0.03;
@@ -5265,6 +5383,10 @@ ${skyNoiseGLSL}
       transparent: true,
       uniforms: {
         uBedHalfSpan: { value: bedHalfSpan },
+        uDuskHigh: duskUniforms.uDuskHigh,
+        uDuskLow: duskUniforms.uDuskLow,
+        uDuskMid: duskUniforms.uDuskMid,
+        uLowSun: duskUniforms.uLowSun,
         uBedMap: { value: bedTex },
         uDeepColor: { value: new THREE.Color(p.oceanDeep) },
         uDirectOutput: { value: qualityMode === "ultra" ? 0.0 : 1.0 },
@@ -5313,6 +5435,10 @@ ${skyNoiseGLSL}
       `,
       fragmentShader: `
         uniform float uBedHalfSpan;
+        uniform vec3 uDuskHigh;
+        uniform vec3 uDuskLow;
+        uniform vec3 uDuskMid;
+        uniform float uLowSun;
         uniform sampler2D uBedMap;
         uniform vec3 uDeepColor;
         uniform float uDirectOutput;
@@ -5405,18 +5531,27 @@ ${skyNoiseGLSL}
 
           // Analytical sky-dome & solar-scatter reflection (zero extra FBO pass, Safari-safe)
           vec3 R = reflect(-V, N);
+          vec2 rayFlat = -V.xz / max(length(V.xz), 0.0001);
           float rElev = clamp(R.y, 0.0, 1.0);
           vec3 skyRefl = mix(uSkyHorizon, uSkyZenith, pow(rElev, 0.58));
+          float sunSide = 0.0;
+          if (uLowSun > 0.005) {
+            // Water toward the low sun carries the colours of the sky above it
+            sunSide = smoothstep(-0.25, 1.0, dot(rayFlat, normalize(L.xz)));
+            vec3 warm = mix(uDuskLow, uDuskMid, smoothstep(0.02, 0.16, rElev));
+            warm = mix(warm, uDuskHigh, smoothstep(0.10, 0.42, rElev));
+            skyRefl = mix(skyRefl, warm, uLowSun * sunSide * 0.85);
+          }
           float sunReflGlow = pow(max(dot(R, L), 0.0), 10.0) * 0.42;
           vec3 envRefl = skyRefl + uSunColor * sunReflGlow;
           vec3 refl = mix(waterCol, envRefl, clamp((fresnel * 0.82 + 0.03) * mix(1.12, 0.84, wind), 0.0, 0.88));
 
           // Crisp sun glitter + broad tropical sunset sun-path across the waves
-          float sunsetWater = smoothstep(0.30, 0.02, L.y) * smoothstep(-0.10, -0.01, L.y);
+          float sunsetWater = uLowSun;
           vec3 H = normalize(L + V);
           float ndh = max(dot(N, H), 0.0001);
-          float spec = pow(ndh, 210.0) * (1.65 + sunsetWater * 1.35) + pow(ndh, 26.0) * (0.18 + sunsetWater * 0.42);
-          refl = mix(refl, refl + vec3(1.0, 0.44, 0.16) * pow(ndh, 14.0) * 0.32, sunsetWater);
+          float spec = pow(ndh, 210.0) * (1.65 + sunsetWater * 0.60) + pow(ndh, 26.0) * (0.18 + sunsetWater * 0.20);
+          refl += uDuskMid * pow(ndh, 14.0) * 0.38 * sunsetWater;
 
           // Sun glitter: many small flashes inside a broad patch under the sun
           float glintArea = pow(max(dot(normalize(mix(vec3(0.0, 1.0, 0.0), N, 0.45)), H), 0.0001), 34.0);
@@ -5478,11 +5613,14 @@ ${skyNoiseGLSL}
           float fogFactor = clamp(1.0 - exp(-(fogArg * fogArg)), 0.0, 1.0);
           float mie = pow(max(dot(rayDir, L), 0.0001), 6.0);
           vec3 hazeCol = mix(uFogColor, uSunColor * 0.92, mie * 0.36 * (0.4 + 0.6 * fogFactor));
+          hazeCol = mix(hazeCol, mix(uDuskMid, uDuskLow, sunSide), uLowSun * sunSide * 0.7);
           col = mix(col, hazeCol, fogFactor);
           gl_FragColor = vec4(col, alpha);
           if (uDirectOutput > 0.5) {
             #include <tonemapping_fragment>
             #include <colorspace_fragment>
+            float grey = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+            gl_FragColor.rgb = clamp((mix(vec3(grey), gl_FragColor.rgb, 1.0 + 0.30 * uLowSun) - 0.5) * (1.0 + 0.08 * uLowSun) + 0.5, 0.0, 1.0);
           }
         }
       `
@@ -5634,23 +5772,29 @@ ${skyNoiseGLSL}
     const lerpColorHex = (cA, cB, t) => new THREE.Color(cA).lerp(new THREE.Color(cB), t).getHex();
     const lerpNum = (a, b, t) => a + (b - a) * t;
 
+    // West in the evening, east in the morning
+    const lowSunLook = Math.sin(azimRad) > 0 ? THEME_PRESETS.sunrise : THEME_PRESETS.golden;
     let baseA, baseB, w;
-    if (elevDeg <= -9) {
+    if (elevDeg <= -12) {
       baseA = THEME_PRESETS.night;
       baseB = THEME_PRESETS.night;
       w = 0;
-    } else if (elevDeg < -2) {
+    } else if (elevDeg < -6) {
       baseA = THEME_PRESETS.night;
       baseB = THEME_PRESETS.twilight;
-      w = (elevDeg + 9) / 7;
-    } else if (elevDeg < 5) {
+      w = (elevDeg + 12) / 6;
+    } else if (elevDeg < 0) {
       baseA = THEME_PRESETS.twilight;
-      baseB = THEME_PRESETS.golden;
-      w = (elevDeg + 2) / 7;
+      baseB = lowSunLook;
+      w = (elevDeg + 6) / 6;
+    } else if (elevDeg < 7) {
+      baseA = lowSunLook;
+      baseB = lowSunLook;
+      w = 0;
     } else if (elevDeg < 18) {
-      baseA = THEME_PRESETS.golden;
+      baseA = lowSunLook;
       baseB = THEME_PRESETS.daylight;
-      w = (elevDeg - 5) / 13;
+      w = (elevDeg - 7) / 11;
     } else {
       baseA = THEME_PRESETS.daylight;
       baseB = THEME_PRESETS.daylight;
@@ -5684,6 +5828,7 @@ ${skyNoiseGLSL}
       bloomStrength: lerpNum(baseA.bloomStrength, baseB.bloomStrength, w),
       cloudColor: lerpColorHex(baseA.cloudColor, baseB.cloudColor, w),
       cloudOpacity: lerpNum(baseA.cloudOpacity, baseB.cloudOpacity, w),
+      dusk: lowSunLook.dusk,
       envIntensity: lerpNum(baseA.envIntensity, baseB.envIntensity, w),
       exposure: lerpNum(baseA.exposure, baseB.exposure, w),
       fogColor: lerpColorHex(baseA.fogColor, baseB.fogColor, w),
@@ -5731,6 +5876,8 @@ ${skyNoiseGLSL}
     activeTheme = themeKey;
     const p = themeKey === "live" ? buildLiveThemePreset() : THEME_PRESETS[themeKey];
     isNightPreset = themeKey === "night" || themeKey === "twilight" || (p.starOpacity ?? 0) >= 0.5;
+    const sunNow = p.skySunDir || p.sunDir;
+    lowSun = !p.isNight && sunNow.y > -0.09 && sunNow.y < 0.13;
     renderer.toneMappingExposure = p.exposure;
     scene.background = new THREE.Color(p.fogColor);
     scene.fog = new THREE.FogExp2(p.fogColor, p.fogDensity);
@@ -5767,6 +5914,9 @@ ${skyNoiseGLSL}
       skyMesh.material.uniforms.uMoonPhase.value = p.moonPhase !== undefined ? p.moonPhase : fallbackLunar.phase;
       skyMesh.material.uniforms.uMoonVis.value = p.moonVis !== undefined ? p.moonVis : (themeKey === "twilight" ? 0.92 : 0.0);
     }
+    if (p.dusk) for (const k in p.dusk) duskUniforms["uDusk" + k[0].toUpperCase() + k.slice(1)].value.setHex(p.dusk[k]);
+    duskUniforms.uLowSun.value = THREE.MathUtils.smoothstep(-sunNow.y, -0.30, -0.02) * THREE.MathUtils.smoothstep(sunNow.y, -0.14, -0.02);
+    updateBeachButton();
     skyMesh.material.uniforms.uCloudColor.value.setHex(p.cloudColor);
     skyMesh.material.uniforms.uCloudOpacity.value = p.cloudOpacity;
 
@@ -5790,19 +5940,19 @@ ${skyNoiseGLSL}
     terrainUniforms.uSunDir.value.copy(p.sunDir);
     const isNightish = themeKey === "twilight" || Boolean(p.isNight);
     if (terrainUniforms.uNightRim) {
-      terrainUniforms.uNightRim.value = isNightish ? 0.36 : (themeKey === "golden" ? 0.08 : 0.0);
+      terrainUniforms.uNightRim.value = isNightish ? 0.36 : (lowSun ? 0.08 : 0.0);
     }
     if (ambientMotes) {
       ambientMotes.mat.color.setHex(isNightish ? 0xbef264 : 0xfff3c4);
-      ambientMotes.mat.opacity = isNightish ? 0.85 : (themeKey === "golden" ? 0.56 : 0.40);
+      ambientMotes.mat.opacity = isNightish ? 0.85 : (lowSun ? 0.56 : 0.40);
       ambientMotes.mat.size = isNightish ? 0.44 : 0.28;
     }
     if (pathLanternGlowMat) {
-      pathLanternGlowMat.opacity = isNightish ? 0.62 : (themeKey === "golden" ? 0.30 : 0.0);
-      pathLanternFlameMat.opacity = isNightish ? 1.0 : (themeKey === "golden" ? 0.9 : 0.0);
+      pathLanternGlowMat.opacity = isNightish ? 0.62 : (lowSun ? 0.30 : 0.0);
+      pathLanternFlameMat.opacity = isNightish ? 1.0 : (lowSun ? 0.9 : 0.0);
     }
     if (pathLanternPoolMat) {
-      pathLanternPoolMat.opacity = isNightish ? 0.46 : (themeKey === "golden" ? 0.22 : 0.0);
+      pathLanternPoolMat.opacity = isNightish ? 0.46 : (lowSun ? 0.22 : 0.0);
     }
 
     if (oceanMesh) {
@@ -5851,6 +6001,65 @@ ${skyNoiseGLSL}
     }
     const btn = document.getElementById("btn-theme");
     if (btn) btn.textContent = p.label;
+  }
+
+  // --- A view of the low sun from the beach ---
+  const palmSpots = [];
+  let beachSpot = null, beachCheck = 0;
+  // The stretch of sand with open sea toward the sun and, if possible, palms at the sides of the view
+  function findBeachSpot() {
+    const sun = (skyMesh.material.uniforms.uSunDir.value), len = Math.hypot(sun.x, sun.z) || 1;
+    const fx = sun.x / len, fz = sun.z / len;
+    if (beachSpot && beachSpot.fx * fx + beachSpot.fz * fz > 0.9998) return beachSpot;
+    let best = null;
+    for (let x = -220; x <= 220; x += 2.5) for (let z = -185; z <= 185; z += 2.5) {
+      const y = getTerrainHeight(x, z);
+      if (y < 0.7 || y > 1.5) continue;
+      let shore = 0;
+      for (let t = 2; t <= 14 && !shore; t += 2) if (getTerrainHeight(x + fx * t, z + fz * t) < -0.1) shore = t;
+      if (!shore) continue;
+      let open = true;
+      for (let t = shore + 3; t < 330 && open; t += t < 60 ? 3 : 7) {
+        for (const side of [-0.25, -0.12, 0, 0.12, 0.25]) {
+          if (getTerrainHeight(x + (fx - fz * side) * t, z + (fz + fx * side) * t) > (side ? 0.5 : -0.05)) { open = false; break; }
+        }
+      }
+      if (!open || !getWalkableSurface(x, z).walkable) continue;
+      // Sand beside and behind the shoreline, not the foot of a hill
+      const rise = Math.max(0, getTerrainHeight(x - fz * 6, z + fx * 6) - 1.6) + Math.max(0, getTerrainHeight(x + fz * 6, z - fx * 6) - 1.6);
+      let score = -Math.abs(shore - 6) * 0.05 - rise * 0.25, left = 0, right = 0;
+      for (const p of palmSpots) {
+        const dx = p.x - x, dz = p.z - z, dist = Math.hypot(dx, dz);
+        if (dist > 26) continue;
+        if (dist < 2.6) { score -= 3; continue; }
+        const ahead = (dx * fx + dz * fz) / dist, side = (dz * fx - dx * fz) / dist;
+        if (ahead < 0.62) continue;
+        if (Math.abs(side) < 0.26 || (dist < 7 && Math.abs(side) < 0.5)) score -= 1.5;
+        else if (side < 0) left += 9 / (dist + 3);
+        else right += 9 / (dist + 3);
+      }
+      score += Math.min(1.4, left) + Math.min(1.4, right);
+      for (const [px, pz, size] of placedProps) if (Math.hypot(px - x, pz - z) < size + 3) { score -= 2; break; }
+      if (!best || score > best.score) best = { fx, fz, score, x, z };
+    }
+    return beachSpot = best;
+  }
+  function goToBeach() {
+    const spot = findBeachSpot();
+    if (!spot) return;
+    if (walkOnTrails) document.getElementById("btn-trail-lock").click(); // the best spots are off the trails
+    enterWalkMode(spot.x, spot.z, spot.x + spot.fx * 50, spot.z + spot.fz * 50);
+    walkState.targetPitch = walkState.pitch = 0.07;
+    updateBeachButton();
+  }
+  function updateBeachButton() {
+    const btn = document.getElementById("btn-beach");
+    if (!btn) return;
+    const there = camMode === "walk" && beachSpot && Math.hypot(walkState.pos.x - beachSpot.x, walkState.pos.z - beachSpot.z) < 8;
+    const show = lowSun && !there && !dropMode;
+    if (btn.hidden === !show) return;
+    btn.hidden = !show;
+    btn.textContent = skyMesh.material.uniforms.uSunDir.value.x > 0 ? "🏖 Watch the sunrise" : "🏖 Watch the sunset";
   }
 
   // --- Camera Modes (Aerial Orbit <-> Drop-to-Walk <-> First-Person Walk Mode) ---
@@ -5975,6 +6184,7 @@ ${skyNoiseGLSL}
     // Auto-tuck the left explorer panel so peripheral vision fills the screen
     const leftPanel = document.getElementById("left-panel");
     if (leftPanel) leftPanel.classList.add("collapsed");
+    updateCameraViewOffset();
 
     if (csm) {
       csm.maxFar = 175;
@@ -6900,7 +7110,7 @@ ${skyNoiseGLSL}
         blending: THREE.AdditiveBlending,
         color: 0xffb85c,
         map: glowTex,
-        opacity: isNightPreset ? 0.46 : (activeTheme === "golden" ? 0.22 : 0.0),
+        opacity: isNightPreset ? 0.46 : (lowSun ? 0.22 : 0.0),
         ...GROUND_PAINT
       });
       const poolInst = new THREE.Mesh(poolGeom, pathLanternPoolMat);
@@ -6930,7 +7140,7 @@ ${skyNoiseGLSL}
         color: 0xffd584,
         depthWrite: false,
         map: glowTex,
-        opacity: isNightPreset ? 0.92 : (activeTheme === "golden" ? 0.52 : 0.0),
+        opacity: isNightPreset ? 0.92 : (lowSun ? 0.52 : 0.0),
         size: 1.5,
         sizeAttenuation: true,
         transparent: true
@@ -7946,6 +8156,7 @@ ${skyNoiseGLSL}
 
         const scale = 0.95 + hash2(x * 3.1, z * 2.7) * 1.05;
         const speciesRoll = hash2(x * 1.13 + 5.2, z * 1.71 - 2.4);
+        if (speciesRoll >= 0.48) palmSpots.push({ x, z });
         if (y < 3.8 && speciesRoll < 0.28) {
           broadleafs.push({ scale: scale * 0.95, x, y, z });
         } else if (y < 5.4 && speciesRoll >= 0.28 && speciesRoll < 0.48) {
@@ -13673,6 +13884,7 @@ ${skyNoiseGLSL}
     document.getElementById("btn-quality").addEventListener("click", () => {
       applyQualityMode(qualityMode === "ultra" ? "balanced" : "ultra");
     });
+    document.getElementById("btn-beach").addEventListener("click", goToBeach);
     document.getElementById("btn-theme").addEventListener("click", () => {
       const nextIdx = (THEME_ORDER.indexOf(activeTheme) + 1) % THEME_ORDER.length;
       applyTheme(THEME_ORDER[nextIdx]);
@@ -14261,6 +14473,7 @@ ${skyNoiseGLSL}
       skyMesh.position.copy(camera.position);
       skyMesh.material.uniforms.uTime.value = t;
       skyMap();
+      if (++beachCheck % 20 === 0) updateBeachButton();
     }
     if (starField) starField.position.copy(camera.position);
     for (const a of animations.auroras) a.mat.uniforms.uTime.value = t;
@@ -14530,11 +14743,11 @@ ${skyNoiseGLSL}
         l.glassMat.emissiveIntensity = (isNightPreset ? 1.55 : 1.05) * flicker;
       }
       if (l.halo) {
-        const baseOp = isNightPreset ? 0.62 : (activeTheme === "golden" ? 0.48 : 0.26);
+        const baseOp = isNightPreset ? 0.62 : (lowSun ? 0.48 : 0.26);
         l.halo.material.opacity = baseOp * flicker;
       }
       if (l.poolMat) {
-        const poolBase = isNightPreset ? 0.48 : (activeTheme === "golden" ? 0.34 : 0.10);
+        const poolBase = isNightPreset ? 0.48 : (lowSun ? 0.34 : 0.10);
         l.poolMat.opacity = poolBase * flicker;
       }
     }
@@ -14593,7 +14806,7 @@ ${skyNoiseGLSL}
           sunWorld.project(camera);
           gradePass.uniforms.uSunScreenPos.value.set(sunWorld.x * 0.5 + 0.5, sunWorld.y * 0.5 + 0.5);
           gradePass.uniforms.uSunColor.value.copy(terrainUniforms.uSunColor.value);
-          const baseRay = activeTheme === "golden" ? 0.16 : (activeTheme === "daylight" ? 0.10 : 0.03);
+          const baseRay = lowSun ? 0.11 : (activeTheme === "daylight" ? 0.10 : 0.03);
           gradePass.uniforms.uGodRayStrength.value = sunFacing > 0.05 ? baseRay * Math.min(1.0, (sunFacing - 0.05) * 2.4) : 0.0;
         }
         composer.render();
