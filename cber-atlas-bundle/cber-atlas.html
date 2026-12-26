@@ -56,6 +56,8 @@ html, body {
   transform: translate(-50%, -100%);
   white-space: nowrap;
 }
+.floating-label .katex { font-size: 1.08em; }
+.floating-label.full-title { max-width: 320px; }
 .floating-label.continent {
   background: rgba(8, 15, 28, 0.84);
   border-width: 1.5px;
@@ -128,8 +130,13 @@ html, body {
   align-items: center;
   display: flex;
   gap: 9px;
+  flex: 1 1 0;
   min-width: 0;
+  overflow: hidden;
 }
+.brand > div:last-child { min-width: 0; }
+.brand h1 { overflow: hidden; text-overflow: ellipsis; }
+.brand button { flex-shrink: 0; }
 .brand-dot {
   background: radial-gradient(circle at 30% 30%, #fde68a, #10b981);
   border-radius: 50%;
@@ -154,6 +161,7 @@ html, body {
 .top-stats {
   align-items: center;
   display: flex;
+  flex-shrink: 0;
   gap: 6px;
 }
 .stat-pill {
@@ -169,9 +177,11 @@ html, body {
 .stat-pill.partial strong { color: #38bdf8; }
 .stat-pill.claimed strong { color: #d8b4fe; }
 .stat-pill.open strong { color: #fbbf24; }
+.stat-lead { color: var(--muted); font-size: 11px; font-weight: 600; }
 .top-actions {
   align-items: center;
   display: flex;
+  flex-shrink: 0;
   gap: 5px;
 }
 button, .btn {
@@ -815,6 +825,9 @@ button.active {
   z-index: 22;
 }
 #tour-bar.visible { display: flex; }
+/* The details panel already shows this summary, so the card repeats it only when the panel is closed */
+#right-panel:not(.hidden) ~ #tour-bar.summary-in-panel .tour-summary { display: none; }
+#right-panel:not(.hidden) ~ #tour-bar.summary-in-panel { max-width: 440px; }
 .tour-header {
   align-items: center;
   display: flex;
@@ -878,6 +891,22 @@ button:focus-visible, .chip:focus-visible, .search-item:focus-visible, .edge-lin
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+@media (max-width: 1640px) {
+  .brand .subtitle { display: none; }
+}
+@media (max-width: 1360px) {
+  .stat-lead { display: none; }
+}
+@media (max-width: 1270px) {
+  .top-stats { display: none; }
+}
+@media (max-width: 1000px) {
+  .brand { flex: 0 0 auto; }
+  .top-actions { flex: 1 1 0; min-width: 0; overflow-x: auto; }
+}
+@media (max-width: 600px) {
+  .brand h1 { display: none; }
 }
 @media (max-width: 1040px) {
   .top-stats, .nav-hints, .brand .subtitle { display: none; }
@@ -1159,6 +1188,13 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
       const centerX = left + Math.max(0, w - left - right) * 0.5;
       hud.style.left = Math.round(centerX) + "px";
     }
+    const tour = document.getElementById("tour-bar");
+    if (tour) {
+      const free = w - left - right;
+      const fits = free >= 320;
+      tour.style.left = Math.round(fits ? left + free * 0.5 : w * 0.5) + "px";
+      tour.style.width = Math.round((fits ? free : w) - 32) + "px";
+    }
     const joy = document.getElementById("touch-joystick");
     if (joy) {
       joy.style.left = (left + 20) + "px";
@@ -1181,59 +1217,77 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
     updateMinimapPosition();
   }
 
+  const GREEK_NAMES = { alpha: "α", beta: "β", delta: "δ", Delta: "Δ", lambda: "λ", mu: "μ", omega: "ω", Omega: "Ω", Pi: "Π", sigma: "σ", Sigma: "Σ" };
+  const SUP_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const SUB_DIGITS = "₀₁₂₃₄₅₆₇₈₉";
+
+  // Tidy math written as plain text (E_0, Sigma^1_2), leaving $...$ formulas for KaTeX
   function formatSubscripts(text) {
-    return String(text || "").replace(/\bE_0\b/g, "E₀").replace(/\bG_0\b/g, "G₀");
+    return String(text || "").split(/(\$[^$]*\$)/).map(part => {
+      if (part.length > 1 && part.startsWith("$") && part.endsWith("$")) return part;
+      return part
+        .replace(/\b(alpha|beta|delta|Delta|lambda|mu|omega|Omega|Pi|sigma|Sigma)(?=[\^_])/g, m => GREEK_NAMES[m])
+        .replace(/<=>/g, "⇔")
+        .replace(/=>/g, "⇒")
+        .replace(/(^|[^A-Za-z0-9_])l\^1(?![0-9])/g, "$1ℓ¹")
+        .replace(/(^|[^A-Za-z0-9_])([A-Za-zα-ωΑ-Ω])\^(\d)(?![0-9])/g, (_, p, c, d) => p + c + SUP_DIGITS[d])
+        .replace(/(^|[^A-Za-z0-9_])([A-Za-zα-ωΑ-Ω][⁰¹²³⁴⁵⁶⁷⁸⁹]?)_(\d)(?![0-9A-Za-z])/g, (_, p, c, d) => p + c + SUB_DIGITS[d]);
+    }).join("");
   }
 
+  const TEX_SYMBOLS = {
+    cong: "≅", curvearrowright: "↷", ell: "ℓ", equiv: "≡", iff: "⇔", in: "∈", le: "≤", leq: "≤", Leftrightarrow: "⇔", lim: "lim", log: "log",
+    neq: "≠", restriction: "↾", Rightarrow: "⇒", rtimes: "⋊", sqrt: "√", subseteq: "⊆", times: "×", to: "→", bmod: "mod", infty: "∞"
+  };
+
+  // Plain-text reading of a formula: used to measure labels, and shown only if KaTeX is unavailable
   function cleanMathToPlain(str) {
     return formatSubscripts(
-      String(str || "").replace(/\$[^$]*\$/g, m =>
-        m.slice(1, -1)
-          .replace(/\\mathbb\{([A-Z])\}/g, "$1")
-          .replace(/\\mathrm\{([^}]*)\}/g, "$1")
-          .replace(/\\boldsymbol\{([^}]*)\}/g, "$1")
-          .replace(/\\mathcal\{([^}]*)\}/g, "$1")
-          .replace(/\\mathsf\{([^}]*)\}/g, "$1")
-          .replace(/\\_/g, "_")
-          .replace(/\\/g, "")
+      String(str || "").replace(/\$([^$]*)\$/g, (_, tex) => tex
+        .replace(/\\(?:mathbb|mathrm|boldsymbol|mathcal|mathsf|mathbf|text|operatorname)\{([^{}]*)\}/g, "$1")
+        .replace(/\\([A-Za-z]+)\s*/g, (m, name) => TEX_SYMBOLS[name] || GREEK_NAMES[name] || "")
+        .replace(/\\\|/g, "‖")
+        .replace(/\\/g, "")
+        .replace(/([\^_])\{(\d)\}/g, "$1$2")
+        .replace(/[{}]/g, "")
       )
     );
   }
 
-  function truncateLabelSafely(rawText, maxLen = 34) {
-    const src = String(rawText || "");
-    const tokens = [];
-    const re = /\$[^$]*\$|[^$]+/g;
-    let m;
-    while ((m = re.exec(src)) !== null) {
-      const part = m[0];
-      if (part.startsWith("$") && part.endsWith("$")) {
-        tokens.push({ isFormula: true, text: cleanMathToPlain(part) });
-      } else {
-        tokens.push({ isFormula: false, text: formatSubscripts(part) });
-      }
+  function formulaToLabelHtml(part) {
+    if (window.katex) {
+      try {
+        return window.katex.renderToString(part.slice(1, -1), { output: "html", throwOnError: true });
+      } catch (e) {}
     }
-    const full = tokens.map(t => t.text).join("");
-    if (full.length <= maxLen) return full;
-    let out = "";
-    const limit = maxLen - 1;
+    return escapeHtml(cleanMathToPlain(part));
+  }
+
+  // Label text with real formulas. Long labels are cut between words, never inside a formula.
+  function labelHtml(rawText, maxLen = 34) {
+    const tokens = String(rawText || "").split(/(\$[^$]*\$)/).filter(Boolean).map(part => {
+      const isFormula = part.length > 1 && part.startsWith("$") && part.endsWith("$");
+      return { isFormula, plain: isFormula ? cleanMathToPlain(part) : formatSubscripts(part), raw: part };
+    });
+    const full = tokens.reduce((n, t) => n + t.plain.length, 0);
+    let used = 0;
+    let html = "";
+    let cut = false;
     for (const tok of tokens) {
-      if (out.length + tok.text.length <= limit) {
-        out += tok.text;
-      } else if (tok.isFormula) {
-        break;
-      } else {
-        const rem = limit - out.length;
-        if (rem > 0) {
-          let slice = tok.text.slice(0, rem);
-          const lastSpace = slice.lastIndexOf(" ");
-          if (lastSpace > 0 && rem < tok.text.length) slice = slice.slice(0, lastSpace);
-          out += slice;
-        }
-        break;
+      if (full <= maxLen || used + tok.plain.length <= maxLen - 1) {
+        html += tok.isFormula ? formulaToLabelHtml(tok.raw) : escapeHtml(tok.plain);
+        used += tok.plain.length;
+        continue;
       }
+      cut = true;
+      if (!tok.isFormula) {
+        const slice = tok.plain.slice(0, maxLen - 1 - used);
+        const lastSpace = slice.lastIndexOf(" ");
+        html += escapeHtml(lastSpace >= 0 ? slice.slice(0, lastSpace) : "");
+      }
+      break;
     }
-    return out.trimEnd() + "…";
+    return cut ? html.replace(/[\s(,:&-]+$/, "") + "…" : html;
   }
 
   const _sharedMatCache = new Map();
@@ -1702,6 +1756,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
   let envSkyMat = null;
   let foregroundData = JSON.parse(document.getElementById("embedded-foreground").textContent);
   let groundedNodes = [];
+  let sightBlockers = []; // tree crowns that could hide a landmark from the aerial camera
   let gradePass = null;
   let gtaoPass = null;
   let hoveredNodeId = null;
@@ -5120,6 +5175,33 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
     }
   }
 
+  // Turn (and if needed raise) the camera so that trees and hills do not hide the landmark
+  function findClearView(x, y, z, radius, phi) {
+    const near = sightBlockers.filter(b => Math.hypot(b.x - x, b.z - z) < radius + b.r + 1);
+    let best = { cost: Infinity, phi, theta: camState.targetTheta };
+    for (const p of [phi, phi - 0.16, phi - 0.32]) {
+      for (let k = 0; k < 24; k++) {
+        const turn = (k % 2 ? -1 : 1) * Math.ceil(k / 2) * (Math.PI / 12);
+        const theta = camState.targetTheta + turn;
+        const hx = radius * Math.sin(p) * Math.sin(theta);
+        const hz = radius * Math.sin(p) * Math.cos(theta);
+        const hy = radius * Math.cos(p);
+        const len2 = hx * hx + hz * hz;
+        let cost = Math.abs(turn) * 0.12 + (phi - p) * 1.4;
+        for (const b of near) {
+          const u = Math.max(0, Math.min(1, ((b.x - x) * hx + (b.z - z) * hz) / len2));
+          const gap = Math.hypot(x + hx * u - b.x, z + hz * u - b.z);
+          if (gap < b.r + 0.5 && y + hy * u < b.top + 0.4) cost += u > 0.6 ? 2.2 : 1.0;
+        }
+        for (const u of [0.3, 0.6, 1.0]) {
+          if (getTerrainHeight(x + hx * u, z + hz * u) + 0.6 > y + hy * u) cost += 3;
+        }
+        if (cost < best.cost) best = { cost, phi: p, theta };
+      }
+    }
+    return best;
+  }
+
   function flyToOverview() {
     camState.targetTarget.set(toWorldX(-2), 3.5, toWorldZ(4));
     camState.targetRadius = 232;
@@ -6154,6 +6236,11 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
         }
       }
     }
+
+    for (const t of broadleafs) sightBlockers.push({ r: 1.5 * t.scale, top: t.y + 2.7 * t.scale, x: t.x, z: t.z });
+    for (const t of bananaPlants) sightBlockers.push({ r: 1.4 * t.scale, top: t.y + 2.4 * t.scale, x: t.x, z: t.z });
+    for (const t of datePalms) sightBlockers.push({ r: 1.5 * t.scale, top: t.y + 3.2 * t.scale, x: t.x, z: t.z });
+    for (const t of conifers) sightBlockers.push({ r: 1.6 * t.scale, top: t.y + 3.6 * t.scale, x: t.x, z: t.z });
 
     const dummy = new THREE.Object3D();
     const tmpCol = new THREE.Color();
@@ -9390,6 +9477,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
     const spot = findOffTrailSpot(x, z, seed + 7.3, [3.1, 3.8, 4.5]);
     const oak = new THREE.Group();
     oak.position.set(spot.x, spot.y, spot.z);
+    sightBlockers.push({ r: 2.7, top: spot.y + 6.0, x: spot.x, z: spot.z });
 
     const trunkMat = new THREE.MeshStandardMaterial({
       color: 0x7c6552,
@@ -9567,51 +9655,142 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
     grp.userData.traitGroup = traitGrp;
   }
 
+  let _cloudNoiseTex = null;
+  function getCloudNoiseTexture() {
+    if (_cloudNoiseTex) return _cloudNoiseTex;
+    const size = 128;
+    const data = new Uint8Array(size * size * 4);
+    for (let y = 0; y < size; y++) {
+      for (let x = 0; x < size; x++) {
+        const v = Math.max(0, Math.min(255, Math.round((fbm2(x * 0.0625 + 3.7, y * 0.0625 + 9.1) * 1.5 - 0.2) * 255)));
+        data.set([v, v, v, 255], (y * size + x) * 4);
+      }
+    }
+    _cloudNoiseTex = new THREE.DataTexture(data, size, size);
+    _cloudNoiseTex.generateMipmaps = true;
+    _cloudNoiseTex.magFilter = THREE.LinearFilter;
+    _cloudNoiseTex.minFilter = THREE.LinearMipmapLinearFilter;
+    _cloudNoiseTex.wrapS = THREE.MirroredRepeatWrapping;
+    _cloudNoiseTex.wrapT = THREE.MirroredRepeatWrapping;
+    _cloudNoiseTex.needsUpdate = true;
+    return _cloudNoiseTex;
+  }
+
+  // Soft puffs that always face the camera, drawn in one call. There is no polygon surface to see.
+  function createCloudPuffMesh(lobes, mat, seed) {
+    const puffs = [];
+    const perLobe = isMobile ? 5 : 8;
+    for (let li = 0; li < lobes.length; li++) {
+      const [px, py, pz, sx, sy, sz] = lobes[li];
+      puffs.push({ c: [px, py, pz], n: [px * 0.06, 0.5, pz * 0.1], s: [(sx + sz) * 0.52, sy * 1.05] });
+      for (let k = 0; k < perLobe; k++) {
+        const up = 0.95 - (k + 0.5) / perLobe * 1.35;
+        const ang = k * 2.39996 + li * 1.7 + seed;
+        const flat = Math.sqrt(Math.max(0, 1 - up * up));
+        const dx = Math.cos(ang) * flat;
+        const dz = Math.sin(ang) * flat;
+        const reach = 0.72 + hash2(li + seed, k * 1.3) * 0.2;
+        const size = Math.min(sx, sy, sz) * (0.5 + hash2(k + seed, li * 2.1) * 0.34);
+        puffs.push({ c: [px + dx * sx * reach, py + up * sy * reach, pz + dz * sz * reach], n: [dx, up, dz], s: [size * 1.18, size] });
+      }
+    }
+    const count = puffs.length;
+    const geom = new THREE.InstancedBufferGeometry();
+    // Corners live in uv, so passes that swap in their own material (ambient occlusion) draw nothing here
+    geom.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(12), 3));
+    geom.setAttribute("uv", new THREE.Float32BufferAttribute([-1, -1, 1, -1, 1, 1, -1, 1], 2));
+    geom.setIndex([0, 1, 2, 0, 2, 3]);
+    geom.instanceCount = count;
+    const aCenter = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
+    const aNorm = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
+    const aSize = new THREE.InstancedBufferAttribute(new Float32Array(count * 3), 3);
+    geom.setAttribute("aCenter", aCenter);
+    geom.setAttribute("aNorm", aNorm);
+    geom.setAttribute("aSize", aSize);
+    geom.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 15);
+    puffs.forEach((pf, i) => { pf.seed = (i * 0.618034 + seed) % 1; });
+
+    const lastEye = new THREE.Vector3();
+    const eye = new THREE.Vector3();
+    const sortFrom = () => {
+      for (const pf of puffs) pf.d = Math.hypot(pf.c[0] - eye.x, pf.c[1] - eye.y, pf.c[2] - eye.z);
+      puffs.sort((a, b) => b.d - a.d);
+      puffs.forEach((pf, i) => {
+        aCenter.setXYZ(i, pf.c[0], pf.c[1], pf.c[2]);
+        aNorm.setXYZ(i, pf.n[0], pf.n[1], pf.n[2]);
+        aSize.setXYZ(i, pf.s[0], pf.s[1], pf.seed);
+      });
+      aCenter.needsUpdate = aNorm.needsUpdate = aSize.needsUpdate = true;
+      lastEye.copy(eye).normalize();
+    };
+    eye.set(0, -10, 60);
+    sortFrom();
+
+    const mesh = new THREE.Mesh(geom, mat);
+    mesh.renderOrder = 3; // after the transparent ocean (2), before the link lines (5)
+    // Keep far puffs behind near ones; re-sort only after the view has turned noticeably
+    mesh.onBeforeRender = (_r, _s, cam) => {
+      eye.setFromMatrixPosition(cam.matrixWorld);
+      mesh.worldToLocal(eye);
+      if (eye.dot(lastEye) < eye.length() * 0.995) sortFrom();
+    };
+    return mesh;
+  }
+
   function buildSkylineCloud(x, skyY, z, accentCol) {
     const cloudGrp = new THREE.Group();
     cloudGrp.position.set(x, skyY, z);
     const preset = getThemePreset(activeTheme);
-    const baseCol = new THREE.Color(preset.cloudColor).lerp(accentCol, 0.12);
-    const mat = new THREE.MeshStandardMaterial({
-      color: baseCol,
-      emissive: accentCol,
-      emissiveIntensity: 0.06,
-      roughness: 0.96,
-      transparent: true,
-      opacity: 0.94
+    const mat = new THREE.MeshBasicMaterial({
+      color: new THREE.Color(preset.cloudColor).lerp(accentCol, 0.12),
+      depthWrite: false,
+      opacity: 0.96,
+      transparent: true
     });
-    // Volumetric-style cloud shading: sunlit tops, silver-lining rim, soft sky-tinted underside
-    mat.customProgramCacheKey = () => "volumetric-goal-cloud-v1";
+    mat.userData.noCache = true;
+    mat.customProgramCacheKey = () => "soft-goal-cloud-v1";
     mat.onBeforeCompile = shader => {
+      shader.uniforms.uCloudNoise = { value: getCloudNoiseTexture() };
       shader.uniforms.uFogColor = terrainUniforms.uFogColor;
       shader.uniforms.uSunColor = terrainUniforms.uSunColor;
       shader.uniforms.uSunDir = terrainUniforms.uSunDir;
-      shader.vertexShader = "varying vec3 vCloudLocalPos;\nvarying vec3 vCloudWorldNorm;\nvarying vec3 vCloudWorldPos;\n" + shader.vertexShader;
-      shader.vertexShader = shader.vertexShader.replace(
-        "#include <begin_vertex>",
-        `#include <begin_vertex>
-        vCloudLocalPos = position;
-        vCloudWorldNorm = normalize(mat3(modelMatrix) * objectNormal);
-        vCloudWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;`
+      const varyings = "varying vec2 vPuff;\nvarying vec3 vPuffNorm;\nvarying vec3 vPuffWorld;\nvarying float vPuffLocalY;\nvarying float vPuffSeed;\n";
+      shader.vertexShader = "attribute vec3 aCenter;\nattribute vec3 aNorm;\nattribute vec3 aSize;\n" + varyings + shader.vertexShader.replace(
+        "#include <project_vertex>",
+        `vec4 mvPosition = modelViewMatrix * vec4(aCenter, 1.0);
+        mvPosition.xy += uv * aSize.xy * 1.25;
+        gl_Position = projectionMatrix * mvPosition;
+        vPuff = uv;
+        vPuffNorm = normalize(aNorm);
+        vPuffSeed = aSize.z;
+        vPuffWorld = cameraPosition + mvPosition.xyz * mat3(viewMatrix);
+        vPuffLocalY = vPuffWorld.y - modelMatrix[3].y;`
       );
-      shader.fragmentShader = "uniform vec3 uFogColor;\nuniform vec3 uSunColor;\nuniform vec3 uSunDir;\nvarying vec3 vCloudLocalPos;\nvarying vec3 vCloudWorldNorm;\nvarying vec3 vCloudWorldPos;\n" + shader.fragmentShader;
-      shader.fragmentShader = shader.fragmentShader.replace(
-        "#include <emissivemap_fragment>",
-        `#include <emissivemap_fragment>
-        vec3 cNorm = normalize(vCloudWorldNorm);
-        vec3 cView = normalize(cameraPosition - vCloudWorldPos);
+      shader.fragmentShader = "uniform sampler2D uCloudNoise;\nuniform vec3 uFogColor;\nuniform vec3 uSunColor;\nuniform vec3 uSunDir;\n" + varyings + shader.fragmentShader.replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        vec2 cUv = vPuff * 0.21 + vec2(vPuffSeed * 3.1, vPuffSeed * 7.7);
+        float cN = texture2D(uCloudNoise, cUv).r * 0.65 + texture2D(uCloudNoise, cUv * 2.7 + 0.37).r * 0.35;
+        float cR = length(vPuff);
+        float cAlpha = 1.0 - smoothstep(0.38, 0.95, cR + (cN - 0.5) * 0.62);
+        cAlpha *= 1.0 - smoothstep(0.86, 1.0, cR);
+        cAlpha *= smoothstep(-2.7, -0.7, vPuffLocalY + (cN - 0.5) * 1.6);
+        diffuseColor.a *= cAlpha;
+        if (diffuseColor.a < 0.004) discard;
+        vec3 cBall = vec3(vPuff * 0.85, sqrt(max(0.05, 1.0 - 0.72 * cR * cR))) * mat3(viewMatrix);
+        vec3 cNorm = normalize(cBall * 0.62 + vPuffNorm * 0.72 + vec3(0.0, (cN - 0.5) * 0.7, 0.0));
+        vec3 cView = normalize(cameraPosition - vPuffWorld);
         vec3 cSun = normalize(uSunDir);
-        float topLight = smoothstep(-0.35, 0.85, cNorm.y);
+        float topLight = smoothstep(-0.55, 0.85, cNorm.y + vPuffLocalY * 0.07 - 0.1);
         float sunWrap = clamp(dot(cNorm, cSun) * 0.55 + 0.45, 0.0, 1.0);
-        float silverRim = pow(1.0 - max(dot(cNorm, cView), 0.0), 2.4) * pow(max(dot(-cView, cSun), 0.0), 2.0);
-        vec3 underTint = mix(uFogColor * 0.55, diffuseColor.rgb, 0.35);
-        diffuseColor.rgb = mix(underTint, diffuseColor.rgb * (0.88 + 0.24 * sunWrap), topLight);
-        totalEmissiveRadiance += uSunColor * (silverRim * 0.65 + topLight * sunWrap * 0.16);`
+        float silver = (1.0 - cAlpha) * pow(max(dot(-cView, cSun), 0.0), 3.0);
+        vec3 cLit = diffuseColor.rgb * (0.86 + 0.28 * sunWrap) + uSunColor * topLight * sunWrap * 0.12;
+        vec3 cShade = mix(uFogColor * 0.62, diffuseColor.rgb, 0.42);
+        diffuseColor.rgb = mix(cShade, cLit, topLight) + uSunColor * silver * 0.4;`
       );
     };
 
-    // Sculpted 12-puff organic cumulus anvil formation with subtle billow displacement
-    const puffs = [
+    const lobes = [
       [0.0, 1.3, 0.0, 5.6, 3.4, 4.3],
       [-5.2, 0.1, 0.8, 4.3, 2.8, 3.7],
       [5.4, 0.2, -0.6, 4.5, 2.9, 3.6],
@@ -9625,25 +9804,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
       [0.2, -0.8, 1.8, 6.0, 1.7, 3.5],
       [-6.8, 1.2, -1.2, 2.7, 2.0, 2.4]
     ];
-    for (let pi = 0; pi < puffs.length; pi++) {
-      const [px, py, pz, sx, sy, sz] = puffs[pi];
-      const pGeom = new THREE.IcosahedronGeometry(1.0, 2);
-      const pPos = pGeom.attributes.position;
-      for (let vi = 0; vi < pPos.count; vi++) {
-        const vx = pPos.getX(vi), vy = pPos.getY(vi), vz = pPos.getZ(vi);
-        const billow = 0.88 + 0.24 * fbm2(vx * 2.1 + pi * 1.7, vz * 2.1 - vy * 1.5);
-        // Flatten cloud undersides gently like real condensation-level cumulus bases
-        const flatBase = vy < -0.15 ? (vy * 0.72) : vy;
-        pPos.setXYZ(vi, vx * billow, flatBase * billow, vz * billow);
-      }
-      pGeom.computeVertexNormals();
-      mat.userData.noCache = true;
-      const puff = new THREE.Mesh(pGeom, mat);
-      puff.position.set(px, py, pz);
-      puff.scale.set(sx, sy, sz);
-      cloudGrp.add(puff);
-    }
-    mergeStaticGroup(cloudGrp);
+    cloudGrp.add(createCloudPuffMesh(lobes, mat, hash2(x, z) * 6.28));
 
     const hit = new THREE.Mesh(new THREE.SphereGeometry(8.5, 8, 8), new THREE.MeshBasicMaterial({ visible: false }));
     cloudGrp.add(hit);
@@ -9840,7 +10001,8 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
     const isMajorLabel = isSkyTier(n.horizon_tier) || n.kind === "book_problem" || n.kind === "universal_target" || n.kind === "barrier" || n.strength_tier >= 3;
     const div = document.createElement("div");
     div.className = labelClass;
-    div.textContent = n.short_title ? formatSubscripts(n.short_title) : truncateLabelSafely(rawLabelText, 34);
+    div.innerHTML = labelHtml(rawLabelText, n.short_title ? 60 : 34);
+    if (n.short_title) div.classList.add("full-title");
     div.style.display = "none";
     labelLayer.appendChild(div);
     labelDivs.push({ div, isMajor: isMajorLabel, nodeId: n.id, pos: anchorPos.clone().add(new THREE.Vector3(0, 0.85, 0)) });
@@ -10427,6 +10589,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
     trailSamples = [];
     waterfallSpots = [];
 
+    sightBlockers = [];
     worldGroup = new THREE.Group();
     scene.add(worldGroup);
 
@@ -10758,8 +10921,8 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
       const div = document.createElement("div");
       div.className = "floating-label district";
       div.style.borderColor = c ? c.accent : "#38bdf8";
-      div.textContent = d.name;
-      div.title = "Click to zoom into " + d.name;
+      div.textContent = formatSubscripts(d.name);
+      div.title = "Click to zoom into " + formatSubscripts(d.name);
       div.addEventListener("click", (ev) => {
         ev.stopPropagation();
         if (camMode === "walk") exitWalkMode();
@@ -10899,7 +11062,6 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
       }
     }
 
-    let bookResolved = 0, bookClaimed = 0, bookPartial = 0, bookOpen = 0;
     for (const id of Object.keys(nodeObjects)) {
       const grp = nodeObjects[id];
       const n = grp.userData.node;
@@ -10936,22 +11098,23 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
           if (grp.userData.bookClasp) grp.userData.bookClasp.visible = true;
           if (grp.userData.bloomGroup) grp.userData.bloomGroup.visible = false;
         }
-        if (n.kind === "book_problem") {
-          if (st === "resolved") bookResolved++;
-          else if (st === "claimed_resolved") bookClaimed++;
-          else if (st === "partial") bookPartial++;
-          else bookOpen++;
-        }
       }
     }
 
-    const visFgCount = Object.values(nodeObjects).filter(g => g.visible && g.userData.node._source === "foreground").length;
+    // Count every visible question, not only the numbered book problems
+    const tally = { claimed_resolved: 0, open: 0, partial: 0, resolved: 0 };
+    for (const id of Object.keys(nodeObjects)) {
+      const n = nodeObjects[id].userData.node;
+      if (!nodeObjects[id].visible) continue;
+      if (n.kind !== "book_problem" && n.kind !== "open_problem" && n.kind !== "open_boundary") continue;
+      tally[socketState[id] || "open"]++;
+    }
     document.getElementById("top-stats").innerHTML =
-      `<div class="stat-pill resolved">Resolved: <strong>${bookResolved}</strong></div>` +
-      `<div class="stat-pill claimed">Claimed: <strong>${bookClaimed}</strong></div>` +
-      `<div class="stat-pill partial">Partial: <strong>${bookPartial}</strong></div>` +
-      `<div class="stat-pill open">Open: <strong>${bookOpen}</strong></div>` +
-      `<div class="stat-pill">Frontier: <strong>${visFgCount}</strong></div>`;
+      `<span class="stat-lead">Questions</span>` +
+      `<div class="stat-pill open" title="Questions with no full or partial answer yet">Open: <strong>${tally.open}</strong></div>` +
+      `<div class="stat-pill partial" title="Questions with a partial answer">Partial: <strong>${tally.partial}</strong></div>` +
+      `<div class="stat-pill claimed" title="An answer is claimed, but no person or computer has fully checked it">Claimed: <strong>${tally.claimed_resolved}</strong></div>` +
+      `<div class="stat-pill resolved" title="Answered, with a proof checked by a person or by computer">Resolved: <strong>${tally.resolved}</strong></div>`;
 
     updateHighlights();
   }
@@ -11048,6 +11211,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
         }
         tooltip.innerHTML = `<div style="font-weight:700;margin-bottom:2px;">${escapeHtml(tipTitle)}</div>` +
           `<div style="color:#94a3b8;font-size:10.5px;">${escapeHtml(contName)} · ${escapeHtml(statusPhrase)}</div>`;
+        if (tipTitle.includes("$")) formatMathIn(tooltip);
       }
       formatMathIn(tooltip);
     } else {
@@ -11085,6 +11249,15 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
     if (shouldFly && camMode !== "walk") {
       const p = grp.userData.anchorPos;
       flyTo(p.x, Math.max(1.8, p.y * 0.8), p.z, (n.horizon_tier === "skyline" ? 72 : (n.horizon_tier === "distant_open" ? 48 : 24)), 1.10);
+      if (!isSkyTier(n.horizon_tier)) {
+        const view = findClearView(p.x, Math.max(1.8, p.y * 0.8), p.z, 24, 1.10);
+        camState.targetTheta = view.theta;
+        camState.targetPhi = view.phi;
+        if (prefersReducedMotion) {
+          camState.theta = view.theta;
+          camState.phi = view.phi;
+        }
+      }
     }
     renderInspector(n);
     updateHighlights();
@@ -11236,8 +11409,9 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
       }
     }
 
-    if (n.goal && Array.isArray(foregroundData.goals)) {
-      const gEntry = foregroundData.goals.find(g => g.node_id === n.id);
+    const goalList = backgroundData.goals || foregroundData.goals;
+    if (n.goal && Array.isArray(goalList)) {
+      const gEntry = goalList.find(g => g.node_id === n.id);
       if (gEntry && Array.isArray(gEntry.subproblems) && gEntry.subproblems.length) {
         html += `<div class="section-title" style="margin-top:10px;">Subproblems (${gEntry.subproblems.length})</div>`;
         for (const sid of gEntry.subproblems) {
@@ -11282,8 +11456,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
   }
 
   function buildUI() {
-    document.getElementById("meta-subtitle").textContent =
-      `${backgroundData.meta.domain} · ${foregroundData.meta.window || "Custom JSON Pair"}`;
+    document.getElementById("meta-subtitle").textContent = backgroundData.meta?.domain || "Custom research atlas";
 
     const contWrap = document.getElementById("continent-chips");
     contWrap.innerHTML = "";
@@ -11483,6 +11656,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
         if (camMode === "walk") exitWalkMode();
         selectNode(targetId, true);
       }
+      bar.classList.toggle("summary-in-panel", !!(targetId && nodeMap[targetId].summary && nodeMap[targetId].summary === stop.summary));
     }
     function closeTour() {
       tourIdx = -1;
@@ -11735,7 +11909,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
         continue;
       }
 
-      const estW = item.isContinent ? 220 : (item.isDistrict ? 185 : Math.min(198, Math.max(85, item.div.textContent.length * 6.4 + 18)));
+      const estW = item.width || (item.isContinent ? 220 : (item.isDistrict ? 185 : 198));
       const estH = item.isContinent ? 26 : 22;
       candidates.push({ dist, estH, estW, item, priority, sx, sy });
     }
@@ -11768,6 +11942,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
       } else {
         placed.push({ x0, x1, y0, y1 });
         c.item.div.style.display = "block";
+        if (!c.item.width) c.item.width = c.item.div.offsetWidth;
         c.item.div.style.left = c.sx + "px";
         c.item.div.style.top = c.sy + "px";
       }
