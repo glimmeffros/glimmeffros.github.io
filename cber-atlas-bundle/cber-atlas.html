@@ -242,6 +242,7 @@ button.active {
 #walk-hud.visible { display: flex; }
 #walk-hud, #drop-hud { max-width: calc(100vw - 16px); }
 #walk-hud > * { flex-shrink: 0; }
+#walk-hud #hud-location { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #walk-minimap {
   backdrop-filter: blur(8px);
   background: rgba(8, 17, 31, 0.82);
@@ -1145,7 +1146,7 @@ html.no-keys .key-hint, html.no-keys .nav-hints { display: none; }
     </div>
     <p>Everything this page knows about the research is in one file beside it, <code>island-data.js</code>. To see your own field as an island, give <a href="island-data-prompt.md" target="_blank" rel="noopener">the prompt</a> to an AI you have been working with, and put the <code>island-data.js</code> it writes in this page's folder.</p>
     <p id="data-source"></p>
-    <p id="page-version">Page version: 26 December 2026, no. 5</p>
+    <p id="page-version">Page version: 26 December 2026, no. 6</p>
     <div class="file-row">
       <label for="file-data">To preview another data file, choose it or drop it anywhere on this page</label>
       <input accept=".js,.json,.txt" id="file-data" type="file" />
@@ -1614,11 +1615,53 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
 
   // An instanced mesh is drawn whole or not at all. Split the large, unmoving ones into regions,
   // which the camera and each shadow map can then leave out one by one.
+  // Fronds, stems and trunks are bent grids. From far away, every second or third line of the grid is enough;
+  // the points themselves are shared with the full shape.
+  const detailGroups = [], _coarse = new Map();
+  function coarseShape(geometry) {
+    if (_coarse.has(geometry)) return _coarse.get(geometry);
+    const p = geometry.parameters || {};
+    const grid = {
+      CylinderGeometry: [p.radialSegments, p.heightSegments],
+      PlaneGeometry: [p.widthSegments, p.heightSegments],
+      TubeGeometry: [p.radialSegments, p.tubularSegments]
+    }[geometry.type];
+    let result = null;
+    if (grid && geometry.index && !geometry.groups.some(g => g.materialIndex) && !(geometry.type === "CylinderGeometry" && !(p.radiusTop > 0 && p.radiusBottom > 0))) {
+      const [nx, ny] = grid, flat = geometry.type === "PlaneGeometry", old = geometry.index.array, index = [];
+      const sx = nx % 2 === 0 && nx >= (flat ? 4 : 10) ? 2 : 1, sy = ny % 2 === 0 ? 2 : ny % 3 === 0 ? 3 : 1;
+      for (let y = 0; y < ny; y += sy) for (let x = 0; x < nx; x += sx) {
+        const a = y * (nx + 1) + x, b = a + sy * (nx + 1), c = b + sx, d = a + sx;
+        index.push(a, b, d, b, c, d);
+      }
+      for (let i = nx * ny * 6; i < old.length; i++) index.push(old[i]); // the two ends of a trunk
+      if (index.length < old.length * 0.7) {
+        result = new THREE.BufferGeometry();
+        for (const name in geometry.attributes) result.setAttribute(name, geometry.attributes[name]);
+        result.setIndex(index);
+        result.boundingSphere = geometry.boundingSphere;
+        result.boundingBox = geometry.boundingBox;
+      }
+    }
+    _coarse.set(geometry, result);
+    return result;
+  }
+  const _groupAt = new THREE.Vector3();
+  function updateDetail() {
+    for (const g of detailGroups) {
+      const ball = g.part.boundingSphere;
+      const away = _groupAt.copy(ball.center).applyMatrix4(g.part.matrixWorld).distanceTo(camera.position) - ball.radius;
+      // A little slack, so that a group on the border does not switch back and forth
+      const far = away > (g.part.geometry === g.far ? 52 : 58);
+      g.part.geometry = far ? g.far : g.near;
+    }
+  }
+
   function splitInstances(world) {
     const REGION = 80, movable = findMovableRoots(world), found = [];
     world.updateMatrixWorld(true);
     world.traverse(o => {
-      if (!o.isInstancedMesh || o.count * (o.geometry.index || o.geometry.attributes.position).count < 100000 || !o.frustumCulled || o.userData.noAO || o.children.length || o.material.transparent) return;
+      if (!o.isInstancedMesh || o.count * (o.geometry.index || o.geometry.attributes.position).count < 100000 || !o.frustumCulled || o.children.length || o.material.transparent) return;
       if (o.instanceMatrix.usage !== THREE.StaticDrawUsage || o.morphTexture) return;
       if (Object.values(o.geometry.attributes).some(a => a.isInstancedBufferAttribute)) return;
       for (let p = o; p; p = p.parent) if (movable.has(p)) return;
@@ -1655,6 +1698,9 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         part.customDepthMaterial = o.customDepthMaterial;
         part.computeBoundingSphere();
         part.boundingSphere.radius += 0.6; // room for swaying
+        if (o.userData.noAO) part.userData.noAO = true;
+        const far = coarseShape(o.geometry);
+        if (far) detailGroups.push({ far, near: o.geometry, part });
         o.parent.add(part);
       }
       o.parent.remove(o);
@@ -2098,6 +2144,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   let raycaster = new THREE.Raycaster();
   let selectedNodeId = null;
   let skyMesh = null;
+  let skyMap = null;
   let smaaPass = null;
   let starField = null;
   let techBridgeGroup = null;
@@ -4443,44 +4490,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
 
     // Atmospheric Sky Dome
     const skyGeom = new THREE.SphereGeometry(980, 72, 48);
-    const skyMat = new THREE.ShaderMaterial({
-      depthWrite: false,
-      side: THREE.BackSide,
-      uniforms: {
-        uCloudColor: { value: new THREE.Color(THEME_PRESETS.daylight.cloudColor) },
-        uCloudOpacity: { value: THEME_PRESETS.daylight.cloudOpacity },
-        uDirectOutput: { value: qualityMode === "ultra" ? 0.0 : 1.0 },
-        uHorizon: { value: new THREE.Color(0xd2ecfc) },
-        uMid: { value: new THREE.Color(0x5ba3d9) },
-        uMoonDir: { value: new THREE.Vector3(-0.4, 0.55, 0.72).normalize() },
-        uMoonPhase: { value: 0.5 },
-        uMoonVis: { value: 0.0 },
-        uSunColor: { value: new THREE.Color(0xfff8e7) },
-        uSunDir: { value: THEME_PRESETS.daylight.sunDir.clone() },
-        uTime: { value: 0.0 },
-        uZenith: { value: new THREE.Color(0x1a599c) }
-      },
-      vertexShader: `
-        varying vec3 vWorldDir;
-        void main() {
-          vWorldDir = normalize(position);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: `
-        uniform vec3 uCloudColor;
-        uniform float uCloudOpacity;
-        uniform float uDirectOutput;
-        uniform vec3 uHorizon;
-        uniform vec3 uMid;
-        uniform vec3 uMoonDir;
-        uniform float uMoonPhase;
-        uniform float uMoonVis;
-        uniform vec3 uSunColor;
-        uniform vec3 uSunDir;
-        uniform float uTime;
-        uniform vec3 uZenith;
-        varying vec3 vWorldDir;
+    const skyNoiseGLSL = `
 
         float sHash(vec2 p) {
           return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -4507,6 +4517,22 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
           return v;
         }
 
+`;
+    const cloudShader = `
+${skyNoiseGLSL}
+        uniform vec3 uCloudColor;
+        uniform float uCloudOpacity;
+        uniform float uDirectOutput;
+        uniform vec3 uHorizon;
+        uniform vec3 uMid;
+        uniform vec3 uMoonDir;
+        uniform float uMoonPhase;
+        uniform float uMoonVis;
+        uniform vec3 uSunColor;
+        uniform vec3 uSunDir;
+        uniform float uTime;
+        uniform vec3 uZenith;
+        varying vec2 vUv;
         // Henyey-Greenstein Mie phase function
         float hgPhase(float cosTheta, float g) {
           float g2 = g * g;
@@ -4525,6 +4551,187 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
           return clamp(shape * heightGrad * 2.6, 0.0, 1.0);
         }
 
+        void main() {
+          // The upper half of the sky, seen from below, on a disc: overhead in the middle, horizon at the rim
+          vec2 q0 = vUv * 2.0 - 1.0;
+          float rr = dot(q0, q0);
+          vec3 added = vec3(0.0);
+          float through = 1.0;
+          if (rr < 1.02) {
+          vec3 vWorldDir = vec3(2.0 * q0.x, 1.0 - rr, 2.0 * q0.y) / (1.0 + rr);
+          vec3 d = normalize(vWorldDir);
+          vec3 sunDir = normalize(uSunDir);
+          float h = clamp(d.y, 0.0, 1.0);
+          float cosTheta = dot(d, sunDir);
+          float sunDot = max(cosTheta, 0.0001);
+
+          // 1. Rayleigh-inspired zenith/horizon scattering + tropical sunset horizon bands
+          float sunsetAmt = smoothstep(0.30, 0.02, sunDir.y) * smoothstep(-0.14, -0.02, sunDir.y);
+          vec3 col = mix(uHorizon, uMid, smoothstep(0.0, 0.24, pow(h, 0.82)));
+          col = mix(col, uZenith, smoothstep(0.18, 0.86, h));
+          float horizonBelt = exp(-d.y * d.y * 64.0);
+          col = mix(col, mix(uHorizon, uSunColor, 0.20), horizonBelt * 0.28);
+
+          if (sunsetAmt > 0.005) {
+            float az = clamp(dot(normalize(vec2(d.x, d.z)), normalize(vec2(sunDir.x, sunDir.z))), 0.0, 1.0);
+            float dyR = d.y - 0.008;
+            float dyO = d.y - 0.068;
+            float dyY = d.y - 0.125;
+            float redBand = exp(-dyR * dyR * 220.0) * (0.34 + 0.66 * pow(az, 1.4));
+            float orangeBand = exp(-dyO * dyO * 78.0) * (0.28 + 0.72 * pow(az, 1.6));
+            float yellowWash = exp(-dyY * dyY * 46.0) * (0.20 + 0.80 * pow(az, 1.8));
+            col = mix(col, vec3(0.88, 0.20, 0.14), redBand * 0.66 * sunsetAmt);
+            col = mix(col, vec3(0.98, 0.48, 0.14), orangeBand * 0.52 * sunsetAmt);
+            col = mix(col, vec3(1.00, 0.78, 0.36), yellowWash * 0.32 * sunsetAmt);
+          }
+
+          // 2. Purely radial atmospheric glow + crisp round solar/lunar disc (naturally occluded by 3D ocean)
+          float angDist = 1.0 - sunDot;
+          float softHalo = exp(-angDist * 42.0) * 0.24 + exp(-angDist * 8.0) * (0.12 + 0.12 * sunsetAmt);
+          float diskEdge0 = mix(0.99944, 0.99924, sunsetAmt);
+          float diskEdge1 = mix(0.99966, 0.99948, sunsetAmt);
+          float sunDisk = smoothstep(diskEdge0, diskEdge1, cosTheta) * 1.75;
+          vec3 glowCol = mix(uSunColor, vec3(1.0, 0.70, 0.28), sunsetAmt * 0.60);
+          vec3 diskCol = mix(uSunColor, vec3(1.0, 0.90, 0.56), sunsetAmt * 0.65);
+          float sunVis = smoothstep(-0.04, 0.015, sunDir.y);
+          col += (glowCol * softHalo) * sunVis;
+
+          // 2c. Thin ice cloud far above everything else: long combed streaks and faint ripples
+          if (d.y > 0.02) {
+            vec2 hp = d.xz / (d.y + 0.16);
+            vec2 dir = vec2(0.86, 0.51);
+            vec2 q = vec2(dot(hp, dir), dot(hp, vec2(-dir.y, dir.x)));
+            q.x += uTime * 0.0045;
+            vec2 bend = vec2(sFbm(q * 0.55 + 3.1), sFbm(q * 0.55 + 11.7)) - 0.5;
+            vec2 w1 = q + bend * vec2(0.7, 0.62);
+            float comb = sFbm(vec2(w1.x * 0.55, w1.y * 3.1));
+            float hair = sFbm(vec2(w1.x * 1.9 + comb * 1.4, w1.y * 13.0));
+            float cover = smoothstep(0.40, 0.66, sFbm(q * vec2(0.42, 0.8) + vec2(5.3, 1.9)));
+            float wisp = smoothstep(0.34, 0.86, comb * 0.74 + hair * 0.36) * cover;
+            float toSun = pow(sunDot, 6.0);
+            vec3 wCol = mix(mix(uHorizon, uCloudColor, 0.62), uSunColor * 1.06, 0.25 + 0.45 * toSun);
+            wCol = mix(wCol, mix(vec3(0.93, 0.42, 0.34), vec3(1.0, 0.72, 0.40), toSun), sunsetAmt * 0.72);
+            float wAmt = 0.62 * smoothstep(0.03, 0.26, d.y) * mix(1.0, 0.16, smoothstep(0.0, 0.6, uMoonVis));
+            float veil = wisp * wAmt;
+            added = max(col, wCol) * veil;
+            through = 1.0 - veil;
+          }
+
+          // 3. 16-step volumetric raymarched cumulus cloud slab (above horizon)
+          if (d.y > 0.035 && uCloudOpacity > 0.01) {
+            float tMin = 1.0 / max(d.y, 0.035);
+            float tMax = 1.85 / max(d.y, 0.035);
+            float stepLen = (tMax - tMin) / 16.0;
+            float trans = 1.0;
+            vec3 lightAccum = vec3(0.0);
+            float silverLining = hgPhase(cosTheta, 0.68) * 1.15 + 0.28;
+
+            for (int i = 0; i < 16; i++) {
+              float t = tMin + (float(i) + 0.5) * stepLen;
+              vec3 pos = d * t;
+              float dens = cloudDensity(pos);
+              if (dens > 0.004) {
+                // 3-step sun shadow march for sculpted sunlit tops & shaded bases
+                float shadowDens = 0.0;
+                for (int j = 1; j <= 3; j++) {
+                  shadowDens += cloudDensity(pos + sunDir * (float(j) * 0.22));
+                }
+                float beer = exp(-shadowDens * 1.55);
+                float powder = 1.0 - exp(-dens * 2.2);
+                float lit = mix(0.28, 1.0, beer) * (0.65 + 0.35 * powder);
+
+                vec3 ambCol = mix(uMid, uHorizon, 0.55) * 0.58;
+                vec3 sunsetUnder = mix(vec3(0.86, 0.24, 0.18), vec3(1.0, 0.58, 0.20), pow(sunDot, 2.0));
+                ambCol = mix(ambCol, sunsetUnder * 0.82, sunsetAmt * 0.55);
+                vec3 sunCol = uCloudColor * uSunColor * (0.95 + 0.55 * silverLining);
+                sunCol = mix(sunCol, vec3(1.0, 0.76, 0.34) * (1.05 + 0.55 * silverLining), sunsetAmt * 0.52);
+                vec3 cCol = mix(ambCol, sunCol, lit);
+
+                float alphaStep = 1.0 - exp(-dens * stepLen * 0.52);
+                lightAccum += trans * cCol * alphaStep;
+                trans *= (1.0 - alphaStep);
+                if (trans < 0.03) break;
+              }
+            }
+
+            float cloudAlpha = (1.0 - trans) * uCloudOpacity;
+            float horizonFade = smoothstep(0.035, 0.22, d.y);
+            float cover3 = clamp(cloudAlpha * horizonFade, 0.0, 0.94);
+            added = mix(added, lightAccum / max(1.0 - trans, 0.001), cover3);
+            through *= 1.0 - cover3;
+
+            // Crepuscular atmospheric god-rays streaming through cloud gaps near the sun
+            float sunCone = pow(max(cosTheta, 0.0), 4.5);
+            if (sunCone > 0.008 && sunDir.y > 0.04) {
+              float rayAccum = 0.0;
+              for (int r = 1; r <= 6; r++) {
+                float frac = float(r) / 6.0;
+                vec3 rayDir = normalize(mix(d, sunDir, frac * 0.72));
+                if (rayDir.y > 0.03) {
+                  vec3 rPos = rayDir * (1.28 / max(rayDir.y, 0.05));
+                  float occ = cloudDensity(rPos);
+                  // Bright shafts pass through gaps (low occ) while soft edges scatter light
+                  rayAccum += exp(-occ * 3.4) * (1.0 - frac * 0.45);
+                }
+              }
+              rayAccum /= 6.0;
+              // Radial fan streaks modulate the volumetric sun shafts
+              float fanAng = atan(d.y - sunDir.y, dot(d - sunDir, normalize(cross(sunDir, vec3(0.0, 1.0, 0.0) + vec3(0.001)))));
+              float streaks = 0.65 + 0.35 * sin(fanAng * 9.0 + uTime * 0.08) * cos(fanAng * 5.0 - uTime * 0.05);
+              float goldenBoost = mix(0.24, 0.56, smoothstep(0.65, 0.22, sunDir.y));
+              added += uSunColor * sunCone * rayAccum * streaks * goldenBoost * horizonFade;
+            }
+          }
+
+          }
+          gl_FragColor = vec4(added, through);
+        }
+      `;
+    const skyMat = new THREE.ShaderMaterial({
+      depthWrite: false,
+      side: THREE.BackSide,
+      uniforms: {
+        uCloudColor: { value: new THREE.Color(THEME_PRESETS.daylight.cloudColor) },
+        uCloudOpacity: { value: THEME_PRESETS.daylight.cloudOpacity },
+        uDirectOutput: { value: qualityMode === "ultra" ? 0.0 : 1.0 },
+        uHorizon: { value: new THREE.Color(0xd2ecfc) },
+        uMid: { value: new THREE.Color(0x5ba3d9) },
+        uMoonDir: { value: new THREE.Vector3(-0.4, 0.55, 0.72).normalize() },
+        uMoonPhase: { value: 0.5 },
+        uMoonVis: { value: 0.0 },
+        uSunColor: { value: new THREE.Color(0xfff8e7) },
+        uSunDir: { value: THEME_PRESETS.daylight.sunDir.clone() },
+        uSkyA: { value: null },
+        uSkyB: { value: null },
+        uSkyMix: { value: 0.0 },
+        uTime: { value: 0.0 },
+        uZenith: { value: new THREE.Color(0x1a599c) }
+      },
+      vertexShader: `
+        varying vec3 vWorldDir;
+        void main() {
+          vWorldDir = normalize(position);
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform sampler2D uSkyA;
+        uniform sampler2D uSkyB;
+        uniform float uSkyMix;
+        uniform vec3 uCloudColor;
+        uniform float uCloudOpacity;
+        uniform float uDirectOutput;
+        uniform vec3 uHorizon;
+        uniform vec3 uMid;
+        uniform vec3 uMoonDir;
+        uniform float uMoonPhase;
+        uniform float uMoonVis;
+        uniform vec3 uSunColor;
+        uniform vec3 uSunDir;
+        uniform float uTime;
+        uniform vec3 uZenith;
+        varying vec3 vWorldDir;
+${skyNoiseGLSL}
         void main() {
           vec3 d = normalize(vWorldDir);
           vec3 sunDir = normalize(uSunDir);
@@ -4594,87 +4801,11 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
             }
           }
 
-          // 2c. Thin ice cloud far above everything else: long combed streaks and faint ripples
-          if (d.y > 0.02) {
-            vec2 hp = d.xz / (d.y + 0.16);
-            vec2 dir = vec2(0.86, 0.51);
-            vec2 q = vec2(dot(hp, dir), dot(hp, vec2(-dir.y, dir.x)));
-            q.x += uTime * 0.0045;
-            vec2 bend = vec2(sFbm(q * 0.55 + 3.1), sFbm(q * 0.55 + 11.7)) - 0.5;
-            vec2 w1 = q + bend * vec2(0.7, 0.62);
-            float comb = sFbm(vec2(w1.x * 0.55, w1.y * 3.1));
-            float hair = sFbm(vec2(w1.x * 1.9 + comb * 1.4, w1.y * 13.0));
-            float cover = smoothstep(0.40, 0.66, sFbm(q * vec2(0.42, 0.8) + vec2(5.3, 1.9)));
-            float wisp = smoothstep(0.34, 0.86, comb * 0.74 + hair * 0.36) * cover;
-            float toSun = pow(sunDot, 6.0);
-            vec3 wCol = mix(mix(uHorizon, uCloudColor, 0.62), uSunColor * 1.06, 0.25 + 0.45 * toSun);
-            wCol = mix(wCol, mix(vec3(0.93, 0.42, 0.34), vec3(1.0, 0.72, 0.40), toSun), sunsetAmt * 0.72);
-            float wAmt = 0.62 * smoothstep(0.03, 0.26, d.y) * mix(1.0, 0.16, smoothstep(0.0, 0.6, uMoonVis));
-            col = mix(col, max(col, wCol), wisp * wAmt);
-          }
-
-          // 3. 16-step volumetric raymarched cumulus cloud slab (above horizon)
-          if (d.y > 0.035 && uCloudOpacity > 0.01) {
-            float tMin = 1.0 / max(d.y, 0.035);
-            float tMax = 1.85 / max(d.y, 0.035);
-            float stepLen = (tMax - tMin) / 16.0;
-            float trans = 1.0;
-            vec3 lightAccum = vec3(0.0);
-            float silverLining = hgPhase(cosTheta, 0.68) * 1.15 + 0.28;
-
-            for (int i = 0; i < 16; i++) {
-              float t = tMin + (float(i) + 0.5) * stepLen;
-              vec3 pos = d * t;
-              float dens = cloudDensity(pos);
-              if (dens > 0.004) {
-                // 3-step sun shadow march for sculpted sunlit tops & shaded bases
-                float shadowDens = 0.0;
-                for (int j = 1; j <= 3; j++) {
-                  shadowDens += cloudDensity(pos + sunDir * (float(j) * 0.22));
-                }
-                float beer = exp(-shadowDens * 1.55);
-                float powder = 1.0 - exp(-dens * 2.2);
-                float lit = mix(0.28, 1.0, beer) * (0.65 + 0.35 * powder);
-
-                vec3 ambCol = mix(uMid, uHorizon, 0.55) * 0.58;
-                vec3 sunsetUnder = mix(vec3(0.86, 0.24, 0.18), vec3(1.0, 0.58, 0.20), pow(sunDot, 2.0));
-                ambCol = mix(ambCol, sunsetUnder * 0.82, sunsetAmt * 0.55);
-                vec3 sunCol = uCloudColor * uSunColor * (0.95 + 0.55 * silverLining);
-                sunCol = mix(sunCol, vec3(1.0, 0.76, 0.34) * (1.05 + 0.55 * silverLining), sunsetAmt * 0.52);
-                vec3 cCol = mix(ambCol, sunCol, lit);
-
-                float alphaStep = 1.0 - exp(-dens * stepLen * 0.52);
-                lightAccum += trans * cCol * alphaStep;
-                trans *= (1.0 - alphaStep);
-                if (trans < 0.03) break;
-              }
-            }
-
-            float cloudAlpha = (1.0 - trans) * uCloudOpacity;
-            float horizonFade = smoothstep(0.035, 0.22, d.y);
-            col = mix(col, lightAccum / max(1.0 - trans, 0.001), clamp(cloudAlpha * horizonFade, 0.0, 0.94));
-
-            // Crepuscular atmospheric god-rays streaming through cloud gaps near the sun
-            float sunCone = pow(max(cosTheta, 0.0), 4.5);
-            if (sunCone > 0.008 && sunDir.y > 0.04) {
-              float rayAccum = 0.0;
-              for (int r = 1; r <= 6; r++) {
-                float frac = float(r) / 6.0;
-                vec3 rayDir = normalize(mix(d, sunDir, frac * 0.72));
-                if (rayDir.y > 0.03) {
-                  vec3 rPos = rayDir * (1.28 / max(rayDir.y, 0.05));
-                  float occ = cloudDensity(rPos);
-                  // Bright shafts pass through gaps (low occ) while soft edges scatter light
-                  rayAccum += exp(-occ * 3.4) * (1.0 - frac * 0.45);
-                }
-              }
-              rayAccum /= 6.0;
-              // Radial fan streaks modulate the volumetric sun shafts
-              float fanAng = atan(d.y - sunDir.y, dot(d - sunDir, normalize(cross(sunDir, vec3(0.0, 1.0, 0.0) + vec3(0.001)))));
-              float streaks = 0.65 + 0.35 * sin(fanAng * 9.0 + uTime * 0.08) * cos(fanAng * 5.0 - uTime * 0.05);
-              float goldenBoost = mix(0.24, 0.56, smoothstep(0.65, 0.22, sunDir.y));
-              col += uSunColor * sunCone * rayAccum * streaks * goldenBoost * horizonFade;
-            }
+          // 3. Clouds and sun shafts from the sky map: light they add, and how much of the sky shows through them
+          if (d.y > 0.0) {
+            vec2 mapUv = d.xz / (1.0 + d.y) * 0.5 + 0.5;
+            vec4 clouds = mix(texture2D(uSkyA, mapUv), texture2D(uSkyB, mapUv), uSkyMix);
+            col = col * clouds.a + clouds.rgb;
           }
 
           gl_FragColor = vec4(col, 1.0);
@@ -4686,7 +4817,9 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       `
     });
     skyMesh = new THREE.Mesh(skyGeom, skyMat);
+    skyMesh.renderOrder = 1.5; // last of the solid things, so only visible sky is painted
     scene.add(skyMesh);
+    skyMap = createSkyMap(skyMat.uniforms, cloudShader);
 
     // Compact linear-HDR sky + ocean-bounce dome for real-time PMREM Image-Based Lighting
     envScene = new THREE.Scene();
@@ -4799,6 +4932,9 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       });
     };
     gtaoPass.blendIntensity = 0.62;
+    // Soft shade needs no fine detail: half the width and height, a quarter of the work
+    const sizeOfShade = gtaoPass.setSize;
+    gtaoPass.setSize = function (w, h) { sizeOfShade.call(this, Math.ceil(w / 2), Math.ceil(h / 2)); };
     gtaoPass.updateGtaoMaterial({
       distanceExponent: 1.4,
       distanceFallOff: 0.9,
@@ -4811,7 +4947,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       depthPhi: 2.0,
       lumaPhi: 10.0,
       normalPhi: 3.0,
-      radius: 4.0,
+      radius: 2.5,
       rings: 2.0,
       samples: 8
     });
@@ -4945,6 +5081,122 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     }
   }
 
+  // Clouds drift so slowly that they need not be worked out afresh for every pixel of every frame. Three maps take
+  // turns: the sky fades from the last finished one to the newest while the next is painted, a strip per frame.
+  function createSkyMap(live, fragmentShader) {
+    const SIZE = isMobile ? 1024 : 1536, STRIPS = isMobile ? 16 : 24;
+    const makeTarget = () => new THREE.WebGLRenderTarget(SIZE, SIZE, { depthBuffer: false, magFilter: THREE.LinearFilter, minFilter: THREE.LinearFilter, type: THREE.HalfFloatType });
+    let [older, newer, next] = [makeTarget(), makeTarget(), makeTarget()];
+    const names = ["uCloudColor", "uCloudOpacity", "uHorizon", "uMid", "uMoonVis", "uSunColor", "uSunDir", "uTime", "uZenith"];
+    const uniforms = {};
+    for (const n of names) uniforms[n] = { value: null };
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ blending: THREE.NoBlending, depthTest: false, depthWrite: false, fragmentShader, uniforms, vertexShader: SCREEN_VERTEX }));
+    quad.frustumCulled = false;
+    const stage = new THREE.Scene();
+    stage.add(quad);
+    let strip = 0, painted = false;
+
+    const copyLook = () => {
+      for (const n of names) {
+        const v = live[n].value;
+        uniforms[n].value = typeof v === "number" ? v : v.clone();
+      }
+    };
+    // Has the light changed too much to fade over? (A new time of day was chosen, or the page has just opened)
+    const lookJumped = () => names.some(n => {
+      const v = live[n].value, u = uniforms[n].value;
+      if (n === "uTime") return Math.abs(v - u) > 30;
+      if (typeof v === "number") return Math.abs(v - u) > 0.03;
+      return v.isColor ? Math.abs(v.r - u.r) + Math.abs(v.g - u.g) + Math.abs(v.b - u.b) > 0.04 : v.distanceTo(u) > 0.02;
+    });
+    const paint = (target, from, to) => {
+      const before = renderer.getRenderTarget(), auto = renderer.autoClear;
+      target.scissorTest = true;
+      target.scissor.set(0, from, SIZE, to - from);
+      renderer.autoClear = false;
+      renderer.setRenderTarget(target);
+      renderer.render(stage, _screenCam);
+      renderer.setRenderTarget(before);
+      renderer.autoClear = auto;
+    };
+    const show = () => {
+      live.uSkyA.value = older.texture;
+      live.uSkyB.value = newer.texture;
+      live.uSkyMix.value = strip / STRIPS;
+    };
+
+    return () => {
+      if (!painted || lookJumped()) {
+        copyLook();
+        paint(newer, 0, SIZE);
+        live.uSkyA.value = live.uSkyB.value = newer.texture;
+        live.uSkyMix.value = 1;
+        painted = "whole";
+        strip = 0;
+        return;
+      }
+      if (strip === 0) copyLook();
+      paint(next, strip * SIZE / STRIPS, (strip + 1) * SIZE / STRIPS);
+      strip++;
+      if (strip === STRIPS) {
+        [older, newer, next] = [newer, next, older];
+        painted = true;
+        strip = 0;
+      }
+      if (painted === true) show();
+    };
+  }
+
+  // The random values behind the ground and sea patterns, worked out once by the graphics card itself.
+  // Texel (i, j) holds the same hash that the shaders used to compute for the grid point (i, j).
+  let noiseTarget = null;
+  const _screenCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const SCREEN_VERTEX = "varying vec2 vUv;\nvoid main() {\n  vUv = uv;\n  gl_Position = vec4(position.xy, 0.0, 1.0);\n}";
+  function getNoiseTexture() {
+    if (noiseTarget) return noiseTarget.texture;
+    const N = 1024;
+    noiseTarget = new THREE.WebGLRenderTarget(N, N, { depthBuffer: false, magFilter: THREE.LinearFilter, minFilter: THREE.LinearFilter, wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping });
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+      depthTest: false,
+      depthWrite: false,
+      vertexShader: SCREEN_VERTEX,
+      fragmentShader: `
+        void main() {
+          vec2 p = floor(gl_FragCoord.xy);
+          p -= step(${N / 2}.0, p) * ${N}.0;
+          gl_FragColor = vec4(fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453), 0.0, 0.0, 1.0);
+        }`
+    }));
+    const before = renderer.getRenderTarget(), stage = new THREE.Scene();
+    stage.add(quad);
+    renderer.setRenderTarget(noiseTarget);
+    renderer.render(stage, _screenCam);
+    renderer.setRenderTarget(before);
+    quad.geometry.dispose();
+    quad.material.dispose();
+    return noiseTarget.texture;
+  }
+
+  // Name: quick, one filtered lookup. NameExact: for patterns whose slope is used, where filtering is too coarse.
+  const noiseGLSL = name => `
+        uniform highp sampler2D uNoise;
+        float ${name}(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = p - i;
+          return texture2D(uNoise, (i + f * f * (3.0 - 2.0 * f) + 0.5) / 1024.0).r;
+        }
+        float ${name}Exact(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = p - i;
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          ivec2 a = ivec2(i) & 1023, b = (ivec2(i) + 1) & 1023;
+          return mix(
+            mix(texelFetch(uNoise, a, 0).r, texelFetch(uNoise, ivec2(b.x, a.y), 0).r, u.x),
+            mix(texelFetch(uNoise, ivec2(a.x, b.y), 0).r, texelFetch(uNoise, b, 0).r, u.x),
+            u.y
+          );
+        }`;
+
   function buildOceanMesh() {
     if (oceanMesh) {
       scene.remove(oceanMesh);
@@ -5020,6 +5272,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         uFogDensity: { value: p.fogDensity },
         uMoonDir: { value: new THREE.Vector3(-0.32, 0.30, -0.90).normalize() },
         uMoonVis: { value: 0.0 },
+        uNoise: { value: getNoiseTexture() },
         uRain: terrainUniforms.uRain,
         uSkyZenith: { value: new THREE.Color(p.skyZenith) },
         uShallowColor: { value: new THREE.Color(p.oceanShallow) },
@@ -5078,19 +5331,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         varying float vWave;
         varying vec3 vWorldPos;
 
-        float oHash(vec2 p) {
-          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-        }
-        float oNoise(vec2 p) {
-          vec2 i = floor(p);
-          vec2 f = fract(p);
-          vec2 u = f * f * (3.0 - 2.0 * f);
-          return mix(
-            mix(oHash(i), oHash(i + vec2(1.0, 0.0)), u.x),
-            mix(oHash(i + vec2(0.0, 1.0)), oHash(i + vec2(1.0, 1.0)), u.x),
-            u.y
-          );
-        }
+        ${noiseGLSL("oNoise")}
 
         float waveHeight(vec2 p) {
           float h = 0.0;
@@ -5098,7 +5339,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
           h += sin(dot(p, vec2(-0.18, 0.38)) - uTime * 1.25) * 0.14;
           h += sin(dot(p, vec2(0.55, -0.48)) - uTime * 2.05) * 0.085;
           h += cos(dot(p, vec2(1.18, 0.96)) - uTime * 2.55) * 0.042;
-          h += (oNoise(p * 1.6 + vec2(uTime * 0.45, -uTime * 0.32)) - 0.5) * 0.055;
+          h += (oNoiseExact(p * 1.6 + vec2(uTime * 0.45, -uTime * 0.32)) - 0.5) * 0.055;
           return h;
         }
 
@@ -5107,10 +5348,10 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
           float viewDist = length(cameraPosition - vWorldPos);
           // Wind: broad slow patches of ruffled and smooth water
           float windA = oNoise(p * 0.017 + vec2(uTime * 0.018, 3.1));
-          float windB = oNoise(p * 0.052 + vec2(7.7, -uTime * 0.03));
+          float windB = oNoiseExact(p * 0.052 + vec2(7.7, -uTime * 0.03));
           float wind = smoothstep(0.34, 0.68, windA * 0.62 + windB * 0.38);
           // Bend the wave trains so that their crests never line up into stripes
-          vec2 wp = p + (vec2(windB, oNoise(p * 0.047 - 5.3)) - 0.5) * 15.0;
+          vec2 wp = p + (vec2(windB, oNoiseExact(p * 0.047 - 5.3)) - 0.5) * 15.0;
           float e = 0.20;
           float h0 = waveHeight(wp);
           float hx = waveHeight(wp + vec2(e, 0.0));
@@ -12460,8 +12701,9 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       roughnessMap: procTextures.terrainRoughness,
       vertexColors: true
     });
-    terrainMat.customProgramCacheKey = () => "terrain-biome-v6-turf";
+    terrainMat.customProgramCacheKey = () => "terrain-biome-v7-noise";
     terrainMat.onBeforeCompile = shader => {
+      shader.uniforms.uNoise = { value: getNoiseTexture() };
       shader.uniforms.uFogColor = terrainUniforms.uFogColor;
       shader.uniforms.uTurf = { value: procTextures.turfTex };
       shader.uniforms.uFogDensity = terrainUniforms.uFogDensity;
@@ -12490,19 +12732,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         uniform float uTime;
         varying vec3 vTerrainWorldPos;
         varying vec3 vTerrainWorldNorm;
-        float tHash(vec2 p) {
-          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-        }
-        float tNoise(vec2 p) {
-          vec2 i = floor(p);
-          vec2 f = fract(p);
-          vec2 u = f * f * (3.0 - 2.0 * f);
-          return mix(
-            mix(tHash(i), tHash(i + vec2(1.0, 0.0)), u.x),
-            mix(tHash(i + vec2(0.0, 1.0)), tHash(i + vec2(1.0, 1.0)), u.x),
-            u.y
-          );
-        }
+        ${noiseGLSL("tNoise")}
         float tFbm(vec2 p) {
           float v = 0.0;
           float a = 0.5;
@@ -12513,11 +12743,21 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
           }
           return v;
         }
+        float tFbmExact(vec2 p) {
+          float v = 0.0;
+          float a = 0.5;
+          for (int i = 0; i < 4; i++) {
+            v += a * tNoiseExact(p);
+            p = mat2(0.8, 0.6, -0.6, 0.8) * p * 2.07;
+            a *= 0.5;
+          }
+          return v;
+        }
         float tRidged(vec2 p) {
           float v = 0.0;
           float a = 0.55;
           for (int i = 0; i < 3; i++) {
-            float n = 1.0 - abs(tNoise(p) * 2.0 - 1.0);
+            float n = 1.0 - abs(tNoiseExact(p) * 2.0 - 1.0);
             v += a * n * n;
             p = mat2(0.8, -0.6, 0.6, 0.8) * p * 2.12;
             a *= 0.48;
@@ -12633,10 +12873,10 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         if (cliffSlope > 0.01) {
           // Triplanar procedural rock bump gradient (finite differences in world space)
           float eps = 0.08;
-          float h0 = tTriplanarRock(nWP, nWN, 0.48) * 0.7 + sin(nWP.y * 5.8 + tFbm(nWP.xz * 0.24) * 4.6) * 0.3;
-          float hx = tTriplanarRock(nWP + vec3(eps, 0.0, 0.0), nWN, 0.48) * 0.7 + sin(nWP.y * 5.8 + tFbm((nWP.xz + vec2(eps, 0.0)) * 0.24) * 4.6) * 0.3;
-          float hy = tTriplanarRock(nWP + vec3(0.0, eps, 0.0), nWN, 0.48) * 0.7 + sin((nWP.y + eps) * 5.8 + tFbm(nWP.xz * 0.24) * 4.6) * 0.3;
-          float hz = tTriplanarRock(nWP + vec3(0.0, 0.0, eps), nWN, 0.48) * 0.7 + sin(nWP.y * 5.8 + tFbm((nWP.xz + vec2(0.0, eps)) * 0.24) * 4.6) * 0.3;
+          float h0 = tTriplanarRock(nWP, nWN, 0.48) * 0.7 + sin(nWP.y * 5.8 + tFbmExact(nWP.xz * 0.24) * 4.6) * 0.3;
+          float hx = tTriplanarRock(nWP + vec3(eps, 0.0, 0.0), nWN, 0.48) * 0.7 + sin(nWP.y * 5.8 + tFbmExact((nWP.xz + vec2(eps, 0.0)) * 0.24) * 4.6) * 0.3;
+          float hy = tTriplanarRock(nWP + vec3(0.0, eps, 0.0), nWN, 0.48) * 0.7 + sin((nWP.y + eps) * 5.8 + tFbmExact(nWP.xz * 0.24) * 4.6) * 0.3;
+          float hz = tTriplanarRock(nWP + vec3(0.0, 0.0, eps), nWN, 0.48) * 0.7 + sin(nWP.y * 5.8 + tFbmExact((nWP.xz + vec2(0.0, eps)) * 0.24) * 4.6) * 0.3;
           vec3 worldGrad = vec3(hx - h0, hy - h0, hz - h0) / eps;
           vec3 viewGrad = normalize(mat3(viewMatrix) * worldGrad + vec3(0.0001));
           normal = normalize(normal - viewGrad * (0.34 * cliffSlope));
@@ -12685,6 +12925,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     const terrainMesh = new THREE.Mesh(terrainGeom, terrainMat);
     terrainMesh.receiveShadow = true;
     terrainMesh.castShadow = true;
+    terrainMesh.renderOrder = 1; // after the other solid things, which hide much of it
     terrainMeshRef = terrainMesh;
     worldGroup.add(terrainMesh);
 
@@ -14014,10 +14255,12 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
 
     terrainUniforms.uTime.value = t;
     updateLawn();
+    updateDetail();
     if (oceanMesh) oceanMesh.material.uniforms.uTime.value = t;
     if (skyMesh) {
       skyMesh.position.copy(camera.position);
       skyMesh.material.uniforms.uTime.value = t;
+      skyMap();
     }
     if (starField) starField.position.copy(camera.position);
     for (const a of animations.auroras) a.mat.uniforms.uTime.value = t;
