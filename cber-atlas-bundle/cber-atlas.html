@@ -976,7 +976,7 @@ html.no-keys .key-hint, html.no-keys .nav-hints { display: none; }
   #time-label { font-size: 11px; min-width: 0; }
 }
 @media (max-width: 1040px) {
-  .top-stats, .nav-hints, .brand .subtitle { display: none; }
+  .nav-hints { display: none; }
   #left-panel { width: 250px; }
   #right-panel { width: 320px; }
 }
@@ -2074,7 +2074,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   };
 
   const PROOF_TRAIT_INFO = {
-    beautiful: { desc: "Cascading waterfall — prized for clarity, brevity, or conceptual elegance", icon: "💧", label: "Beautiful Proof" },
+    beautiful: { desc: "Steeper hill — prized for clarity, brevity, or conceptual elegance", icon: "⛰️", label: "Beautiful Proof" },
     deep_machinery: { desc: "Ancient old-growth oak — powered by deep structural or large-cardinal machinery", icon: "🌳", label: "Deep Machinery" },
     delicate: { desc: "Stacked balance stones — razor-thin construction between hypotheses", icon: "🪨", label: "Delicate Construction" },
     playful: { desc: "Green iguana or island turtle — clever, witty, or unexpected proof trick", icon: "🦎", label: "Playful Trick" },
@@ -2168,10 +2168,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   let nodeMeshes = [];
   let nodeObjects = {};
   let oceanMesh = null;
-  let oceanReflectCam = new THREE.PerspectiveCamera();
-  let oceanReflectRT = null;
-  let oceanClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.08);
-  let oceanReflMatrix = new THREE.Matrix4();
   let paniniEnabled = true;
   let paniniPass = null;
   let paniniStrength = 0.62;
@@ -5135,69 +5131,6 @@ ${duskGLSL}
     if (camMode === "walk") applyWalkCameraProjection();
   }
 
-  let oceanReflectFrame = 0;
-
-  function ensureOceanReflectRT() {
-    const rw = Math.max(256, Math.min(512, Math.floor(window.innerWidth * 0.35)));
-    const rh = Math.max(192, Math.min(384, Math.floor(window.innerHeight * 0.35)));
-    if (!oceanReflectRT) {
-      oceanReflectRT = new THREE.WebGLRenderTarget(rw, rh, {
-        depthBuffer: true,
-        magFilter: THREE.LinearFilter,
-        minFilter: THREE.LinearFilter,
-        stencilBuffer: false
-      });
-    } else if (oceanReflectRT.width !== rw || oceanReflectRT.height !== rh) {
-      oceanReflectRT.setSize(rw, rh);
-    }
-    return oceanReflectRT;
-  }
-
-  function updateOceanReflection() {
-    if (isMobile || !oceanMesh || !oceanMesh.visible || !renderer || !scene || !camera) return;
-
-    // Mirror camera across y = 0 water plane
-    oceanReflectCam.fov = camera.fov;
-    oceanReflectCam.aspect = camera.aspect;
-    oceanReflectCam.near = camera.near;
-    oceanReflectCam.far = camera.far;
-    oceanReflectCam.updateProjectionMatrix();
-
-    const lookDir = new THREE.Vector3();
-    camera.getWorldDirection(lookDir);
-    const targetPt = camera.position.clone().add(lookDir);
-    oceanReflectCam.position.set(camera.position.x, -camera.position.y, camera.position.z);
-    oceanReflectCam.up.set(0, 1, 0);
-    oceanReflectCam.lookAt(targetPt.x, -targetPt.y, targetPt.z);
-    oceanReflectCam.updateMatrixWorld(true);
-
-    oceanReflMatrix.multiplyMatrices(oceanReflectCam.projectionMatrix, oceanReflectCam.matrixWorldInverse);
-    if (oceanMesh.material && oceanMesh.material.uniforms && oceanMesh.material.uniforms.uReflMatrix) {
-      oceanMesh.material.uniforms.uReflMatrix.value.copy(oceanReflMatrix);
-      oceanMesh.material.uniforms.uReflectMap.value = rt.texture;
-    }
-
-    // Throttle reflection pass to every 2nd frame and never toggle renderer.clippingPlanes
-    // (mutating clippingPlanes per-frame forces shader recompilation and stalls Safari WebGL)
-    oceanReflectFrame++;
-    if (oceanReflectFrame > 1 && (oceanReflectFrame % 2) !== 0) return;
-
-    const prevAutoUpdate = renderer.shadowMap.autoUpdate;
-    const prevTarget = renderer.getRenderTarget();
-    try {
-      oceanMesh.visible = false;
-      renderer.shadowMap.autoUpdate = false;
-      renderer.setRenderTarget(rt);
-      renderer.clear();
-      renderer.render(scene, oceanReflectCam);
-    } catch (e) {
-      console.warn("Ocean reflection pass skipped:", e);
-    } finally {
-      renderer.setRenderTarget(prevTarget);
-      renderer.shadowMap.autoUpdate = prevAutoUpdate;
-      oceanMesh.visible = true;
-    }
-  }
 
   // Clouds drift so slowly that they need not be worked out afresh for every pixel of every frame. Three maps take
   // turns: the sky fades from the last finished one to the newest while the next is painted, a strip per frame.
@@ -5322,7 +5255,6 @@ ${duskGLSL}
       oceanMesh.material.dispose();
       oceanMesh = null;
     }
-    const rt = ensureOceanReflectRT();
     const p = getThemePreset(activeTheme);
     const oceanGeom = new THREE.PlaneGeometry(3200, 3200, 144, 144);
     oceanGeom.rotateX(-Math.PI / 2);
@@ -11455,38 +11387,105 @@ ${duskGLSL}
       map: procTextures.woodTex,
       normalMap: procTextures.woodNormal,
       normalScale: new THREE.Vector2(0.75, 0.75),
-      roughness: 0.74
+      roughness: 0.74,
+      side: THREE.DoubleSide
     });
     const brassMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.82, roughness: 0.26 });
     const goldMat = new THREE.MeshStandardMaterial({
-      color: 0xfde047,
-      emissive: 0xd97706,
-      emissiveIntensity: 0.65,
+      color: 0xf5b53b,
+      emissive: 0x7a4b00,
+      emissiveIntensity: 0.18,
+      envMapIntensity: 1.35,
+      metalness: 0.74,
+      roughness: 0.28
+    });
+    const silverMat = new THREE.MeshStandardMaterial({
+      color: 0xe6ecf2,
+      emissive: 0x475569,
+      emissiveIntensity: 0.14,
+      envMapIntensity: 1.35,
       metalness: 0.78,
-      roughness: 0.22
+      roughness: 0.26
     });
 
-    const base = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.38, 0.50), woodMat);
-    base.position.y = 0.19;
-    base.castShadow = true;
-    base.receiveShadow = true;
-    chest.add(base);
+    // Hollow 5-sided chest body (floor + 4 walls, open at y = 0.38)
+    const t = 0.045;
+    const wallParts = [
+      [0.78, t, 0.50, 0, t * 0.5, 0],
+      [0.78, 0.38, t, 0, 0.19, 0.25 - t * 0.5],
+      [0.78, 0.38, t, 0, 0.19, -0.25 + t * 0.5],
+      [t, 0.38, 0.50 - t * 2, -0.39 + t * 0.5, 0.19, 0],
+      [t, 0.38, 0.50 - t * 2, 0.39 - t * 0.5, 0.19, 0]
+    ];
+    for (const [w, h, d, px, py, pz] of wallParts) {
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), woodMat);
+      wall.position.set(px, py, pz);
+      wall.castShadow = true;
+      wall.receiveShadow = true;
+      chest.add(wall);
+    }
 
-    // Brass straps & lockplate
+    // Brass straps on front & back walls only (leaving the top open) + lockplate
     for (const sx of [-0.28, 0.28]) {
-      const strap = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.40, 0.53), brassMat);
-      strap.position.set(sx, 0.19, 0);
-      chest.add(strap);
+      for (const sz of [-0.255, 0.255]) {
+        const strap = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.38, 0.025), brassMat);
+        strap.position.set(sx, 0.19, sz);
+        chest.add(strap);
+      }
     }
     const lock = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.12, 0.04), brassMat);
     lock.position.set(0, 0.26, 0.26);
     chest.add(lock);
 
-    // Mound of golden coins & gems nestled inside
-    for (let i = 0; i < 9; i++) {
-      const coin = new THREE.Mesh(new THREE.DodecahedronGeometry(0.085, 0), goldMat);
-      coin.position.set((i % 3 - 1) * 0.18, 0.37 + (i % 2) * 0.04, (Math.floor(i / 3) - 1) * 0.11);
+    // Dark recessed fill + dense overlapping coin carpet + mound on top
+    const bed = new THREE.Mesh(
+      new THREE.BoxGeometry(0.68, 0.24, 0.40),
+      new THREE.MeshStandardMaterial({ color: 0x3b2608, metalness: 0.4, roughness: 0.85 })
+    );
+    bed.position.y = 0.165;
+    chest.add(bed);
+
+    const coinGeom = new THREE.CylinderGeometry(0.044, 0.044, 0.012, 12);
+    const placedCoins = [];
+    let ci = 0;
+    // 1. Two-tier checkerboard base carpet (10 x 6) covering wall-to-wall without clipping
+    for (let pass = 0; pass < 2; pass++) {
+      for (let gx = 0; gx < 10; gx++) {
+        for (let gz = 0; gz < 6; gz++) {
+          if ((gx + gz) % 2 !== pass) continue;
+          const cx = -0.31 + (gx / 9) * 0.62 + (hash2(ci * 1.3 + x, z) - 0.5) * 0.006;
+          const cz = -0.17 + (gz / 5) * 0.34 + (hash2(z, ci * 1.9 + x) - 0.5) * 0.006;
+          const cy = 0.290 + pass * 0.013;
+          const coin = new THREE.Mesh(coinGeom, ci % 3 === 0 ? silverMat : goldMat);
+          coin.position.set(cx, cy, cz);
+          coin.rotation.y = hash2(ci, 6.7) * Math.PI * 2;
+          chest.add(coin);
+          placedCoins.push({ x: cx, y: cy, z: cz });
+          ci++;
+        }
+      }
+    }
+    // 2. Mounded top layer stacked cleanly on top of underlying coins
+    for (let i = 0; i < 36; i++) {
+      const cx = (hash2(i * 1.7 + x, z * 0.3) - 0.5) * 0.46;
+      const cz = (hash2(z * 0.7, i * 2.3 + x) - 0.5) * 0.22;
+      let cy = 0.316;
+      for (let j = 0; j < placedCoins.length; j++) {
+        const p = placedCoins[j];
+        if (Math.hypot(cx - p.x, cz - p.z) < 0.089) {
+          cy = Math.max(cy, p.y + 0.015);
+        }
+      }
+      if (cy > 0.372) continue;
+      const coin = new THREE.Mesh(coinGeom, i % 3 === 0 ? silverMat : goldMat);
+      coin.position.set(cx, cy, cz);
+      coin.rotation.set(
+        (hash2(i, 4.1) - 0.5) * 0.06,
+        hash2(i, 7.3) * Math.PI * 2,
+        (hash2(2.9, i) - 0.5) * 0.06
+      );
       chest.add(coin);
+      placedCoins.push({ x: cx, y: cy, z: cz });
     }
 
     // Hinged curved lid swung open
