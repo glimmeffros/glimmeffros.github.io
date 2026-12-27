@@ -1,26 +1,16 @@
-// The data behind the island. Everything the page knows about the research is in this file.
-// Keep it in the same folder as the page. You can edit it in any text editor and reload the page.
-//
-//   background   what was known before: the islands ("continents"), their districts, the bridges,
-//                the main goals, the primer, and the classical theorems and open problems ("nodes")
-//   foreground   the new work: the guided tour, the results and new questions ("nodes"),
-//                the manuscripts, and the techniques
-//   edges        in both parts: how one entry bears on another
-//
-// In any text, write every LaTeX backslash twice, as in "$\\Sigma^1_2$".
 window.ISLAND_DATA = {
   "background": {
     "meta": {
       "baseline_sources": [
         "A. S. Kechris, The Theory of Countable Borel Equivalence Relations (CUP 2024/2025)",
-        "Selected baseline literature through Dec 2026 (incl. KST, Gao, Miller, Tserunyan-Tucker-Drob)"
+        "Selected baseline literature through Dec 2026 (incl. KST, Gao, B. Miller, Tserunyan-Tucker-Drob)"
       ],
       "domain": "Countable Borel Equivalence Relations (CBERs)",
       "role": "background",
       "schema_version": "0.3",
       "snapshot_cutoff": "2026-12-13",
       "title": "CBER Research Atlas",
-      "search_hint": "e.g. HDRT, 8.48, 3.34, Steifer, Kalton..."
+      "search_hint": "e.g. matching rank, 8.48, cone constancy, cup product, G₀"
     },
     "continents": [
       {
@@ -28,9 +18,9 @@ window.ISLAND_DATA = {
         "center": [0, -18],
         "color": "#0f2942",
         "id": "amenability_hyperfiniteness",
-        "name": "Amenability, Width & Hyperfiniteness",
+        "name": "Amenability & Hyperfiniteness",
         "radius": 31,
-        "summary": "Finite approximations, density/summable ideals, bounded-width strata, solvable actions, and the hyperfiniteness-vs-amenability frontier."
+        "summary": "Approximation by finite relations, lotteries, defects and universal tests. The central question is whether all amenable relations are hyperfinite."
       },
       {
         "accent": "#f59e0b",
@@ -39,7 +29,7 @@ window.ISLAND_DATA = {
         "id": "e0_successors",
         "name": "E_0-Successors, Expansion & Bases",
         "radius": 24,
-        "summary": "Lossless expanders, random lifts, explicit shift & geometric successors, solid ergodicity, von Neumann bases, and anti-basis obstructions."
+        "summary": "Successors and their comparison under reductions and homomorphisms. Relative amenability separates six ways in which a subrelation can account for complexity."
       },
       {
         "accent": "#a78bfa",
@@ -57,7 +47,7 @@ window.ISLAND_DATA = {
         "id": "projective_hierarchies",
         "name": "Projective Hierarchies & Higher Dichotomies",
         "radius": 23,
-        "summary": "Higher-projective G_0 dichotomies, uniform sequential local coloring, ordinal reflection, continuous one-class obstructions, and Ulm-type classification."
+        "summary": "Uniform graph coloring, projective dichotomies and Ulm-type classification. The foundations and applications have separate proof records."
       },
       {
         "accent": "#34d399",
@@ -75,7 +65,16 @@ window.ISLAND_DATA = {
         "id": "turing_boundedness",
         "name": "Turing Degrees, Boundedness & Realizations",
         "radius": 22,
-        "summary": "Non-universality and non-Borel-boundedness of Turing equivalence, cone localization, universal amenable tests, recursive isomorphism, and compact realizations."
+        "summary": "Turing degrees, Borel Martin I, cone constancy, boundedness, splitting degrees and the binary Thompson action."
+      },
+      {
+        "id": "width_unions",
+        "accent": "#facc15",
+        "color": "#3d300b",
+        "name": "Width, Matchings & Increasing Unions",
+        "center": [39, -40],
+        "radius": 24,
+        "summary": "Finite partitions give width bounds. Probability kernels detect increasing unions of finite-width relations, and a matching condition also allows integer-ordered extensions."
       }
     ],
     "districts": [
@@ -104,10 +103,10 @@ window.ISLAND_DATA = {
         "pos": [4, -7]
       },
       {
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "id": "dist_amen_width",
-        "name": "Finite Width, Cocycles & Unions",
-        "pos": [18, -19]
+        "name": "Strong Width & Cocycles",
+        "pos": [30, -37]
       },
       {
         "cluster": "e0_successors",
@@ -136,7 +135,7 @@ window.ISLAND_DATA = {
       {
         "cluster": "e0_successors",
         "id": "dist_e0_vn",
-        "name": "von Neumann & Mixing Bases",
+        "name": "Relative Amenability & Free Actions",
         "pos": [-20, 4]
       },
       {
@@ -198,6 +197,42 @@ window.ISLAND_DATA = {
         "id": "dist_tur_split",
         "name": "Splitting Degrees & Thompson Tests",
         "pos": [12, 15]
+      },
+      {
+        "id": "dist_width_union",
+        "cluster": "width_unions",
+        "name": "Equal Iterates & Cohomology",
+        "pos": [44, -30]
+      },
+      {
+        "id": "dist_width_rank",
+        "cluster": "width_unions",
+        "name": "Kernel Arrays & Escape Tests",
+        "pos": [36, -49]
+      },
+      {
+        "id": "dist_width_match",
+        "cluster": "width_unions",
+        "name": "Matching Rank & Rounding",
+        "pos": [49, -44]
+      },
+      {
+        "cluster": "treeability_structurability",
+        "id": "dist_shift_graphs",
+        "pos": [34, -13],
+        "name": "Graphings & Shift Partitions"
+      },
+      {
+        "cluster": "turing_boundedness",
+        "id": "dist_cones",
+        "pos": [8, 35],
+        "name": "Martin’s Conjecture & Cones"
+      },
+      {
+        "cluster": "projective_hierarchies",
+        "id": "dist_clubs",
+        "pos": [-60, 15],
+        "name": "Club Quantifiers & Determinacy"
       }
     ],
     "bridges": [
@@ -232,6 +267,14 @@ window.ISLAND_DATA = {
       [
         "treeability_structurability",
         "turing_boundedness"
+      ],
+      [
+        "amenability_hyperfiniteness",
+        "width_unions"
+      ],
+      [
+        "width_unions",
+        "treeability_structurability"
       ]
     ],
     "goals": [
@@ -246,7 +289,9 @@ window.ISLAND_DATA = {
           "open_bb_amen_hf",
           "open_hfq01_amenable_satisfies_p",
           "open_adq10_hhf_z_star_z",
-          "open_hhf_from_lupini_obstruction"
+          "open_hhf_from_lupini_obstruction",
+          "open_matching_exhaustion",
+          "open_width_union"
         ]
       },
       {
@@ -274,6 +319,10 @@ window.ISLAND_DATA = {
       {
         "term": "Hyperfinite",
         "text": "An increasing union of countably many Borel equivalence relations with finite classes. Up to Borel reducibility, these are the countable relations no more complicated than $E_0$."
+      },
+      {
+        "term": "Amenable",
+        "text": "One can assign a probability distribution on each point’s class in a Borel way, in a sequence of approximations. For any two related points the distributions become arbitrarily close in total variation."
       },
       {
         "term": "Treeable",
@@ -311,7 +360,9 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "e0_successors",
         "statement": "Edge-vertex mutual-information vs. vertex-entropy inequality for factors of i.i.d. on $d$-regular trees.",
-        "aliases": ["BGH19"],
+        "aliases": [
+          "BGH19"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-42, -10],
         "reference": "Backhausz-Gerencser-Harangi (2019)"
@@ -323,7 +374,9 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "amenability_hyperfiniteness",
         "statement": "Every Borel-bounded increasing union of hyperfinite CBERs is hyperfinite.",
-        "aliases": ["Boykin-Jackson"],
+        "aliases": [
+          "Boykin-Jackson"
+        ],
         "horizon_tier": "bedrock",
         "pos": [4, -10],
         "reference": "Boykin-Jackson (2007)"
@@ -335,22 +388,26 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "e0_successors",
         "statement": "A proper Borel extended metric space with finite Borel asymptotic dimension generates a hyperfinite CBER.",
-        "aliases": ["CJM+23"],
+        "aliases": [
+          "CJM+23"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-22, -12],
         "reference": "Conley-Jackson-Marks-Seward-Tucker-Drob (2023)"
       },
       {
         "id": "bg_cm17",
-        "title": "Conley-Miller Measure Reducibility Theory",
+        "title": "Measure Reducibility Theory of C. Conley and B. Miller",
         "kind": "theorem",
         "status": "proved",
         "cluster": "e0_successors",
         "statement": "Measure reducibility theory, uncountability of non-measure-hyperfinite bases, projective separability, and the Proposition 2.4.2 successor criterion.",
-        "aliases": ["Conley-Miller"],
+        "aliases": [
+          "C. Conley and B. Miller"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-36, 8],
-        "reference": "Conley-Miller (Ann. of Math. 2017; Israel J. Math. 2017)"
+        "reference": "C. Conley and B. Miller (Ann. of Math. 2017; Israel J. Math. 2017)"
       },
       {
         "id": "bg_cs17",
@@ -359,7 +416,9 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "amenability_hyperfiniteness",
         "statement": "Defines Borel non-domination and cardinal-characteristic properties of CBERs.",
-        "aliases": ["Coskey-Schneider"],
+        "aliases": [
+          "Coskey-Schneider"
+        ],
         "horizon_tier": "bedrock",
         "pos": [10, -14],
         "reference": "Coskey-Schneider (2017)"
@@ -386,7 +445,9 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "amenability_hyperfiniteness",
         "statement": "Uniform and strict Borel amenability, finite partition constructions, and Question 7.2 on relaxations of randomized hyperfiniteness.",
-        "aliases": ["Elek-Timar"],
+        "aliases": [
+          "Elek-Timar"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-10, -24],
         "reference": "Elek-Timar (arXiv:2408.12565v5, 2024/2026)"
@@ -419,7 +480,7 @@ window.ISLAND_DATA = {
         ],
         "horizon_tier": "bedrock",
         "pos": [22, -8],
-        "reference": "Gaboriau (2000); Kechris-Miller (2004)"
+        "reference": "Gaboriau (2000); A. Kechris and B. Miller (2004)"
       },
       {
         "id": "bg_hjorth_kechris_ulm",
@@ -428,7 +489,9 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "projective_hierarchies",
         "statement": "Classical Ulm-type classification of countable structures and equivalence relations by marked countable wellorders, forming the baseline for higher-projective difference-hierarchy dichotomies.",
-        "aliases": ["Hjorth-Kechris Ulm"],
+        "aliases": [
+          "Hjorth-Kechris Ulm"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-56, 22],
         "reference": "Hjorth-Kechris (1995/2001)"
@@ -470,7 +533,9 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "projective_hierarchies",
         "statement": "Borel determinacy in $\\mathrm{ZFC}$, and $\\alpha\\text{-}\\boldsymbol{\\Pi}^1_1$ determinacy for all $\\alpha < \\omega^2$ from analytic determinacy ($x^\\#$ for all reals).",
-        "aliases": ["Martin Determinacy"],
+        "aliases": [
+          "Martin Determinacy"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-60, 22],
         "reference": "D. A. Martin (1970/1975)"
@@ -482,7 +547,9 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "amenability_hyperfiniteness",
         "statement": "Every hyper-u-amenable treeable CBER is hyperfinite; partial orientation criterion for finite Borel asymptotic dimension on forests.",
-        "aliases": ["Naryshkin-Vaccaro"],
+        "aliases": [
+          "Naryshkin-Vaccaro"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-12, -16],
         "reference": "Naryshkin-Vaccaro (Forum Math. Sigma 2026)"
@@ -494,7 +561,9 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "amenability_hyperfiniteness",
         "statement": "A CBER is measure-hyperfinite iff it is Borel amenable, and $\\alpha$-amenability collapses to Borel amenability for all countable $\\alpha \\ge 1$.",
-        "aliases": ["Slutsky Hexagon"],
+        "aliases": [
+          "Slutsky Hexagon"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-2, -26],
         "reference": "K. Slutsky (organizer, hexagon:2612.00062v1, Dec 1, 2026)"
@@ -549,24 +618,30 @@ window.ISLAND_DATA = {
         "title": "Increasing Union Problem",
         "kind": "open_problem",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "statement": "Is every countable increasing union of hyperfinite CBERs hyperfinite?",
-        "aliases": ["Increasing Union Problem"],
+        "aliases": [
+          "Increasing Union Problem"
+        ],
         "horizon_tier": "skyline",
-        "pos": [6, -30],
-        "reference": "Classical / DJK94"
+        "reference": "Classical / DJK94",
+        "short_title": "The increasing union problem",
+        "summary": "Each stage has an exhaustion by finite relations. Can those exhaustions be coordinated across all stages?",
+        "pos": [30, -37]
       },
       {
         "id": "prob_cm17_successor",
-        "title": "Conley-Miller $E_0$-Successor Question",
+        "title": "The $E_0$-Successor Question of C. Conley and B. Miller",
         "kind": "open_problem",
         "status": "open",
         "cluster": "e0_successors",
         "statement": "Does there exist an immediate successor of $E_0$ under measure reducibility (or Borel reducibility)?",
-        "aliases": ["CM17 Successor Question"],
+        "aliases": [
+          "CM17 Successor Question"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-34, -8],
-        "reference": "Conley-Miller (2017)"
+        "reference": "C. Conley and B. Miller (2017)"
       },
       {
         "id": "prob_et24_q72_1",
@@ -575,7 +650,9 @@ window.ISLAND_DATA = {
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
         "statement": "Is strict Borel amenability (u-amenability) equivalent to the first relaxation of randomized hyperfiniteness?",
-        "aliases": ["ET24 Q7.2 (1)"],
+        "aliases": [
+          "ET24 Q7.2 (1)"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-14, -20],
         "reference": "Elek-Timar (2024/2026, Q7.2 part 1)"
@@ -587,7 +664,9 @@ window.ISLAND_DATA = {
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
         "statement": "Does Borel amenability imply almost-sure randomized coalescence (second relaxation of randomized hyperfiniteness)?",
-        "aliases": ["ET24 Q7.2 (2)"],
+        "aliases": [
+          "ET24 Q7.2 (2)"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-6, -20],
         "reference": "Elek-Timar (2024/2026, Q7.2 part 2)"
@@ -599,7 +678,9 @@ window.ISLAND_DATA = {
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
         "statement": "Is topological conjugacy on minimal subshifts (in particular, of finite rank) a hyperfinite equivalence relation?",
-        "aliases": ["Gao finite-rank conjugacy"],
+        "aliases": [
+          "Gao finite-rank conjugacy"
+        ],
         "horizon_tier": "bedrock",
         "pos": [18, -20],
         "reference": "S. Gao (conjugacy complexity of minimal subshifts)"
@@ -611,7 +692,9 @@ window.ISLAND_DATA = {
         "status": "open",
         "cluster": "treeability_structurability",
         "statement": "For positive integers $k, \\ell, m$ with $k \\mid m$, does there exist $N$ such that every $\\ell$-coloring of the $k$-equipartitions of $N$ admits an $m$-equipartition whose $k$-coarsenings are monochromatic?",
-        "aliases": ["HDRT"],
+        "aliases": [
+          "HDRT"
+        ],
         "horizon_tier": "bedrock",
         "pos": [41, 9],
         "reference": "Kechris-Sokic-Todorcevic (Problem 7.3; Problem 5.24 of Bodirsky-Bodor; external benchmark)"
@@ -624,7 +707,7 @@ window.ISLAND_DATA = {
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
         "statement": "Is every Borel amenable (equivalently, measure-hyperfinite) CBER hyperfinite?",
-        "summary": "Hyperfinite relations are the ones built up from finite pieces, and all of them are amenable. The central open question is whether the converse holds. Two special cases are open as well. Must an increasing union of hyperfinite relations be hyperfinite? And must a relation be hyperfinite if its classes can be ordered, in a Borel way, like subsets of $\\mathbb{Z}\\times\\mathbb{Z}$ with the lexicographic order?",
+        "summary": "A hyperfinite relation is built from increasing finite pieces. Amenability asks for increasingly consistent probability distributions on each class. Does every relation admitting these distributions have a finite exhaustion?",
         "aliases": [
           "Amenable vs. Hyperfinite",
           "Weiss Question"
@@ -903,7 +986,9 @@ window.ISLAND_DATA = {
         ],
         "horizon_tier": "skyline",
         "pos": [14, -24],
-        "reference": "Kechris CBER Book, Problem 8.32 (Ch. 6, p. 126)"
+        "reference": "Kechris CBER Book, Problem 8.32 (Ch. 6, p. 126)",
+        "short_title": "Actions of amenable groups",
+        "summary": "Every action of a countable amenable group gives an amenable equivalence relation. Does it always give a hyperfinite one?"
       },
       {
         "id": "prob_kechris_8_42",
@@ -1018,31 +1103,37 @@ window.ISLAND_DATA = {
         "status": "open",
         "cluster": "e0_successors",
         "statement": "Is there a dichotomy below $\\mathbb{R}^{\\mathbb{N}}/\\ell^1$ separating hyperfinite CBERs from $\\mathbb{R}^{\\mathbb{N}}/\\ell^1$?",
-        "aliases": ["l^1 dichotomy"],
+        "aliases": [
+          "l^1 dichotomy"
+        ],
         "horizon_tier": "bedrock",
-        "pos": [-46, 18],
-        "reference": "Classical Borel reducibility (related to Hjorth-Kechris E_2 dichotomy)"
+        "reference": "Classical Borel reducibility (related to Hjorth-Kechris E_2 dichotomy)",
+        "pos": [-40, -1]
       },
       {
         "id": "prob_mil18_se",
-        "title": "Miller 2018 Strong Ergodicity & Antichains",
+        "title": "B. Miller (2018) on Strong Ergodicity & Antichains",
         "kind": "open_problem",
         "status": "open",
         "cluster": "e0_successors",
         "statement": "Must every non-measure-hyperfinite CBER admit a non-atomic strongly ergodic quasi-invariant probability measure? Existence of continuum antichains under countable-to-1 $\\le_m$.",
-        "aliases": ["Mil18 Q14.3 & R18.2"],
+        "aliases": [
+          "B. Miller (2018), Q14.3 & R18.2"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-40, 12],
-        "reference": "Miller (2018, Question 14.3 & Remark 18.2)"
+        "reference": "B. Miller (2018, Question 14.3 & Remark 18.2)"
       },
       {
         "id": "prob_miller_imh",
-        "title": "Miller's Question: Invariant-Measure vs. Measure Hyperfiniteness",
+        "title": "B. Miller’s Question on Invariant-Measure and Measure Hyperfiniteness",
         "kind": "open_problem",
         "status": "open",
         "cluster": "e0_successors",
         "statement": "Are invariant-measure hyperfinite CBERs (a.e. hyperfinite for every invariant $\\sigma$-finite measure) the same as measure-hyperfinite CBERs?",
-        "aliases": ["Invariant-measure hyperfiniteness"],
+        "aliases": [
+          "Invariant-measure hyperfiniteness"
+        ],
         "horizon_tier": "bedrock",
         "pos": [-27, 17],
         "reference": "B. Miller (posed earlier; revisited in Dec 22, 2026 email)"
@@ -1055,8 +1146,10 @@ window.ISLAND_DATA = {
         "status": "open",
         "cluster": "projective_hierarchies",
         "statement": "How far do the $\\mathbb{G}_0$ dichotomy, and the dichotomy theorems that can be derived from it or its analogues, extend beyond the classical Borel and analytic settings?",
-        "summary": "The $\\mathbb{G}_0$ dichotomy is the driving force behind many other dichotomy theorems, in which either a problem has a well-behaved solution or one canonical obstacle appears inside it. The goal is to find how far this method reaches beyond the classical setting.",
-        "aliases": ["G_0 dichotomies"],
+        "summary": "Many classification theorems give either a well-behaved solution or a single canonical obstruction. How far can the graph coloring method extend this pattern beyond analytic graphs?",
+        "aliases": [
+          "G_0 dichotomies"
+        ],
         "horizon_tier": "skyline",
         "pos": [-50, 46],
         "reference": "Research goal",
@@ -1068,7 +1161,7 @@ window.ISLAND_DATA = {
         "title": "$\\mathbb{Z}*\\mathbb{Z}$-Orderability Problem",
         "kind": "open_problem",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "statement": "Suppose that the classes of a CBER can be given, in a Borel way, linear orders that embed into $\\mathbb{Z}*\\mathbb{Z}$ (that is, $\\mathbb{Z}\\times\\mathbb{Z}$ with the lexicographic order). Must the relation be hyperfinite? Equivalently, if a CBER $F$ on $X$ is generated by a hyperfinite subequivalence relation $E$ and an aperiodic bijection $f\\colon X/E\\to X/E$ whose graph is Borel when viewed as a subset of $X\\times X$, must $F$ be hyperfinite?",
         "aliases": [
           "Hyperfinite-over-hyperfinite",
@@ -1076,8 +1169,8 @@ window.ISLAND_DATA = {
           "Z * Z orderability"
         ],
         "horizon_tier": "distant_open",
-        "pos": [2, -36],
-        "reference": "Folklore; Gao-Xiao, An order analysis of hyperfinite Borel equivalence relations (arXiv:2404.17516), Problem 2.13"
+        "reference": "Folklore; Gao-Xiao, An order analysis of hyperfinite Borel equivalence relations (arXiv:2404.17516), Problem 2.13",
+        "pos": [36, -38]
       },
       {
         "id": "bg_ccm16_smooth_ideal",
@@ -1283,10 +1376,10 @@ window.ISLAND_DATA = {
         "type": "special_case_of"
       },
       {
-        "from": "bg_ccm16_smooth_ideal",
+        "from": "bg_djk94_hkl90",
         "note": "The Glimm-Effros dichotomy, for a countable Borel equivalence relation, is the case in which $F$ is equality.",
-        "to": "bg_djk94_hkl90",
-        "type": "generalizes"
+        "to": "bg_ccm16_smooth_ideal",
+        "type": "special_case_of"
       }
     ]
   },
@@ -1295,11 +1388,11 @@ window.ISLAND_DATA = {
       "baseline_ref": "background.json",
       "role": "foreground",
       "schema_version": "0.3",
-      "window": "2026-12-01 to 2026-12-26 (Email Chain, Kechris CBER Book, Dec 2026 arXiv/Hexagon, Projective G_0 & Hypersmooth Unions, Relative Amenability)",
+      "window": "2026-09-10 to 2026-12-27",
       "timeline": [
         {
           "date": "2026-12-13",
-          "label": "Early Dec (Pre-Dec 14)"
+          "label": "Through Dec 13"
         },
         {
           "date": "2026-12-14",
@@ -1338,26 +1431,37 @@ window.ISLAND_DATA = {
           "label": "Dec 22 (Email Notes)"
         },
         {
+          "date": "2026-12-23",
+          "label": "Dec 23 (Fibers and cocycles)"
+        },
+        {
+          "date": "2026-12-24",
+          "label": "Dec 24 (Hypersmooth unions)"
+        },
+        {
           "date": "2026-12-25",
           "label": "Dec 25 (Projective G_0 & Cohomology)"
         },
         {
           "date": "2026-12-26",
-          "label": "Dec 26 (All Updates)"
+          "label": "Dec 26 (Uniform coloring and relative tests)"
+        },
+        {
+          "date": "2026-12-27",
+          "label": "Dec 27 (Width, relative hierarchy and shifts)"
         }
       ],
       "featured": {
-        "fg_borel_cardinal_hf": "Elementary bridge: characterizes hyperfiniteness via Borel pseudo-intersection & cov(M).",
-        "fg_compact_real_prop_a": "Unifying framework: links finite lotteries, Borel property A, and compact realizations.",
-        "fg_continuum_borel_successors": "Major breakthrough: continuum-many pairwise incomparable treeable successors of E_0.",
-        "fg_hdrt_resolved": "Lean-formalized breakthrough: settles the Homogeneous Dual Ramsey Theorem.",
-        "fg_no_borel_basis_uncond": "Unconditional anti-basis: rules out minimal Borel E_0-successor bases without caveats.",
-        "fg_sigma12_g0_dichotomy": "New projective frontier: left-equivariant tree calculus for higher G_0 & Ulm dichotomies.",
-        "fg_turing_not_bb": "ZFC breakthrough: Turing equivalence fails Borel boundedness without Martin's Conjecture.",
-        "fg_von_neumann_cber": "Central dichotomy: direct Borel von Neumann proof & Thompson-group countable-to-1 obstruction.",
-        "fg_width_and_unions": "Key prospect: places increasing unions & amenable treeables in width W_2.",
-        "ut_universal_amenable_test": "High-prospect focal target: compresses all amenable CBERs to a single continuous test d.",
-        "fg_relative_vn": "New: the von Neumann dichotomy for one relation inside another."
+        "fg_continuum_borel_successors": "Incomparable minimal degrees occur even among treeable relations.",
+        "fg_no_borel_basis_uncond": "A separate Borel construction rules out a basis of immediate successors.",
+        "fg_von_neumann_cber": "A continuous free-group witness detects nonamenability.",
+        "fg_relative_vn": "A transverse witness detects failure of hereditary relative amenability.",
+        "fg_relative_chain": "Six distinct conditions already occur on a single treeable relation.",
+        "fg_matching_rank": "One matching step handles two unions or one integer-ordered extension.",
+        "fg_lupini_cup": "The equal-iterate example has a nonzero degree-two cup product.",
+        "fg_cone_constant": "Borel Martin I and cone localization give constancy for ordinary maps into amenable targets.",
+        "fg_sigma12_g0_dichotomy": "Club stabilization gives a single coloring with two complexity bounds.",
+        "fg_sharp_lengths": "Under determinacy, successive projective levels have sharp ordinal bounds."
       }
     },
     "tour": [
@@ -1367,7 +1471,7 @@ window.ISLAND_DATA = {
         "kind": "goal",
         "importance": 1,
         "title": "Is hyperfinite the same as amenable?",
-        "summary": "Hyperfinite relations are the ones built up from finite pieces, and all of them are amenable. The central open question is whether the converse holds. Two special cases are open as well. Must an increasing union of hyperfinite relations be hyperfinite? And must a relation be hyperfinite if its classes can be ordered, in a Borel way, like subsets of $\\mathbb{Z}\\times\\mathbb{Z}$ with the lexicographic order?",
+        "summary": "A hyperfinite relation is built from increasing finite pieces. Amenability asks for increasingly consistent probability distributions on each class. Does every relation admitting these distributions have a finite exhaustion?",
         "node_ids": [
           "prob_hyp_vs_amen",
           "prob_cber_union",
@@ -1376,55 +1480,59 @@ window.ISLAND_DATA = {
       },
       {
         "order": 2,
+        "id": "hypersmooth",
+        "kind": "result",
+        "importance": 3,
+        "title": "A limit beyond hypersmoothness",
+        "summary": "A relation is hypersmooth if it is an increasing union of smooth relations, each classified by real numbers. Taking another increasing union can take us outside this class. The corresponding question for hyperfinite relations remains open.",
+        "node_ids": [
+          "fg_lupini_hypersmooth_unions"
+        ]
+      },
+      {
+        "order": 3,
         "id": "successors",
         "kind": "result",
         "importance": 2,
         "title": "Continuum-many successors of E₀",
         "summary": "There is no single next step above $E_0$. Continuum-many pairwise incomparable relations lie strictly above $E_0$ with nothing strictly in between. This is already true among treeable relations, whose classes can be given the structure of a tree in a Borel way.",
-        "node_ids": ["fg_continuum_borel_successors"]
-      },
-      {
-        "order": 3,
-        "id": "g0",
-        "kind": "result",
-        "importance": 2,
-        "title": "G₀ dichotomies in the projective hierarchy",
-        "summary": "The classical $G_0$ dichotomy says that an analytic graph either has a countable Borel coloring or receives a continuous homomorphism from one canonical graph, $\\mathbb{G}_0$. Analogues hold throughout the projective hierarchy, with colorings by ordinals. What is new is that each level needs at most local determinacy assumptions. That such results follow from the full axiom of determinacy was already well known. The newest proofs use only determinacy, through games, and no inner model theory.",
         "node_ids": [
-          "fg_sigma12_g0_dichotomy",
-          "fg_g0_odd_levels",
-          "fg_g0_even_levels"
+          "fg_continuum_borel_successors"
         ]
       },
       {
         "order": 4,
-        "id": "ulm",
+        "id": "no_basis",
         "kind": "result",
-        "importance": 2,
-        "title": "Ulm-type dichotomy",
-        "summary": "Assuming analytic determinacy, certain equivalence relations beyond the analytic and coanalytic ones satisfy a sharp alternative: either their classes can be classified by countable well-ordered invariants, in the spirit of Ulm's theorem, or $\\mathbb{E}_0$ embeds continuously.",
-        "node_ids": ["fg_ph07_first_limit_ulm"]
+        "importance": 3,
+        "title": "The successors are not a basis",
+        "summary": "The Borel construction gives a relation above eventual equality with no immediate successor of eventual equality below it. A separate example gives the analogous conclusion when reductions may discard null sets.",
+        "node_ids": [
+          "fg_no_borel_basis_uncond",
+          "fg_no_successor_basis"
+        ]
       },
       {
         "order": 5,
         "id": "von_neumann",
         "kind": "result",
         "importance": 2,
-        "title": "von Neumann dichotomy",
-        "summary": "Every countable Borel equivalence relation is either amenable or contains the trace of a free group: it receives a continuous homomorphism, injective on each class, from the orbit relation of a free measure-preserving action of the free group on two generators. In general this map cannot be made countable-to-one. There is also a relative version, for one relation inside another.",
-        "node_ids": ["fg_von_neumann_cber"]
+        "title": "The von Neumann dichotomy",
+        "summary": "A countable Borel equivalence relation is amenable or receives a continuous map from a free, probability-preserving action of the free group on two generators. The map sends related points to related points and is injective on each orbit. Requiring countable fibers would lose examples.",
+        "node_ids": [
+          "fg_von_neumann_cber"
+        ]
       },
       {
-        "order": 6,
-        "id": "no_basis",
-        "kind": "result",
-        "importance": 3,
-        "title": "The successors are not a basis",
-        "summary": "Some relations above $E_0$ have no successor of $E_0$ at or below them. So the successors, although there are continuum-many, do not account for every way of failing to be hyperfinite.",
+        "id": "relative",
         "node_ids": [
-          "fg_no_borel_basis_uncond",
-          "fg_no_successor_basis"
-        ]
+          "fg_relative_vn"
+        ],
+        "kind": "result",
+        "importance": 2,
+        "title": "The relative von Neumann dichotomy",
+        "summary": "Suppose one equivalence relation sits inside another. Either hereditary relative amenability holds, or a free group action maps into the larger relation with distinct points of each orbit landing in different classes of the smaller one. Testing every subrelation on the original space can miss this obstruction.",
+        "order": 6
       },
       {
         "order": 7,
@@ -1432,44 +1540,60 @@ window.ISLAND_DATA = {
         "kind": "result",
         "importance": 3,
         "title": "Turing equivalence is not universal",
-        "summary": "Turing equivalence relates two reals when each computes the other. It is not the most complicated countable Borel equivalence relation: even two disjoint copies of it cannot be reduced to one.",
-        "node_ids": ["fg_ch18_steifer_nonuniv"]
+        "summary": "Two reals are Turing equivalent if each computes the other. Even two disjoint copies of this equivalence relation cannot be reduced to one, so it is not universal.",
+        "node_ids": [
+          "fg_ch18_steifer_nonuniv"
+        ]
       },
       {
         "order": 8,
-        "id": "hypersmooth",
-        "kind": "result",
-        "importance": 3,
-        "title": "Hyperhypersmooth is not hypersmooth",
-        "summary": "A relation is hypersmooth if it is an increasing union of countably many smooth ones. An increasing union of hypersmooth relations need not be hypersmooth. The same question for hyperfinite relations is still open.",
-        "node_ids": ["fg_lupini_hypersmooth_unions"]
-      },
-      {
-        "order": 9,
         "id": "goal_dichotomies",
         "kind": "goal",
         "importance": 2,
         "title": "How far does the G₀ dichotomy reach?",
-        "summary": "The $\\mathbb{G}_0$ dichotomy is the driving force behind many other dichotomy theorems, in which either a problem has a well-behaved solution or one canonical obstacle appears inside it. The goal is to find how far this method reaches beyond the classical setting.",
+        "summary": "Many classification theorems give either a well-behaved solution or a single canonical obstruction. How far can the graph coloring method extend this pattern beyond analytic graphs?",
         "node_ids": [
           "goal_g0_dichotomies",
           "open_ulm_dichotomies"
+        ]
+      },
+      {
+        "order": 9,
+        "id": "g0",
+        "kind": "result",
+        "importance": 2,
+        "title": "Projective graph coloring",
+        "summary": "The classical graph coloring dichotomy has analogues throughout the projective hierarchy. Ordinal colors replace natural numbers, and games on integers control how complicated the comparison of colors can be. At even levels the assumptions for producing a coloring and for excluding the other alternative differ.",
+        "node_ids": [
+          "fg_sigma12_g0_dichotomy",
+          "fg_g0_odd_levels",
+          "fg_g0_even_levels"
+        ]
+      },
+      {
+        "order": 10,
+        "id": "ulm",
+        "kind": "result",
+        "importance": 2,
+        "title": "An Ulm-type dichotomy",
+        "summary": "Under analytic determinacy a classification by countable well-ordered data is possible for certain relations defined using a first successful test. Otherwise eventual equality on binary sequences embeds continuously.",
+        "node_ids": [
+          "fg_ph07_first_limit_ulm"
         ]
       }
     ],
     "nodes": [
       {
         "id": "bar_cone_localization",
-        "title": "Barrier: Cone Localization into Amenable Targets",
+        "title": "Cone localization for random homomorphisms",
         "kind": "barrier",
         "status": "claimed",
         "cluster": "turing_boundedness",
         "date": "2026-12-20",
-        "statement": "BARRIER: Every random homomorphism (or spectral-gap diagonal action) from $\\equiv_T$ into a Borel amenable $E$ maps a.s. on some cone into a hyperfinite invariant $Z$ where any Borel $\\varphi$ is bounded by a single $f$. Blocks pushing $\\equiv_T$'s non-boundedness into an amenable target.",
+        "statement": "Let $h$ be a Borel random homomorphism from Turing equivalence to amenable $E$, with the almost sure condition imposed separately for each related pair. For every Borel $\\varphi$ there are a cone, one invariant Borel $Z$ with $E\\upharpoonright Z$ hyperfinite, and $f$ with $\\varphi(y)<^*f$ for every $y\\in Z$. Each point on the cone maps into $Z$ almost surely. This does not choose a seed working simultaneously on the cone.",
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [10, 26],
-        "proof_traits": ["probabilistic"],
         "proofs": [
           {
             "audits": [],
@@ -1485,25 +1609,29 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["cone-localization-audit.txt"],
+          "audit_requested": [
+            "cone-localization-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Exceptional null sets may depend on the tested pair; does not imply a countable cover of the target"],
+          "required_clarifications": [
+            "Exceptional null sets may depend on the tested pair; does not imply a countable cover of the target"
+          ],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+          "verdict": "manuscript_available_no_completed_audit_identified"
         }
       },
       {
         "id": "bar_fo_unary_dichotomy",
-        "title": "Barrier: Smooth vs. $=^+$ Dichotomy for Single-Unary FO Theories",
+        "title": "Smooth vs. $=^+$ Dichotomy for Single-Unary FO Theories",
         "kind": "barrier",
         "status": "claimed",
         "cluster": "polish_quotients",
         "date": "2026-12-18",
-        "statement": "BARRIER: For any complete first-order theory in one unary function + unary predicates (or colored undirected forests), Borel isomorphism is either smooth or $\\ge_B =^+$, ruling out essentially countable non-smooth examples.",
+        "statement": "For any complete first-order theory in one unary function + unary predicates (or colored undirected forests), Borel isomorphism is either smooth or $\\ge_B =^+$, ruling out essentially countable non-smooth examples.",
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-10, 36],
@@ -1521,16 +1649,15 @@ window.ISLAND_DATA = {
       },
       {
         "id": "bar_invariant_thinning",
-        "title": "Barrier: Failure of Invariant Bounded Lottery Thinning",
+        "title": "Failure of Invariant Bounded Lottery Thinning",
         "kind": "barrier",
         "status": "claimed",
         "cluster": "amenability_hyperfiniteness",
         "date": "2026-12-17",
-        "statement": "BARRIER: Even on a hyperfinite CBER with summable-error bounded-class lotteries, no Borel invariant choice of subsequence and bounded sublists captures every pair eventually (even after countable Borel partitioning).",
+        "statement": "Even on a hyperfinite CBER with summable-error bounded-class lotteries, no Borel invariant choice of subsequence and bounded sublists captures every pair eventually (even after countable Borel partitioning).",
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [14, -8],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
@@ -1545,12 +1672,12 @@ window.ISLAND_DATA = {
       },
       {
         "id": "bar_kurtz_forces_measure",
-        "title": "Barrier: Kurtz Randomness Forces a Witnessing Measure",
+        "title": "Kurtz Randomness Forces a Witnessing Measure",
         "kind": "barrier",
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-20",
-        "statement": "BARRIER: On relative Kurtz-random points $R$ for any probability $\\rho$ on the free part of $2^{\\mathbb{F}_2}$, $E|_R$ is hyperfinite iff $E$ is $\\rho$-hyperfinite. Blocks finding an amenable non-hyperfinite successor via Kurtz randomness.",
+        "statement": "On relative Kurtz-random points $R$ for any probability $\\rho$ on the free part of $2^{\\mathbb{F}_2}$, $E|_R$ is hyperfinite iff $E$ is $\\rho$-hyperfinite. Blocks finding an amenable non-hyperfinite successor via Kurtz randomness.",
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-28, 18],
@@ -1568,12 +1695,12 @@ window.ISLAND_DATA = {
       },
       {
         "id": "bar_local_rules_d",
-        "title": "Barrier: No Local Density-Zero Rule for Universal Test $d$",
+        "title": "No Local Density-Zero Rule for Universal Test $d$",
         "kind": "barrier",
         "status": "claimed",
         "cluster": "amenability_hyperfiniteness",
         "date": "2026-12-20",
-        "statement": "BARRIER: Even allowing a point-dependent density-zero set $J$ of generators, local data $(H \\cap L, d\\text{ on orbit})$ cannot determine a random escape or avoidance response for the universal continuous test $d$.",
+        "statement": "Even allowing a point-dependent density-zero set $J$ of generators, local data $(H \\cap L, d\\text{ on orbit})$ cannot determine a random escape or avoidance response for the universal continuous test $d$.",
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-4, -4],
@@ -1589,13 +1716,17 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["amenable-tests-audit.txt"],
+          "audit_requested": [
+            "amenable-tests-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Method barrier for restricted local subgroup rules"],
+          "required_clarifications": [
+            "Method barrier for restricted local subgroup rules"
+          ],
           "status": "V0",
           "verdict": "audit_assignment_only_completed_verdict_not_recovered"
         }
@@ -1621,7 +1752,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Threshold theorem",
             "manuscript_id": "ms_uniform_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           },
           {
@@ -1629,7 +1762,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorems 1 & 3",
             "manuscript_id": "ms_compact_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1646,17 +1781,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-22, -23],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorem 3",
             "manuscript_id": "ms_compact_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1673,14 +1806,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-24, -18],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Corollary 4",
             "manuscript_id": "ms_compact_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1703,7 +1837,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorem 1",
             "manuscript_id": "ms_uniform_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1726,7 +1862,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Corollary 2",
             "manuscript_id": "ms_compact_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1743,17 +1881,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-1, -39],
-        "proof_traits": [
-          "deep_machinery",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorem 1",
             "manuscript_id": "ms_intrinsic_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1770,14 +1906,18 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [6, -39],
-        "proof_traits": ["beautiful"],
+        "proof_traits": [
+          "beautiful"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorem 1, second assertion",
             "manuscript_id": "ms_intrinsic_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1794,14 +1934,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-19, -35],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorem 2",
             "manuscript_id": "ms_uniform_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1818,17 +1959,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-24, -29],
-        "proof_traits": [
-          "delicate",
-          "surprising"
-        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorem 5",
             "manuscript_id": "ms_compact_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1845,17 +1984,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [12, -35],
-        "proof_traits": [
-          "deep_machinery",
-          "surprising"
-        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Escape theorem",
             "manuscript_id": "ms_intrinsic_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1872,14 +2009,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [18, -31],
-        "proof_traits": ["delicate"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Return proposition & final corollary",
             "manuscript_id": "ms_intrinsic_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1902,7 +2040,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Hyperfinite kernel factorization",
             "manuscript_id": "ms_compact_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           },
           {
@@ -1910,7 +2050,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Increasing-union kernel factorization",
             "manuscript_id": "ms_intrinsic_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1933,7 +2075,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Closure principle",
             "manuscript_id": "ms_intrinsic_defect",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -1950,10 +2094,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-19, -12],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -1980,14 +2120,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-25, -13],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Sharpness example",
             "manuscript_id": "ms_coordinate_orders",
-            "techniques": ["tech_kernel_defects"],
+            "techniques": [
+              "tech_kernel_defects"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -2010,7 +2151,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Finite-lottery proposition",
             "manuscript_id": "ms_coordinate_orders",
-            "techniques": ["tech_hellinger_tensor"],
+            "techniques": [
+              "tech_hellinger_tensor"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -2027,10 +2170,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [14, -27],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -2057,7 +2196,9 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [21, -25],
-        "proof_traits": ["delicate"],
+        "proof_traits": [
+          "delicate"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -2075,39 +2216,36 @@ window.ISLAND_DATA = {
         "title": "Finite Width Characterized by Cyclic Coboundary Approximation",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-22",
         "statement": "For a Borel cocycle $d:E\\to\\mathbb{Z}$ with kernel $F\\in\\mathsf{W}_M$, $E$ has finite width iff $\\liminf_{q\\to\\infty} w_q(d) < \\infty$ (cyclic $\\mathbb{Z}/q\\mathbb{Z}$ coboundary width): $E\\in\\mathsf{W}_N \\Rightarrow w_q(d)\\le N$ for all $q$, and $w_q(d)\\le k$ for arbitrarily large $q \\Rightarrow E\\in\\mathsf{W}_{4kM}$.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [22, -16],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Main theorem",
             "manuscript_id": "ms_integer_cocycles_width",
-            "techniques": ["tech_diagonal_averaging"],
+            "techniques": [
+              "tech_diagonal_averaging"
+            ],
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [28, -31]
       },
       {
         "id": "fg_ad20_irrational_character_approx",
         "title": "Irrational-Character Sphere & Parity Reformulations",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-22",
         "statement": "Reformulates the finite-width cocycle condition of AD19 via approximately equivariant Borel maps into a fixed finite-dimensional complex unit sphere for a single irrational character of $\\mathbb{Z}$, and via parity on successive subrelations.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [26, -12],
         "proofs": [
           {
             "audits": [],
@@ -2118,44 +2256,47 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [32, -26]
       },
       {
         "id": "fg_ad21_row_pasting_lemma",
         "title": "General Finite-Width Row-Pasting Lemma ($\\mathsf{W}_{2s}$)",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-22",
         "statement": "General row-pasting diagonalization: if increasing Borel sets $D_a\\uparrow E$ each admit a sequence of $s$-tuples of finite Borel subequivalence relations eventually capturing every pair in $D_a$, then $E\\in\\mathsf{W}_{2s}$ via stage heights differing by at most $1$ and two overlapping consecutive-pair partitions.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [16, -21],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Pasting lemma",
             "manuscript_id": "ms_integer_cocycles_width",
-            "techniques": ["tech_diagonal_averaging"],
+            "techniques": [
+              "tech_diagonal_averaging"
+            ],
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [38, -27]
       },
       {
         "id": "fg_ad22_fixed_translation_unions",
         "title": "Fixed-Translation Reformulation of the Ordered-Union Problem",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-22",
         "statement": "Every $E\\in\\mathsf{HHF}$ admitting an integer-valued Borel cocycle with hyperfinite kernel is hyperfinite iff for the fixed vertical shift $T(x,i)=(x,i+1)$ on $X\\times\\mathbb{Z}$ and $T$-invariant horizontal $K_n\\uparrow K$ ($K$ hyperfinite, meeting each vertical line $\\le 1$ time), hyperfiniteness of every $K_n\\vee E_T$ implies hyperfiniteness of $K\\vee E_T$.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [24, -20],
-        "proof_traits": ["unifying"],
+        "proof_traits": [
+          "unifying"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -2166,43 +2307,44 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "pos": [31, -43]
       },
       {
         "id": "fg_ad23_smooth_kernel_unions",
         "title": "Smooth-Kernel & Eventual-Coboundary Ordered-Union Hyperfiniteness",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-22",
         "statement": "If $E_n\\uparrow E$ are hyperfinite and $E$ admits an integer-valued Borel cocycle with hyperfinite kernel $F$, then $E$ is hyperfinite whenever $E_n\\cap F$ is smooth for every $n$ (plus a sufficient eventual integer-coboundary criterion without degree-growth bounds).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [27, -24],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Positive special cases",
             "manuscript_id": "ms_ordered_unions",
-            "techniques": ["tech_diagonal_averaging"],
+            "techniques": [
+              "tech_diagonal_averaging"
+            ],
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [19, -41]
       },
       {
         "id": "fg_ad24_strong_width_conversion",
         "title": "Exponential Strong-Width Conversion ($W_M \\subseteq S_{2^{M-1}}$)",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-17",
         "statement": "For every positive integer $M$, ordinary indexed width converts to strong indexed width via $W_M \\subseteq S_{2^{M-1}}$ (in particular $W_3 \\subseteq S_4$ and $W_2 = S_2$), proved by a bilinear-form argument improving the earlier $1 + M + \\cdots + M^M$ bound.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [12, -15],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
@@ -2213,7 +2355,7 @@ window.ISLAND_DATA = {
               "tech_diagonal_averaging",
               "tech_mt11_bilinear_width_conversion"
             ],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -2224,22 +2366,24 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "finite-approximations-audit.pdf",
-          "required_clarifications": ["New proof inside referee report; not yet independently re-audited"],
+          "required_clarifications": [
+            "New proof inside referee report; not yet independently re-audited"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
-        }
+        },
+        "pos": [27, -41]
       },
       {
         "id": "fg_ad25_unindexed_label_conversion",
         "title": "Unindexed-Label to Strong-Width Conversion ($L_M \\subseteq S_{\\frac12\\binom{2M}{M}}$)",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-17",
         "statement": "Converts approximations using at most $M$ unindexed labels per point into strong indexed width: $L_M \\subseteq S_{\\frac12\\binom{2M}{M}}$ (giving $1, 3, 10, 35, 126, 462$ for $M=1,\\ldots,6$).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [16, -15],
         "proofs": [
           {
             "audits": [],
@@ -2250,7 +2394,7 @@ window.ISLAND_DATA = {
               "tech_diagonal_averaging",
               "tech_mt11_bilinear_width_conversion"
             ],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -2261,31 +2405,34 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "finite-approximations-audit.pdf",
-          "required_clarifications": ["New proof inside referee report; not yet independently re-audited"],
+          "required_clarifications": [
+            "New proof inside referee report; not yet independently re-audited"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
-        }
+        },
+        "pos": [39, -33]
       },
       {
         "id": "fg_ad26_structured_cartesian_covers",
         "title": "Structured Cartesian-Cover Criterion for $(U)$ and $(S)$",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-17",
         "statement": "Subexponential Cartesian-power covering growth implies hyper-$u$-amenability ($U$) under structural constraints on the covers (common coordinate order, finite output suffixes, countably many prefix tests), and an additional finite-coloring condition characterizes summable-ideal approximation ($S$).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [-12, -8],
-        "proof_traits": ["unifying"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Structured covering criterion",
             "manuscript_id": "ms_fa_audit",
-            "techniques": ["tech_hellinger_tensor"],
-            "verification": "ai_audited"
+            "techniques": [
+              "tech_hellinger_tensor"
+            ],
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -2296,10 +2443,13 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "finite-approximations-audit.pdf",
-          "required_clarifications": ["New proof inside referee report; not yet independently re-audited"],
+          "required_clarifications": [
+            "New proof inside referee report; not yet independently re-audited"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
-        }
+        },
+        "pos": [35, -42]
       },
       {
         "id": "fg_ad27_stabilizer_reversal",
@@ -2322,8 +2472,10 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Section 9 (stabilizer-limit reversal)",
             "manuscript_id": "ms_fa_audit",
-            "techniques": ["tech_hellinger_tensor"],
-            "verification": "ai_audited"
+            "techniques": [
+              "tech_hellinger_tensor"
+            ],
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 2,
@@ -2334,7 +2486,9 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "finite-approximations-audit.pdf",
-          "required_clarifications": ["New proof inside referee report; exact general stabilizer-limit condition in Sec. 9"],
+          "required_clarifications": [
+            "New proof inside referee report; exact general stabilizer-limit condition in Sec. 9"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
         }
@@ -2350,15 +2504,19 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-8, -32],
-        "proof_traits": ["beautiful"],
+        "proof_traits": [
+          "beautiful"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Subexponential overlap alternative",
             "manuscript_id": "ms_amenability_audit_3",
-            "techniques": ["tech_kernel_defects"],
-            "verification": "ai_audited"
+            "techniques": [
+              "tech_kernel_defects"
+            ],
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 2,
@@ -2369,7 +2527,9 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "amenability-audit(3).tex",
-          "required_clarifications": ["New theorem proved inside referee report; no subsequent independent audit identified"],
+          "required_clarifications": [
+            "New theorem proved inside referee report; no subsequent independent audit identified"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
         }
@@ -2385,7 +2545,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [18, -26],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
@@ -2393,7 +2552,7 @@ window.ISLAND_DATA = {
             "location": "Selection obstruction on E_0",
             "manuscript_id": "ms_amenability_audit_3",
             "techniques": [],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -2404,7 +2563,9 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "amenability-audit(3).tex",
-          "required_clarifications": ["Proved inside referee report; obstructs selection procedures rather than separating CBER classes"],
+          "required_clarifications": [
+            "Proved inside referee report; obstructs selection procedures rather than separating CBER classes"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
         }
@@ -2434,16 +2595,15 @@ window.ISLAND_DATA = {
       },
       {
         "id": "fg_amenable_successor_necessary",
-        "title": "Necessary Uniform Approximation Condition for Amenable $E_0$-Successors",
+        "title": "One threshold tests hyper-u-amenability on every restriction",
         "kind": "result",
         "status": "claimed",
         "cluster": "e0_successors",
-        "date": "2026-12-19",
-        "statement": "Establishes a necessary uniform approximation condition (single threshold, simultaneous applicability to every Borel restriction, finite-label approximation, and uniform kernel construction) for any amenable immediate successor of $E_0$, with treeability and non-domination consequences.",
+        "date": "2026-12-20",
+        "statement": "For each amenable $E$ there is a Borel $r:X\\to\\mathbb N^\\mathbb N$ such that $E\\upharpoonright A$ is hyper-$u$-amenable iff there are Borel probability assignments $p_n(x)$ on $\\mathbb N$ with summable $\\ell^1$ differences along related pairs in $A$ and $\\sum_n p_n(x)([r(x)(n),\\infty))=\\infty$ at every $x\\in A$. For an amenable successor failing hyper-$u$-amenability, the divergence set of any such globally summable sequence supports a hyperfinite restriction.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-25, -18],
-        "proof_traits": ["delicate"],
         "proofs": [
           {
             "audits": [
@@ -2454,7 +2614,7 @@ window.ISLAND_DATA = {
             ],
             "drops_dependencies": [],
             "location": "Main Theorem (A necessary condition for amenable successors)",
-            "manuscript_id": "ms_biased_successors",
+            "manuscript_id": "ms_necessary",
             "techniques": [],
             "verification": "ai_audited"
           }
@@ -2498,17 +2658,23 @@ window.ISLAND_DATA = {
                 "verdict": "sound (repairs ET24 Prop. 7.2 sketch flaw)"
               }
             ],
-            "drops_dependencies": ["Uniform support-radius bound"],
+            "drops_dependencies": [
+              "Uniform support-radius bound"
+            ],
             "location": "Theorems 4-6, Prop. 7.3",
             "manuscript_id": "ms_amen_paper",
-            "techniques": ["tech_exp_clock_rounding"],
+            "techniques": [
+              "tech_exp_clock_rounding"
+            ],
             "verification": "ai_audited"
           }
         ],
         "strength_tier": 2,
         "verification_record": {
           "audit_requested": [],
-          "dependency_caveats": ["Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"],
+          "dependency_caveats": [
+            "Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"
+          ],
           "machine_verified": false,
           "method": "independent_ai_referee",
           "outstanding_mathematical_gaps": [],
@@ -2528,7 +2694,7 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-20",
-        "statement": "Diffuse Borel homomorphisms from any positive subrelation $R$ of a nonsingular Bernoulli shift into a modular action, bi-Lipschitz doubling-space action, or compact isometric action force $\\mu$-hyperfiniteness—separating shift successors from all finite-tower successors.",
+        "statement": "Let $R$ be a Borel subrelation on a positive Borel part of a nonsingular Bernoulli shift. If a Borel homomorphism to a modular action, a bi-Lipschitz action on a separable doubling metric space with standard Borel underlying space, or an isometric action on a compact metric space has nonatomic pushforward, then $R$ is hyperfinite off a null set. In the ergodic non-measure-hyperfinite case almost all points map into one orbit.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-24, 14],
@@ -2538,19 +2704,25 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorems 1 & 2",
             "manuscript_id": "ms_bernoulli_hom",
-            "techniques": ["tech_hellinger_tensor"],
+            "techniques": [
+              "tech_hellinger_tensor"
+            ],
             "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-bernoulli-audit.txt"],
+          "audit_requested": [
+            "astra-bernoulli-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Does not inherit V3 status from earlier successor referee reports (R02/R12)"],
+          "required_clarifications": [
+            "Does not inherit V3 status from earlier successor referee reports (R02/R12)"
+          ],
           "status": "V0",
           "verdict": "audit_assignment_only_completed_verdict_not_recovered"
         }
@@ -2566,7 +2738,9 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-46, 15],
-        "proof_traits": ["delicate"],
+        "proof_traits": [
+          "delicate"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -2581,19 +2755,15 @@ window.ISLAND_DATA = {
       },
       {
         "id": "fg_biased_coin_successors",
-        "title": "Biased-Coin & Single-Cantor-Set Type $\\mathrm{III}_1$ Successors",
+        "title": "Biased coins and the Jacobian subgroup",
         "kind": "result",
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-20",
-        "statement": "Vaes-Wahl biased coin measures $\\mu_\\lambda$ on relative Kurtz-random points give continuum-many pairwise incomparable Borel & measure $E_0$-successors distinguished by closed Jacobian subgroups (extending to continuum $F_\\sigma$ type $\\mathrm{III}_1$ successors on one Cantor set $K$).",
+        "statement": "For $0<\\lambda\\le1$ use the Vaes–Wahl binary product on $\\mathbb F_2$, with probabilities $\\lambda/(1+\\lambda)$ on words ending in $b$ and $1/(1+\\lambda)$ elsewhere. Restriction to Kurtz randoms relative to a fixed oracle computing $\\lambda$ yields immediate successors in both orders, incomparable for distinct parameters. Hyperfiniteness of a Borel restriction is equivalent to nullity. The closed Jacobian subgroup distinguishes these examples.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-34, 16],
-        "proof_traits": [
-          "playful",
-          "probabilistic"
-        ],
         "proofs": [
           {
             "audits": [
@@ -2602,8 +2772,10 @@ window.ISLAND_DATA = {
                 "verdict": "V3: correct with minor clarifications (RN transport direction, positive common mass, fixed oracle)"
               }
             ],
-            "drops_dependencies": ["Random permutation models (pure finite conditional probabilities)"],
-            "location": "Theorem 1 & sec. 2 (plus Cantor-set type III_1 family)",
+            "drops_dependencies": [
+              "Random permutation models (pure finite conditional probabilities)"
+            ],
+            "location": "Theorem 1 and the two-bias extension",
             "manuscript_id": "ms_biased_successors",
             "techniques": [
               "tech_fractional_orient",
@@ -2615,7 +2787,9 @@ window.ISLAND_DATA = {
         "strength_tier": 1,
         "verification_record": {
           "audit_requested": [],
-          "dependency_caveats": ["Private sources [G] and [BC] unavailable for attribution checks (gluing/lottery arguments reconstructed in report)"],
+          "dependency_caveats": [
+            "Private sources [G] and [BC] unavailable for attribution checks (gluing/lottery arguments reconstructed in report)"
+          ],
           "machine_verified": false,
           "method": "independent_ai_referee",
           "outstanding_mathematical_gaps": [],
@@ -2636,11 +2810,13 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-20",
-        "statement": "The fair $\\mathbb{F}_2$-Bernoulli shift on Kurtz-random points (and on any standard stronger algorithmic randomness class, all yielding the same degree) is an explicit Borel & measure $E_0$-successor with a computable $F_\\sigma$ Cantor section; Hall's theorem gives a free continuous action on all of Cantor space.",
+        "statement": "The fair binary shift of $\\mathbb F_2$ on Kurtz randoms is an immediate successor in Borel and measure reducibility. Any positive Borel subset of these randoms has the same Borel degree. A computable Cantor injection gives a bireducible $F_\\sigma$ pullback, with computable points allowed in its image. A separate finite-graph construction gives a free continuous action on all of Cantor space.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-30, 12],
-        "proof_traits": ["beautiful"],
+        "proof_traits": [
+          "beautiful"
+        ],
         "proofs": [
           {
             "audits": [
@@ -2649,11 +2825,23 @@ window.ISLAND_DATA = {
                 "verdict": "sound (principal assertions endorsed by independent referee report)"
               }
             ],
-            "drops_dependencies": ["Inverse-limit towers (elementary 5-page shift/Hall construction)"],
-            "location": "Theorems 1 & 3 (plus 13 algorithmic randomness classes in email)",
+            "drops_dependencies": [
+              "Inverse-limit towers (elementary 5-page shift/Hall construction)"
+            ],
+            "location": "Kurtz restriction, Cantor pullback and compact action",
             "manuscript_id": "ms_binary_successors",
-            "techniques": ["tech_fractional_orient"],
+            "techniques": [
+              "tech_fractional_orient"
+            ],
             "verification": "ai_audited"
+          },
+          {
+            "manuscript_id": "ms_randomness",
+            "location": "Positive Borel subclasses, including Schnorr and Martin-Löf randomness",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 2,
@@ -2664,10 +2852,18 @@ window.ISLAND_DATA = {
           "method": "independent_ai_referee",
           "outstanding_mathematical_gaps": [],
           "report": "binary-successors-referee.pdf",
-          "required_clarifications": ["Computably parametrized Cantor set with computable points lives in an enlarged domain (computable points are not Kurtz-random)"],
+          "required_clarifications": [
+            "Computably parametrized Cantor set with computable points lives in an enlarged domain (computable points are not Kurtz-random)"
+          ],
           "status": "V3",
           "verdict": "favorable_referee_assessment"
-        }
+        },
+        "aliases": [
+          "Schnorr randomness",
+          "Martin-Löf randomness",
+          "Kurtz randomness",
+          "Computable randomness"
+        ]
       },
       {
         "id": "fg_boolean_faithful_complete",
@@ -2703,17 +2899,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [0, 22],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorems 1-2",
             "manuscript_id": "ms_borel_cardinal",
-            "techniques": ["tech_mt02_cardinal_selection"],
+            "techniques": [
+              "tech_mt02_cardinal_selection"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -2730,7 +2924,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-8, -10],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [
@@ -2742,14 +2935,18 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorems 2, 3; Cor. 5.4; Prop. 6.3",
             "manuscript_id": "ms_amen_paper",
-            "techniques": ["tech_hellinger_tensor"],
+            "techniques": [
+              "tech_hellinger_tensor"
+            ],
             "verification": "ai_audited"
           }
         ],
         "strength_tier": 1,
         "verification_record": {
           "audit_requested": [],
-          "dependency_caveats": ["Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"],
+          "dependency_caveats": [
+            "Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"
+          ],
           "machine_verified": false,
           "method": "independent_ai_referee",
           "outstanding_mathematical_gaps": [],
@@ -2773,14 +2970,18 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [4, -22],
-        "proof_traits": ["beautiful"],
+        "proof_traits": [
+          "beautiful"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorem 1.2(a) (CBER Ch. 11-12, p. 305, 329)",
             "manuscript_id": "ms_meas_hyp",
-            "techniques": ["tech_diagonal_averaging"],
+            "techniques": [
+              "tech_diagonal_averaging"
+            ],
             "verification": "ai_audited"
           }
         ],
@@ -2807,7 +3008,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "CBER Ch. 13, p. 350",
             "manuscript_id": "ms_ch13_ctt",
-            "techniques": ["tech_median_merging"],
+            "techniques": [
+              "tech_median_merging"
+            ],
             "verification": "human_checked"
           }
         ],
@@ -2824,14 +3027,18 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [30, -6],
-        "proof_traits": ["delicate"],
+        "proof_traits": [
+          "delicate"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "CBER Ch. 14, p. 402 (Slutsky hexagon:2612.04671 & note)",
             "manuscript_id": "ms_ch14_slutsky",
-            "techniques": ["tech_median_merging"],
+            "techniques": [
+              "tech_median_merging"
+            ],
             "verification": "ai_audited"
           }
         ],
@@ -2848,7 +3055,9 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [36, -1],
-        "proof_traits": ["delicate"],
+        "proof_traits": [
+          "delicate"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -2868,7 +3077,7 @@ window.ISLAND_DATA = {
         "status": "proved",
         "cluster": "treeability_structurability",
         "date": "2026-09-10",
-        "statement": "The map $E \\mapsto E^{\\mathrm{fin}}$ preserves essential freeness via wreath-product actions $\\Gamma^n \\times S_n$, proving finite-index extensions of essentially free CBERs are essentially free (Problem 11.4).",
+        "statement": "The map $E \\mapsto E^{\\mathrm{fin}}$ preserves essential freeness via wreath-product actions $\\Gamma^n \\rtimes S_n$, proving finite-index extensions of essentially free CBERs are essentially free (Problem 11.4).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [24, 5],
@@ -2895,14 +3104,18 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [26, 32],
-        "proof_traits": ["surprising"],
+        "proof_traits": [
+          "surprising"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorems 2.1 & 6.1 (CBER Ch. 17 & App., p. 444, 544)",
             "manuscript_id": "ms_ch17_rec",
-            "techniques": ["tech_steifer_cofinality"],
+            "techniques": [
+              "tech_steifer_cofinality"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -2917,18 +3130,24 @@ window.ISLAND_DATA = {
         "cluster": "turing_boundedness",
         "date": "2026-12-09",
         "statement": "In $\\mathrm{ZF}+\\mathrm{DC}$, every countable-to-1 Borel homomorphism of $\\equiv_T$ has range meeting every Turing cone, yielding $\\equiv_T \\sqcup \\equiv_T \\not\\le_B \\equiv_T$ so $\\equiv_T$ is weakly universal but not universal (Problem 12.22).",
-        "summary": "Turing equivalence relates two reals when each computes the other. It is not the most complicated countable Borel equivalence relation: even two disjoint copies of it cannot be reduced to one.",
+        "summary": "Two reals are Turing equivalent if each computes the other. Even two disjoint copies of this equivalence relation cannot be reduced to one, so it is not universal.",
         "axioms": "ZF+DC",
         "horizon_tier": "frontier",
         "pos": [22, 23],
-        "proof_traits": ["beautiful"],
+        "proof_traits": [
+          "beautiful"
+        ],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Martin's Conjecture"],
+            "drops_dependencies": [
+              "Martin's Conjecture"
+            ],
             "location": "arXiv:2612.13960 / hexagon:2612.00938v1 (CBER Ch. 18, p. 459)",
             "manuscript_id": "ms_ch18_steifer",
-            "techniques": ["tech_steifer_cofinality"],
+            "techniques": [
+              "tech_steifer_cofinality"
+            ],
             "verification": "human_checked"
           }
         ],
@@ -2953,7 +3172,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "CBER Ch. 19, p. 479",
             "manuscript_id": "ms_ch19_1225",
-            "techniques": ["tech_steifer_cofinality"],
+            "techniques": [
+              "tech_steifer_cofinality"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -2970,7 +3191,9 @@ window.ISLAND_DATA = {
         "axioms": "ZFC + CH / Woodins",
         "horizon_tier": "frontier",
         "pos": [-28, 25],
-        "proof_traits": ["deep_machinery"],
+        "proof_traits": [
+          "deep_machinery"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -2997,7 +3220,9 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [4, 27],
-        "proof_traits": ["deep_machinery"],
+        "proof_traits": [
+          "deep_machinery"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -3021,11 +3246,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [37, 5],
-        "proof_traits": ["unifying"],
+        "proof_traits": [
+          "unifying"
+        ],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Trivial definable closure in Marks's criterion"],
+            "drops_dependencies": [
+              "Trivial definable closure in Marks's criterion"
+            ],
             "location": "Theorems 1 & 2, Cor. 9 (CBER Ch. 21-22, p. 493)",
             "manuscript_id": "ms_ch21_struct",
             "techniques": [],
@@ -3041,7 +3270,7 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "turing_boundedness",
         "date": "2026-12-19",
-        "statement": "Proves Part I of Martin's Conjecture for countable-to-1 Borel maps ($f(x) \\ge_T x$ on a cone), equates compact/locally-compact/partial-homeomorphism zero-dimensional realizations, and rules out piecewise-continuous or jump-coding candidates (Problem 15.5).",
+        "statement": "Proves Part I of Martin's Conjecture for countable-to-one Borel maps preserving Turing equivalence ($f(x) \\ge_T x$ on a cone), equates compact/locally-compact/partial-homeomorphism zero-dimensional realizations, and rules out piecewise-continuous or jump-coding candidates (Problem 15.5).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [30, 25],
@@ -3051,7 +3280,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "CBER Ch. 23, p. 507",
             "manuscript_id": "ms_ch23_compact",
-            "techniques": ["tech_steifer_cofinality"],
+            "techniques": [
+              "tech_steifer_cofinality"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -3068,7 +3299,9 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [16, -12],
-        "proof_traits": ["surprising"],
+        "proof_traits": [
+          "surprising"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -3092,14 +3325,18 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-34, 33],
-        "proof_traits": ["playful"],
+        "proof_traits": [
+          "playful"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorems 2.7, 4.7, 5.1, 6.1, A.2 (CBER Ch. 2, p. 25)",
             "manuscript_id": "ms_ch2_kalton",
-            "techniques": ["tech_stormy_pseudolength"],
+            "techniques": [
+              "tech_stormy_pseudolength"
+            ],
             "verification": "ai_audited"
           }
         ],
@@ -3116,11 +3353,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-22, 37],
-        "proof_traits": ["beautiful"],
+        "proof_traits": [
+          "beautiful"
+        ],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["sigma-smoothness hypothesis in Kechris Thm 4.17"],
+            "drops_dependencies": [
+              "sigma-smoothness hypothesis in Kechris Thm 4.17"
+            ],
             "location": "Theorem 1, Cor. 6 (CBER Ch. 3, p. 71)",
             "manuscript_id": "ms_ch3_418",
             "techniques": [],
@@ -3189,11 +3430,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [14, -22],
-        "proof_traits": ["deep_machinery"],
+        "proof_traits": [
+          "deep_machinery"
+        ],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Freeness / measure-null exceptions"],
+            "drops_dependencies": [
+              "Freeness / measure-null exceptions"
+            ],
             "location": "CBER Ch. 6, p. 126 (references Lean formalization)",
             "manuscript_id": "ms_ch6_solvable",
             "techniques": [],
@@ -3213,14 +3458,18 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-44, 14],
-        "proof_traits": ["playful"],
+        "proof_traits": [
+          "playful"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "CBER Ch. 7, p. 133",
             "manuscript_id": "ms_ch7_lupini",
-            "techniques": ["tech_homology_covers"],
+            "techniques": [
+              "tech_homology_covers"
+            ],
             "verification": "human_checked"
           }
         ],
@@ -3237,14 +3486,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-15, -8],
-        "proof_traits": ["unifying"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Main Theorems",
             "manuscript_id": "ms_compact_realizations",
-            "techniques": ["tech_mt06_lottery_metric_compact"],
+            "techniques": [
+              "tech_mt06_lottery_metric_compact"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -3270,7 +3520,9 @@ window.ISLAND_DATA = {
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Gaboriau cost & compression theory (elementary finite quotient linear algebra & equal-measure matching alternative)"],
+            "drops_dependencies": [
+              "Gaboriau cost & compression theory (elementary finite quotient linear algebra & equal-measure matching alternative)"
+            ],
             "location": "Theorem 1, Cor. 11",
             "manuscript_id": "ms_bse26",
             "techniques": [
@@ -3288,7 +3540,9 @@ window.ISLAND_DATA = {
                 "verdict": "V3: correct as stated in ZFC (minor metric-completeness & ordering clarifications)"
               }
             ],
-            "drops_dependencies": ["Bordenave-Collins (replaced by self-contained trace bound)"],
+            "drops_dependencies": [
+              "Bordenave-Collins (replaced by self-contained trace bound)"
+            ],
             "location": "Theorem 1, Cor. 6.1 (also CBER Ch. 8)",
             "manuscript_id": "ms_successors",
             "techniques": [
@@ -3328,20 +3582,23 @@ window.ISLAND_DATA = {
         "title": "Equal-Iterate Reduction & Eventual-Coboundary Criterion for $E_0(E_S, A)$",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
-        "statement": "Reduces the Increasing Union Problem to $E_0(E, T)$ for a hyperfinite $E$ and Borel automorphism $T$ preserving $E$ (Prop. 2.1). For any commuting countable-to-1 pair $(S, A)$ with $S$ aperiodic, $E_0(E_S, A)$ is hyperfinite iff its shift cocycle $\\beta$ is an eventual coboundary, even modulo integers $q_n \\to \\infty$ (Thm 2.2).",
+        "statement": "Reduces the Increasing Union Problem to $E_0(E, T)$ for a hyperfinite $E$ and Borel automorphism $T$ satisfying only the forward implication $x\\mathrel E y\\Rightarrow T x\\mathrel E T y$ (Prop. 2.1). For any commuting countable-to-1 pair $(S, A)$ with $S$ aperiodic, $E_0(E_S, A)$ is hyperfinite iff its shift cocycle $\\beta$ is an eventual coboundary, even modulo integers $q_n \\to \\infty$ (Thm 2.2).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [22, -23],
-        "proof_traits": ["beautiful"],
+        "proof_traits": [
+          "beautiful"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Prop. 2.1 & Thm 2.2",
             "manuscript_id": "ms_countable_results",
-            "techniques": ["tech_diagonal_averaging"],
+            "techniques": [
+              "tech_diagonal_averaging"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -3353,30 +3610,35 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Written and hand-checked by Claude only; no independent human or referee check yet"],
+          "required_clarifications": [
+            "Written and hand-checked by Claude only; no independent human or referee check yet"
+          ],
           "status": "V0",
           "verdict": "author_only_unchecked"
-        }
+        },
+        "pos": [44, -30]
       },
       {
         "id": "fg_cu02_asdim_smooth_kernels",
         "title": "Smooth Stage-Kernel Hyperfiniteness for Finite-$\\mathrm{asdim}_B$ Group Cocycles",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
-        "statement": "If $\\beta: H \\to \\Gamma$ is a Borel cocycle into a finitely generated group $\\Gamma$ whose free Borel actions have Borel asymptotic dimension $\\le m$, and $H = \\bigcup_n H_n$ with $\\ker\\beta \\cap H_n$ smooth for every $n$, then $H$ is hyperfinite (directly extending the $\\Gamma = \\mathbb{Z}$ theorem of `ordered-unions.tex`).",
+        "statement": "If $\\beta: H \\to \\Gamma$ is a Borel cocycle into a finitely generated group $\\Gamma$ whose free Borel actions have Borel asymptotic dimension $\\le m$, and $H = \\bigcup_n H_n$ with $\\ker\\beta \\cap H_n$ smooth for every $n$, then $H$ is hyperfinite (directly extending the $\\Gamma = \\mathbb{Z}$ theorem of ordered-unions.tex).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [26, -26],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["CJM+23 asymptotic-dimension black box (direct quotient-orbit proof)"],
+            "drops_dependencies": [
+              "CJM+23 asymptotic-dimension black box (direct quotient-orbit proof)"
+            ],
             "location": "Thm 3.1",
             "manuscript_id": "ms_countable_results",
-            "techniques": ["tech_diagonal_averaging"],
+            "techniques": [
+              "tech_diagonal_averaging"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -3388,23 +3650,24 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Written and hand-checked by Claude only; no independent human or referee check yet"],
+          "required_clarifications": [
+            "Written and hand-checked by Claude only; no independent human or referee check yet"
+          ],
           "status": "V0",
           "verdict": "author_only_unchecked"
-        }
+        },
+        "pos": [44, -24]
       },
       {
         "id": "fg_cu03_universal_pair_recovery",
         "title": "Universal Commuting Pair & Bounded Recovery Characterization",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
         "statement": "Constructs an explicit universal commuting pair $(S, A)$ on a Borel space $U$ inside Turing equivalence (Thm 4.1). Bounded recovery of points from deep iterates $S^i A^k y$ via partial Borel maps forces hyperfiniteness (Thm 4.2); with a Borel homomorphism $t: H \\to E_0$ as an oracle $t(y)[k]$, bounded recovery characterizes hyperfiniteness exactly (Thm 4.3).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [16, -24],
-        "proof_traits": ["unifying"],
         "proofs": [
           {
             "audits": [],
@@ -3423,10 +3686,13 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Written and hand-checked by Claude only; no independent human or referee check yet"],
+          "required_clarifications": [
+            "Written and hand-checked by Claude only; no independent human or referee check yet"
+          ],
           "status": "V0",
           "verdict": "author_only_unchecked"
-        }
+        },
+        "pos": [50, -28]
       },
       {
         "id": "fg_cu04_single_test_cone_fibres",
@@ -3435,21 +3701,19 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "turing_boundedness",
         "date": "2026-12-25",
-        "statement": "On the universal pair $U$, the single recursion-theoretic test $d(y)(n) = \\max(\\{0\\} \\cup \\{\\Phi_e^y(n) : e \\le n\\})$ decides hyperfiniteness of $E_0(E_S, A)$ for all commuting pairs via an $H$-invariant bound or escape (Thm 5.2). Moreover, $H$ on $U$ (and any hhf $E$ up to a jump $(y \\oplus p)^{(\\alpha)}$) is non-hyperfinite iff every Borel homomorphism to $E_0$ has a fibre meeting a full Turing cone up to a real parameter $T$ (Thms 5.3–5.4).",
+        "statement": "On the universal commuting pair the test $d(y)(n)=\\max(\\{0\\}\\cup\\{\\Phi_e^y(n):e\\le n,\\ \\Phi_e^y(n)\\downarrow\\})$ has a bound invariant modulo eventual equality iff it has an escape with the same invariance, iff the equal-iterate relation is hyperfinite. For any hyperhyperfinite $E$ on reals, nonhyperfiniteness is equivalent to the existence of $p$ and a $p$-recursive ordinal $\\alpha$ such that every Borel homomorphism $h:E\\to E_0$ has a point fiber on which $(y\\oplus p)^{(\\alpha)}\\oplus T$ realizes all degrees in a cone for some real $T$.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [12, 24],
-        "proof_traits": [
-          "surprising",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Lemma 5.1, Thms 5.2, 5.3 & 5.4",
             "manuscript_id": "ms_countable_results",
-            "techniques": ["tech_escaping_mergers"],
+            "techniques": [
+              "tech_escaping_mergers"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -3461,7 +3725,9 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Written and hand-checked by Claude only; no independent human or referee check yet"],
+          "required_clarifications": [
+            "Written and hand-checked by Claude only; no independent human or referee check yet"
+          ],
           "status": "V0",
           "verdict": "author_only_unchecked"
         }
@@ -3471,13 +3737,14 @@ window.ISLAND_DATA = {
         "title": "Iterated Union Hierarchy $C_\\alpha$: Universal Elements & $\\delta^1_2$ Stopping Bound",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
-        "statement": "For the transfinite increasing-union hierarchy $C_\\alpha$ starting from $C_0 = \\mathsf{HF}$, the finite stages exhaust $C_\\dagger = \\bigcup_{\\alpha < \\omega_1} C_\\alpha$ iff $C_r = C_{r+1}$ for some finite $r$ (Prop. 6.1). Each $C_\\alpha$ has a universal element $U_\\alpha$ via $L_{\\omega_1\\omega}$ structurability (Chen–Kechris), $C_\\dagger$ has a universal element iff it collapses at some countable $\\alpha$, and any collapse occurs below lightface $\\delta^1_2$ (Thm 6.2).",
+        "statement": "For the transfinite increasing-union hierarchy $C_\\alpha$ starting from $C_0 = \\mathsf{HF}$, the finite stages exhaust $C_\\dagger = \\bigcup_{\\alpha < \\omega_1} C_\\alpha$ iff $C_r = C_{r+1}$ for some finite $r$ (Prop. 6.1). Each $C_\\alpha$ has a universal element $U_\\alpha$ via $L_{\\omega_1\\omega}$ structurability (Chen–Kechris), $C_\\dagger$ has a universal element iff it collapses at some countable $\\alpha$, and the first such collapse occurs below lightface $\\delta^1_2$ (Thm 6.2).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [11, -29],
-        "proof_traits": ["deep_machinery"],
+        "proof_traits": [
+          "deep_machinery"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -3496,22 +3763,24 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Written and hand-checked by Claude only; no independent human or referee check yet"],
+          "required_clarifications": [
+            "Written and hand-checked by Claude only; no independent human or referee check yet"
+          ],
           "status": "V0",
           "verdict": "author_only_unchecked"
-        }
+        },
+        "pos": [36, -49]
       },
       {
         "id": "fg_cu06_single_test_width_stages",
         "title": "Single Subrelation Test, Iterated Fréchet Invariance & Linear Width $C_r \\subseteq S_{r+1}$",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
-        "statement": "Every finite-width $E$ admits a single Borel test $\\phi_E: X \\to \\mathbb{N}^{\\mathbb{N}}$ deciding hyperfiniteness of all Borel subrelations $D \\subseteq E$ via $D$-invariant escapes (Thm 6.3), characterizing $E \\in C_r$ by escapes invariant modulo the $r$-fold iterated Fréchet ideal $\\mathrm{Fin}^r$ (Thm 6.4). Moreover, $C_r \\subseteq S_{r+1}$ for every finite $r$ (improving $S_{2^r}$ from `bounded-width.pdf`, Thm 6.5).",
+        "statement": "For each finite-width $E$ there is one Borel $\\phi_E$ testing all Borel subrelations $D$. Hyperfiniteness of $D$ is equivalent to a Borel $u$ with $u(x)\\not\\le^*\\phi_E(x)$ everywhere and $u(x)=^*u(y)$ for $x\\mathrel D y$. For the hierarchy $C_r$ starting at hyperfiniteness, use escapes indexed by $\\mathbb N^r$ with agreement under $r$ nested cofinite quantifiers. In the other direction, $C_r\\subseteq S_{r+1}$ for finite $r$.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [6, -18],
         "proof_traits": [
           "beautiful",
           "unifying"
@@ -3529,7 +3798,7 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1,
+        "strength_tier": 2,
         "verification_record": {
           "audit_requested": [],
           "dependency_caveats": [],
@@ -3537,22 +3806,29 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Written and hand-checked by Claude only; no independent human or referee check yet"],
+          "required_clarifications": [
+            "Written and hand-checked by Claude only; no independent human or referee check yet"
+          ],
           "status": "V0",
           "verdict": "author_only_unchecked"
-        }
+        },
+        "aliases": [
+          "Strong width",
+          "Linear width",
+          "Finite union stages"
+        ],
+        "pos": [40, -44]
       },
       {
         "id": "fg_cu07_quotient_fibres_compressible",
         "title": "Hyperfinite Quotient Fibres & Compressible Counterexample Reduction",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
         "statement": "For an hhf relation $H$ with a Borel homomorphism $\\pi: H \\to K$ into a hyperfinite $K$, any Borel family of probability measures $\\mu_z$ on fibres (or Polish product projection) admits an $H$-invariant hyperfinite Borel subset $Y'$ that is $\\mu_z$-conull (or comeager) in every fibre (Thm 7.1). Via ergodic decomposition and Nadkarni's theorem, if any non-hyperfinite hhf relation exists, a compressible one exists (Cor. 7.2).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [0, -24],
         "proof_traits": [
           "beautiful",
           "surprising"
@@ -3563,7 +3839,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Thm 7.1 & Cor. 7.2",
             "manuscript_id": "ms_countable_results",
-            "techniques": ["tech_escaping_mergers"],
+            "techniques": [
+              "tech_escaping_mergers"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -3575,10 +3853,13 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Written and hand-checked by Claude only; no independent human or referee check yet"],
+          "required_clarifications": [
+            "Written and hand-checked by Claude only; no independent human or referee check yet"
+          ],
           "status": "V0",
           "verdict": "author_only_unchecked"
-        }
+        },
+        "pos": [42, -50]
       },
       {
         "id": "fg_cu08_sigma_centered_laver_ideals",
@@ -3591,14 +3872,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [14, -10],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Thm 7.4 & Cor. 7.5",
             "manuscript_id": "ms_countable_results",
-            "techniques": ["tech_mt02_cardinal_selection"],
+            "techniques": [
+              "tech_mt02_cardinal_selection"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -3610,7 +3892,9 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Written and hand-checked by Claude only; no independent human or referee check yet"],
+          "required_clarifications": [
+            "Written and hand-checked by Claude only; no independent human or referee check yet"
+          ],
           "status": "V0",
           "verdict": "author_only_unchecked"
         }
@@ -3620,13 +3904,11 @@ window.ISLAND_DATA = {
         "title": "Second Borel Cohomology of hhf Relations as $\\lim^1$ & Universal Coefficient $Z_1(E)$",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
         "statement": "For $E = \\bigcup_n E_n$ hyperhyperfinite, $H^2(E, A) = 0$ iff every sequence of Borel 1-cocycles $e_n \\in Z^1(E_n, A)$ splits as $a_n - a_{n+1}|_{E_n}$ (Prop. 7.6). For any CBER $E$, vanishing of $H^2(E, A)$ for all Borel abelian groups $A$ is equivalent to $H^2(E, Z_1(E)) = 0$, equivalently a Borel additive 1-chain map $\\sigma: E \\to C_1(E)$ with $\\partial\\sigma(x,y) = y - x$ (Thm 7.7).",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [18, -33],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
@@ -3645,10 +3927,13 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Written and hand-checked by Claude only; no independent human or referee check yet"],
+          "required_clarifications": [
+            "Written and hand-checked by Claude only; no independent human or referee check yet"
+          ],
           "status": "V0",
           "verdict": "author_only_unchecked"
-        }
+        },
+        "pos": [38, -21]
       },
       {
         "id": "fg_diag_nbb_antibasis",
@@ -3661,23 +3946,25 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [16, 17],
-        "proof_traits": [
-          "probabilistic",
-          "surprising"
-        ],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Spectral-gap hypothesis on the arbitrary second pmp action (supplied by fixed Bernoulli factor)"],
+            "drops_dependencies": [
+              "Spectral-gap hypothesis on the arbitrary second pmp action (supplied by fixed Bernoulli factor)"
+            ],
             "location": "Main Theorems",
             "manuscript_id": "ms_diag_obstructions",
-            "techniques": ["tech_mt03_fixed_factor_amplification"],
+            "techniques": [
+              "tech_mt03_fixed_factor_amplification"
+            ],
             "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["diagonal-obstructions-audit.txt"],
+          "audit_requested": [
+            "diagonal-obstructions-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
@@ -3699,7 +3986,9 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-4, -18],
-        "proof_traits": ["beautiful"],
+        "proof_traits": [
+          "beautiful"
+        ],
         "proofs": [
           {
             "audits": [
@@ -3748,7 +4037,9 @@ window.ISLAND_DATA = {
         "strength_tier": 2,
         "verification_record": {
           "audit_requested": [],
-          "dependency_caveats": ["Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"],
+          "dependency_caveats": [
+            "Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"
+          ],
           "machine_verified": false,
           "method": "independent_ai_referee",
           "outstanding_mathematical_gaps": [],
@@ -3795,7 +4086,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-21, 11],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
@@ -3818,7 +4108,7 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "projective_hierarchies",
         "date": "2026-12-25",
-        "statement": "Under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+2}$ digraph on a Polish space admits either a continuous homomorphism from $\\mathbb{G}_0$ or a prewellordering coloring of length at most $\\boldsymbol{\\delta}^1_{2n+1}$ defined by the club quantifier on the countable subsets of $\\boldsymbol{\\delta}^1_{2n+1}$. Under $\\mathrm{Det}((\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_{2n+1})$, which follows from $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n+2})$, every such coloring is $\\Delta(\\Game((\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_{2n+1}))$, hence $\\boldsymbol{\\Delta}^1_{2n+3}$ and $\\aleph_0$-universally Baire, so the alternatives are mutually exclusive. The stronger hypothesis in this second part cannot be weakened to $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$. The proof uses no inner models.",
+        "statement": "For $n\\ge0$, under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+2}$ digraph on a Polish space admits either a continuous homomorphism from $\\mathbb{G}_0$ or a prewellordering coloring of length at most $\\boldsymbol{\\delta}^1_{2n+1}$ defined by the club quantifier on the countable subsets of $\\boldsymbol{\\delta}^1_{2n+1}$. Under $\\mathrm{Det}((\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_{2n+1})$, which follows from $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n+2})$, every such coloring is $\\Delta(\\text{⅁}((\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_{2n+1}))$, hence $\\boldsymbol{\\Delta}^1_{2n+3}$ and $\\aleph_0$-universally Baire, so the alternatives are mutually exclusive. The weaker hypothesis alone is used for existence and the ordinal bound.",
         "axioms": "ZF+DC + Det(Delta^1_{2n}); for exclusivity, Det((omega+1)-Pi^1_{2n+1})",
         "horizon_tier": "frontier",
         "pos": [-58, 39],
@@ -3828,30 +4118,41 @@ window.ISLAND_DATA = {
         ],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": ["Higher sharps & local companions (replaced by Kueker open games, club quantifier on [delta^1_{2n+1}]^{aleph_0}, and Solovay games)"],
-            "location": "Theorem 2, Remark 6.3",
+            "audits": [
+              {
+                "auditor_manuscript": "ms_applications_audit",
+                "verdict": "The review retained the theorem under its stated hypotheses, taking the foundations paper as input."
+              }
+            ],
+            "drops_dependencies": [],
+            "location": "Theorem 2 and Remark 4.2",
             "manuscript_id": "ms_even_levels_g0",
-            "techniques": ["tech_first_failure_games"],
-            "verification": "ai_unverified"
+            "techniques": [
+              "tech_club"
+            ],
+            "verification": "ai_audited"
           },
           {
             "audits": [
               {
                 "auditor": "AI systems",
-                "verdict": "The original inner model theory proof was audited repeatedly by AI. The author has not checked it in detail."
+                "verdict": "The original inner model theory proof was audited repeatedly by AI. B. Miller has not checked it in detail."
               }
             ],
             "drops_dependencies": [],
             "location": "Theorem 1 (earlier Oct 19 higher-sharp / local-companion proof under Det(Sigma^1_{2n+1}))",
             "manuscript_id": "ms_even_projective_g0_oct",
-            "techniques": ["tech_uniform_tree_ops"],
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
             "verification": "ai_audited"
           }
         ],
         "strength_tier": 3,
         "headline": "g0",
-        "importance": 2
+        "importance": 2,
+        "short_title": "Even projective levels",
+        "summary": "At even levels, a coloring can be defined by looking at countable pieces of a tree. Stronger determinacy assumptions ensure that a graph with such a coloring cannot also receive the canonical obstruction."
       },
       {
         "id": "fg_g0_inductive_like",
@@ -3864,7 +4165,9 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC",
         "horizon_tier": "frontier",
         "pos": [-64, 32],
-        "proof_traits": ["unifying"],
+        "proof_traits": [
+          "unifying"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -3885,7 +4188,7 @@ window.ISLAND_DATA = {
         "cluster": "projective_hierarchies",
         "date": "2026-12-25",
         "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+1}$ digraph on a Polish space admits either a $\\boldsymbol{\\Delta}^1_{2n+1}$ prewellordering coloring or a continuous homomorphism from $\\mathbb{G}_0$, but not both. The proof uses only games on the integers and trees on ordinals: no inner models, sharps, or generic extensions.",
-        "axioms": "ZF+DC + Det(Delta^1_{2n})",
+        "axioms": "ZF + DC + Det(Δ¹₂ₙ)",
         "horizon_tier": "frontier",
         "pos": [-60, 36],
         "proof_traits": [
@@ -3894,18 +4197,25 @@ window.ISLAND_DATA = {
         ],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": ["Inner models, higher sharps, and generic extensions (pure integer games & trees on ordinals)"],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_applications_audit",
+                "verdict": "The review retained the theorem under its stated hypotheses, taking the foundations paper as input."
+              }
+            ],
+            "drops_dependencies": [],
             "location": "Theorem 1",
             "manuscript_id": "ms_g0_odd_levels",
-            "techniques": ["tech_first_failure_games"],
-            "verification": "ai_unverified"
+            "techniques": [
+              "tech_first_failure_games"
+            ],
+            "verification": "ai_audited"
           },
           {
             "audits": [
               {
                 "auditor": "AI systems",
-                "verdict": "The original inner model theory proof was audited repeatedly by AI. The author has not checked it in detail."
+                "verdict": "The original inner model theory proof was audited repeatedly by AI. B. Miller has not checked it in detail."
               }
             ],
             "drops_dependencies": [],
@@ -3917,7 +4227,9 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 3,
         "headline": "g0",
-        "importance": 2
+        "importance": 2,
+        "short_title": "Odd projective levels",
+        "summary": "At odd levels, the color comparison stays at the same projective level as the graph. Determinacy for games one level below suffices to make the alternatives exclusive."
       },
       {
         "id": "fg_hdrt_resolved",
@@ -3929,7 +4241,6 @@ window.ISLAND_DATA = {
         "statement": "Proves Hales-Jewett with prescribed rational variable density for finite group actions and deduces the Homogeneous Dual Ramsey Theorem (whenever $k \\mid m$, plus prescribed rational class proportions), showing the ground set size cannot always be a power of two; fully formalized in Lean.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [44, 12],
         "proof_traits": [
           "deep_machinery",
           "playful"
@@ -3940,7 +4251,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorems 1 & 2 (arXiv:2612.30251v1; Lean formalized)",
             "manuscript_id": "ms_hdrt_hkst",
-            "techniques": ["tech_prescribed_density_hj"],
+            "techniques": [
+              "tech_prescribed_density_hj"
+            ],
             "verification": "lean_formalized"
           },
           {
@@ -3952,7 +4265,8 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "pos": [30, 1]
       },
       {
         "id": "fg_hf01_fiber_closure_equiv",
@@ -4003,7 +4317,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-8, -28],
-        "proof_traits": ["delicate"],
         "proofs": [
           {
             "audits": [],
@@ -4038,7 +4351,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-15, -20],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
@@ -4073,7 +4385,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-19, -25],
-        "proof_traits": ["unifying"],
         "proofs": [
           {
             "audits": [],
@@ -4110,8 +4421,7 @@ window.ISLAND_DATA = {
         "pos": [-6, -34],
         "proof_traits": [
           "beautiful",
-          "deep_machinery",
-          "unifying"
+          "deep_machinery"
         ],
         "proofs": [
           {
@@ -4147,7 +4457,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-12, -37],
-        "proof_traits": ["deep_machinery"],
         "proofs": [
           {
             "audits": [],
@@ -4182,7 +4491,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [0, -30],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
@@ -4217,7 +4525,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [6, -33],
-        "proof_traits": ["surprising"],
         "proofs": [
           {
             "audits": [],
@@ -4252,7 +4559,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [11, -25],
-        "proof_traits": ["surprising"],
         "proofs": [
           {
             "audits": [],
@@ -4287,7 +4593,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-26, -15],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
@@ -4300,7 +4605,9 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-quotient-audit.txt"],
+          "audit_requested": [
+            "astra-quotient-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
@@ -4322,10 +4629,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-22, -13],
-        "proof_traits": [
-          "deep_machinery",
-          "surprising"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -4338,7 +4641,9 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-quotient-audit.txt"],
+          "audit_requested": [
+            "astra-quotient-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
@@ -4372,7 +4677,9 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-quotient-audit.txt"],
+          "audit_requested": [
+            "astra-quotient-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
@@ -4394,10 +4701,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-14, -14],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -4410,7 +4713,9 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-quotient-audit.txt"],
+          "audit_requested": [
+            "astra-quotient-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
@@ -4432,7 +4737,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-31, -11],
-        "proof_traits": ["surprising"],
         "proofs": [
           {
             "audits": [],
@@ -4445,7 +4749,9 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-quotient-audit.txt"],
+          "audit_requested": [
+            "astra-quotient-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
@@ -4467,10 +4773,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-35, -14],
-        "proof_traits": [
-          "beautiful",
-          "deep_machinery"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -4483,7 +4785,9 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-quotient-audit.txt"],
+          "audit_requested": [
+            "astra-quotient-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
@@ -4501,21 +4805,26 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "amenability_hyperfiniteness",
         "date": "2026-12-24",
-        "statement": "The set of codes of hypersmooth Borel equivalence relations is $\\boldsymbol{\\Sigma}^1_2$-complete (hence not $\\boldsymbol{\\Pi}^1_1$ and not effective), proved by combining Lupini's $E_0(E_0, T)$ with the Frisch-Shinko-Vidnyanszky criterion via a uniformity theorem (Theorem G) for level processes with externally supplied resets.",
+        "statement": "The draft claims $\\boldsymbol\\Sigma^1_2$-completeness for codes of hypersmooth Borel equivalence relations using Lupini’s example and a uniform reset construction. Fact 2.2 needs correction. Hypersmoothness passes to Borel restrictions, but arbitrary Borel subrelations of a smooth relation need not be hypersmooth. The coding in Lemma 3.1 also needs clarification.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [11, -34],
-        "proof_traits": [
-          "beautiful",
-          "surprising"
-        ],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": ["Countability of equivalence classes in FSV pair-to-point bounding"],
-            "location": "Main Theorem & Theorem G",
+            "audits": [
+              {
+                "auditor": "Discussion of December 27",
+                "verdict": "Fact 2.2 overstates closure. The restriction and invariant-piece arguments should be distinguished from passage to arbitrary subrelations. The coding step in Lemma 3.1 needs clarification."
+              }
+            ],
+            "drops_dependencies": [
+              "Countability of equivalence classes in FSV pair-to-point bounding"
+            ],
+            "location": "Main theorem and Theorem G. See the caveats on Fact 2.2 and Lemma 3.1.",
             "manuscript_id": "ms_hypersmooth_sigma12",
-            "techniques": ["tech_level_process_resets"],
+            "techniques": [
+              "tech_level_process_resets"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -4565,10 +4874,14 @@ window.ISLAND_DATA = {
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Non-amenability of Thompson's group F (for Borel-reducibility basis refutation)"],
+            "drops_dependencies": [
+              "Non-amenability of Thompson's group F (for Borel-reducibility basis refutation)"
+            ],
             "location": "Email deduction from type III_1 / biased-coin E_0-successors (Dec 22, 2026)",
             "manuscript_id": "ms_miller_dec22_emails",
-            "techniques": ["tech_jacobian_rigidity"],
+            "techniques": [
+              "tech_jacobian_rigidity"
+            ],
             "verification": "email_claim"
           }
         ],
@@ -4585,14 +4898,18 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-19, 8],
-        "proof_traits": ["deep_machinery"],
+        "proof_traits": [
+          "deep_machinery"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorem B, Theorem C, Cor. 6.2 (CBER Ch. 9-10)",
             "manuscript_id": "ms_jw26",
-            "techniques": ["tech_thompson_disjoint"],
+            "techniques": [
+              "tech_thompson_disjoint"
+            ],
             "verification": "human_checked"
           }
         ],
@@ -4609,7 +4926,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-17, 4],
-        "proof_traits": ["delicate"],
         "proofs": [
           {
             "audits": [
@@ -4621,7 +4937,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorem 1.2",
             "manuscript_id": "ms_smooth_bases",
-            "techniques": ["tech_mt05_controlled_realizations"],
+            "techniques": [
+              "tech_mt05_controlled_realizations"
+            ],
             "verification": "ai_audited"
           }
         ],
@@ -4661,25 +4979,35 @@ window.ISLAND_DATA = {
                 "verdict": "V3: correct with minor repair (disjointness of saturations suffices; Grebik-Lutz existence assumed as black box)"
               }
             ],
-            "drops_dependencies": ["Compactness of ambient space"],
+            "drops_dependencies": [
+              "Compactness of ambient space"
+            ],
             "location": "Theorem 2, Sec. 2-5",
             "manuscript_id": "ms_bse26",
-            "techniques": ["tech_fractional_orient"],
+            "techniques": [
+              "tech_fractional_orient"
+            ],
             "verification": "ai_audited"
           },
           {
             "audits": [],
-            "drops_dependencies": ["Naryshkin-Vaccaro black box"],
+            "drops_dependencies": [
+              "Naryshkin-Vaccaro black box"
+            ],
             "location": "Sec. 4 (linear $41r$ diameter bound)",
             "manuscript_id": "ms_successors",
-            "techniques": ["tech_fractional_orient"],
+            "techniques": [
+              "tech_fractional_orient"
+            ],
             "verification": "ai_audited"
           }
         ],
         "strength_tier": 1,
         "verification_record": {
           "audit_requested": [],
-          "dependency_caveats": ["Assumes Grebik-Lutz random-lift existence theorem as an authorized black box"],
+          "dependency_caveats": [
+            "Assumes Grebik-Lutz random-lift existence theorem as an authorized black box"
+          ],
           "machine_verified": false,
           "method": "independent_ai_referee",
           "outstanding_mathematical_gaps": [],
@@ -4709,7 +5037,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorems 1, 2 (Sec. 2: human-authored)",
             "manuscript_id": "ms_gl26",
-            "techniques": ["tech_admissible_entropy"],
+            "techniques": [
+              "tech_admissible_entropy"
+            ],
             "verification": "human_checked"
           }
         ],
@@ -4718,13 +5048,13 @@ window.ISLAND_DATA = {
       {
         "id": "fg_lupini_hypersmooth_unions",
         "title": "Lupini: Non-Hypersmooth Increasing Union of Hypersmooth Relations",
-        "short_title": "Hyperhypersmooth is not hypersmooth",
+        "short_title": "A limit beyond hypersmoothness",
         "kind": "result",
         "status": "proved",
         "cluster": "amenability_hyperfiniteness",
         "date": "2026-12-24",
         "statement": "Constructs a continuous open surjection $T: 2^{\\mathbb{N}} \\to 2^{\\mathbb{N}}$ preserving $E_0$ and fair Bernoulli measure (conjugate to a one-sided full shift on a Cantor alphabet) such that $H_r = (T^r \\times T^r)^{-1}(E_0)$ are strictly increasing, $F_\\sigma$, and continuously bireducible with $E_0$, yet their union $E_0(E_0, T)$ (and $E_t(E_0, T)$) is $F_\\sigma$ and not hypersmooth—refuting Kechris-Louveau (1997, Problem 1.2) and Kechris Problem 7.39 (hypersmooth part).",
-        "summary": "A relation is hypersmooth if it is an increasing union of countably many smooth ones. An increasing union of hypersmooth relations need not be hypersmooth. The same question for hyperfinite relations is still open.",
+        "summary": "A relation is hypersmooth if it is an increasing union of smooth relations, each classified by real numbers. Taking another increasing union can take us outside this class. The corresponding question for hyperfinite relations remains open.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [15, -31],
@@ -4738,13 +5068,20 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorem 1.1, Cor. 1.2, Cor. 5.1",
             "manuscript_id": "ms_lupini_hypersmooth",
-            "techniques": ["tech_future_only_box_selection"],
+            "techniques": [
+              "tech_future_only_box_selection"
+            ],
             "verification": "human_checked"
           }
         ],
         "strength_tier": 3,
         "headline": "hypersmooth",
-        "importance": 3
+        "importance": 3,
+        "aliases": [
+          "Lupini",
+          "Hyperhypersmoothness",
+          "Equal iterates"
+        ]
       },
       {
         "id": "fg_no_borel_basis_uncond",
@@ -4754,16 +5091,20 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-21",
-        "statement": "Unconditional construction of a free $\\mathbb{F}_\\infty$ (and $\\mathbb{F}_2$) action strictly above $E_0$ whose every non-hyperfinite invariant restriction has a strictly smaller non-hyperfinite restriction in both $\\le_B$ and $\\le_m$, refuting a Borel successor basis unconditionally.",
-        "summary": "Some relations above $E_0$ have no successor of $E_0$ at or below them. So the successors, although there are continuum-many, do not account for every way of failing to be hyperfinite.",
+        "statement": "The draft constructs a free $\\mathbb{F}_\\infty$ (and $\\mathbb{F}_2$) action strictly above $E_0$ whose every non-hyperfinite invariant restriction has a strictly smaller non-hyperfinite restriction in both $\\le_B$ and $\\le_m$. Consequently the Borel successors do not form a basis.",
+        "summary": "The Borel construction gives a relation above eventual equality with no immediate successor of eventual equality below it. A separate example gives the analogous conclusion when reductions may discard null sets.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-42, 4],
-        "proof_traits": ["playful"],
+        "proof_traits": [
+          "playful"
+        ],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Measure-hyperfinite => hyperfinite caveat"],
+            "drops_dependencies": [
+              "Measure-hyperfinite => hyperfinite caveat"
+            ],
             "location": "Main Theorem & Cor. 6.1",
             "manuscript_id": "ms_no_borel_basis",
             "techniques": [
@@ -4788,7 +5129,7 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-15",
-        "statement": "Constructs a projectively separable treeable CBER with no non-atomic strongly ergodic quasi-invariant measure, ruling out minimal non-measure-hyperfinite CBERs forming a basis under any quasi-order from $\\le_B$ to countable-to-1 $\\le_m$.",
+        "statement": "There is a projectively separable non-measure-hyperfinite treeable CBER which receives no countable-to-one Borel homomorphism from a CBER carrying a nonatomic strongly ergodic quasi-invariant probability. No measure successor of $E_0$ measure reduces to it. This example alone leaves open Borel successors that are measure hyperfinite.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-38, 8],
@@ -4800,7 +5141,9 @@ window.ISLAND_DATA = {
                 "verdict": "V3: correct in ZFC with SU03–SU04 spectral details supplied; leaves open measure-hyperfinite non-hyperfinite Borel successors"
               }
             ],
-            "drops_dependencies": ["Grebik-Lutz lossless-expansion theorem (replaced by mixed spectral lifts & abelian cover propagation)"],
+            "drops_dependencies": [
+              "Grebik-Lutz lossless-expansion theorem (replaced by mixed spectral lifts & abelian cover propagation)"
+            ],
             "location": "Theorems 1-3, Cor. 1.5",
             "manuscript_id": "ms_successor_basis",
             "techniques": [
@@ -4817,19 +5160,25 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorem 9 (Sec. 7: diagonal action on $\\mathbb{T}^2 \\times K$)",
             "manuscript_id": "ms_g26_bmr",
-            "techniques": ["tech_homology_covers"],
+            "techniques": [
+              "tech_homology_covers"
+            ],
             "verification": "ai_unverified"
           }
         ],
         "strength_tier": 3,
         "verification_record": {
           "audit_requested": [],
-          "dependency_caveats": ["Grebik-Lutz lossless expansion not needed (does not assert lossless expansion of product)"],
+          "dependency_caveats": [
+            "Grebik-Lutz lossless expansion not needed (does not assert lossless expansion of product)"
+          ],
           "machine_verified": false,
           "method": "independent_ai_referee",
           "outstanding_mathematical_gaps": [],
           "report": "successor-basis-audit.tex",
-          "required_clarifications": ["Leaves open whether a measure-hyperfinite non-hyperfinite Borel E_0-successor could reduce to the example"],
+          "required_clarifications": [
+            "Leaves open whether a measure-hyperfinite non-hyperfinite Borel E_0-successor could reduce to the example"
+          ],
           "status": "V3",
           "verdict": "correct_with_substantive_proof_details_supplied"
         },
@@ -4838,7 +5187,13 @@ window.ISLAND_DATA = {
         "human_check": {
           "state": "in_progress",
           "note": "A group has started checking this result. No one yet claims a full verification."
-        }
+        },
+        "short_title": "The measure basis fails",
+        "summary": "Even when reductions may discard null sets, a treeable relation can lie above the first nonsmooth degree without bounding any immediate successor in that order. The separate Borel construction addresses reductions defined everywhere.",
+        "aliases": [
+          "Measure anti-basis",
+          "Measure successors"
+        ]
       },
       {
         "id": "fg_non_smc_treeable",
@@ -4851,14 +5206,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-38, -12],
-        "proof_traits": ["delicate"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorem 8 (Sec. 6)",
             "manuscript_id": "ms_g26_bmr",
-            "techniques": ["tech_fractional_orient"],
+            "techniques": [
+              "tech_fractional_orient"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -4881,7 +5237,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorem 7 (Sec. 5)",
             "manuscript_id": "ms_g26_bmr",
-            "techniques": ["tech_modulus_duality"],
+            "techniques": [
+              "tech_modulus_duality"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -4898,18 +5256,16 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-12, -22],
-        "proof_traits": [
-          "beautiful",
-          "surprising"
-        ],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["E_0-successor hypothesis"],
-            "location": "Fourth principal verdict",
+            "drops_dependencies": [
+              "E_0-successor hypothesis"
+            ],
+            "location": "Null-set argument in the binary-successor report",
             "manuscript_id": "ms_binary_referee",
             "techniques": [],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1
@@ -4925,14 +5281,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [8, -8],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorems 1, 3; Cor. 2; Prop. 6",
             "manuscript_id": "ms_ordered_lotteries",
-            "techniques": ["tech_diagonal_averaging"],
+            "techniques": [
+              "tech_diagonal_averaging"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -4949,10 +5306,6 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC",
         "horizon_tier": "frontier",
         "pos": [-62, 34],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -4963,7 +5316,7 @@ window.ISLAND_DATA = {
               "tech_mt01_tree_calculus",
               "tech_uniform_tree_ops"
             ],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -4974,7 +5327,9 @@ window.ISLAND_DATA = {
           "method": "audited_revision_only",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Audited/reviewed manuscript revision located; independent verdict not recovered"],
+          "required_clarifications": [
+            "Audited/reviewed manuscript revision located; independent verdict not recovered"
+          ],
           "status": "V1",
           "verdict": "audited_revision_located"
         }
@@ -4990,7 +5345,6 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC + Analytic Determinacy",
         "horizon_tier": "frontier",
         "pos": [-64, 41],
-        "proof_traits": ["deep_machinery"],
         "proofs": [
           {
             "audits": [],
@@ -5001,7 +5355,7 @@ window.ISLAND_DATA = {
               "tech_mt01_tree_calculus",
               "tech_uniform_tree_ops"
             ],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -5012,7 +5366,9 @@ window.ISLAND_DATA = {
           "method": "audited_revision_only",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Audited/reviewed manuscript revision located; independent verdict not recovered"],
+          "required_clarifications": [
+            "Audited/reviewed manuscript revision located; independent verdict not recovered"
+          ],
           "status": "V1",
           "verdict": "audited_revision_located"
         }
@@ -5028,7 +5384,6 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC",
         "horizon_tier": "frontier",
         "pos": [-50, 32],
-        "proof_traits": ["unifying"],
         "proofs": [
           {
             "audits": [],
@@ -5066,14 +5421,15 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC",
         "horizon_tier": "frontier",
         "pos": [-46, 38],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Proposition on additional table tests",
             "manuscript_id": "ms_joint_reflection",
-            "techniques": ["tech_uniform_tree_ops"],
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -5101,7 +5457,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-51, 42],
-        "proof_traits": ["delicate"],
         "proofs": [
           {
             "audits": [],
@@ -5142,7 +5497,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Rank consequence",
             "manuscript_id": "ms_joint_reflection",
-            "techniques": ["tech_uniform_tree_ops"],
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -5162,14 +5519,14 @@ window.ISLAND_DATA = {
       {
         "id": "fg_ph07_first_limit_ulm",
         "title": "Ulm-Type Dichotomy at the First Limit of the Difference Hierarchy",
-        "short_title": "Ulm-type dichotomy",
+        "short_title": "An Ulm-type dichotomy",
         "kind": "result",
         "status": "claimed",
         "cluster": "projective_hierarchies",
         "date": "2026-12-23",
-        "statement": "In $\\mathrm{ZF}+\\mathrm{DC}$ with analytic determinacy, for any equivalence relation $E$ given by a $\\boldsymbol{\\Delta}^1_2$ pullback of a nested first-entry relation $R=(B\\setminus\\bigcup_n A_n)\\cup\\bigcup_n[(A_n\\setminus\\bigcup_{k<n}A_k)\\cap D_n]$ ($A_n$ analytic, $D_n\\in\\mathcal{D}$, $B$ coanalytic), either $E$ admits a $\\boldsymbol{\\Delta}^1_3$, $\\aleph_0$-universally Baire classification by marked countable wellorders, or $\\mathbb{E}_0$ continuously embeds into $E$. Covers $\\omega\\text{-}\\boldsymbol{\\Pi}^1_1$, its dual, and $(\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_1$ unconditionally.",
-        "summary": "Assuming analytic determinacy, certain equivalence relations beyond the analytic and coanalytic ones satisfy a sharp alternative: either their classes can be classified by countable well-ordered invariants, in the spirit of Ulm's theorem, or $\\mathbb{E}_0$ embeds continuously.",
-        "axioms": "ZF+DC + Analytic Determinacy",
+        "statement": "In $\\mathrm{ZF}+\\mathrm{DC}$ with analytic determinacy, for any equivalence relation $E$ given by a $\\boldsymbol{\\Delta}^1_2$ pullback of a nested first-entry relation $R=(B\\setminus\\bigcup_n A_n)\\cup\\bigcup_n[(A_n\\setminus\\bigcup_{k<n}A_k)\\cap D_n]$ ($A_n$ analytic, $D_n\\in\\mathcal{D}$, $B$ coanalytic), either $E$ admits a $\\boldsymbol{\\Delta}^1_3$, $\\aleph_0$-universally Baire classification by marked countable wellorders, or $\\mathbb{E}_0$ continuously embeds into $E$. Covers $\\omega\\text{-}\\boldsymbol{\\Pi}^1_1$, its dual, and $(\\omega+1)\\text{-}\\boldsymbol{\\Pi}^1_1$ under the same determinacy hypothesis.",
+        "summary": "Under analytic determinacy a classification by countable well-ordered data is possible for certain relations defined using a first successful test. Otherwise eventual equality on binary sequences embeds continuously.",
+        "axioms": "ZF + DC + analytic determinacy",
         "horizon_tier": "frontier",
         "pos": [-56, 28],
         "proof_traits": [
@@ -5182,8 +5539,10 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Principal theorem",
             "manuscript_id": "ms_upper_row",
-            "techniques": ["tech_uniform_tree_ops"],
-            "verification": "ai_audited"
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 3,
@@ -5194,7 +5553,9 @@ window.ISLAND_DATA = {
           "method": "audited_revision_only",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Audited/reviewed manuscript revision located; independent verdict not recovered"],
+          "required_clarifications": [
+            "Audited/reviewed manuscript revision located; independent verdict not recovered"
+          ],
           "status": "V1",
           "verdict": "audited_revision_located"
         },
@@ -5202,7 +5563,7 @@ window.ISLAND_DATA = {
         "importance": 2,
         "human_check": {
           "state": "planned",
-          "note": "The author plans to check this proof next."
+          "note": "B. Miller plans to check this proof next."
         }
       },
       {
@@ -5216,15 +5577,19 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC + Analytic Determinacy",
         "horizon_tier": "frontier",
         "pos": [-63, 25],
-        "proof_traits": ["deep_machinery"],
+        "proof_traits": [
+          "deep_machinery"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Transfinite extension proposition",
             "manuscript_id": "ms_upper_row",
-            "techniques": ["tech_uniform_tree_ops"],
-            "verification": "ai_audited"
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 2,
@@ -5235,7 +5600,9 @@ window.ISLAND_DATA = {
           "method": "audited_revision_only",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Audited/reviewed manuscript revision located; independent verdict not recovered"],
+          "required_clarifications": [
+            "Audited/reviewed manuscript revision located; independent verdict not recovered"
+          ],
           "status": "V1",
           "verdict": "audited_revision_located"
         }
@@ -5251,15 +5618,19 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC + Analytic Determinacy",
         "horizon_tier": "frontier",
         "pos": [-50, 24],
-        "proof_traits": ["unifying"],
+        "proof_traits": [
+          "unifying"
+        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Mixed-section theorem",
             "manuscript_id": "ms_upper_row",
-            "techniques": ["tech_uniform_tree_ops"],
-            "verification": "ai_audited"
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 2,
@@ -5270,7 +5641,9 @@ window.ISLAND_DATA = {
           "method": "audited_revision_only",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Audited/reviewed manuscript revision located; independent verdict not recovered"],
+          "required_clarifications": [
+            "Audited/reviewed manuscript revision located; independent verdict not recovered"
+          ],
           "status": "V1",
           "verdict": "audited_revision_located"
         }
@@ -5286,7 +5659,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-68, 30],
-        "proof_traits": ["delicate"],
         "proofs": [
           {
             "audits": [],
@@ -5294,7 +5666,7 @@ window.ISLAND_DATA = {
             "location": "Counterexample propositions",
             "manuscript_id": "ms_upper_row",
             "techniques": [],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -5305,7 +5677,9 @@ window.ISLAND_DATA = {
           "method": "audited_revision_only",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Audited/reviewed manuscript revision located; independent verdict not recovered"],
+          "required_clarifications": [
+            "Audited/reviewed manuscript revision located; independent verdict not recovered"
+          ],
           "status": "V1",
           "verdict": "audited_revision_located"
         }
@@ -5321,15 +5695,16 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC + Analytic Determinacy",
         "horizon_tier": "frontier",
         "pos": [-44, 30],
-        "proof_traits": ["unifying"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Principal theorem",
             "manuscript_id": "ms_class_separation",
-            "techniques": ["tech_uniform_tree_ops"],
-            "verification": "ai_audited"
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -5340,7 +5715,9 @@ window.ISLAND_DATA = {
           "method": "audited_revision_only",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Audited/reviewed manuscript revision located; independent verdict not recovered"],
+          "required_clarifications": [
+            "Audited/reviewed manuscript revision located; independent verdict not recovered"
+          ],
           "status": "V1",
           "verdict": "audited_revision_located"
         }
@@ -5362,8 +5739,10 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Restricted-row theorem",
             "manuscript_id": "ms_class_separation",
-            "techniques": ["tech_uniform_tree_ops"],
-            "verification": "ai_audited"
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -5374,7 +5753,9 @@ window.ISLAND_DATA = {
           "method": "audited_revision_only",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Audited/reviewed manuscript revision located; independent verdict not recovered"],
+          "required_clarifications": [
+            "Audited/reviewed manuscript revision located; independent verdict not recovered"
+          ],
           "status": "V1",
           "verdict": "audited_revision_located"
         }
@@ -5390,7 +5771,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-44, 42],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
@@ -5398,7 +5778,7 @@ window.ISLAND_DATA = {
             "location": "Exact-growth proposition",
             "manuscript_id": "ms_class_separation",
             "techniques": [],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -5409,7 +5789,9 @@ window.ISLAND_DATA = {
           "method": "audited_revision_only",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Audited/reviewed manuscript revision located; independent verdict not recovered"],
+          "required_clarifications": [
+            "Audited/reviewed manuscript revision located; independent verdict not recovered"
+          ],
           "status": "V1",
           "verdict": "audited_revision_located"
         }
@@ -5425,14 +5807,17 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC + Analytic Determinacy",
         "horizon_tier": "frontier",
         "pos": [-62, 47],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Separate accepted-entry (even-index) rank control hypothesis"],
+            "drops_dependencies": [
+              "Separate accepted-entry (even-index) rank control hypothesis"
+            ],
             "location": "First theorem",
             "manuscript_id": "ms_sequential_ranks",
-            "techniques": ["tech_uniform_tree_ops"],
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -5460,10 +5845,6 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC",
         "horizon_tier": "frontier",
         "pos": [-69, 38],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -5501,7 +5882,6 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC + Analytic Determinacy",
         "horizon_tier": "frontier",
         "pos": [-68, 45],
-        "proof_traits": ["deep_machinery"],
         "proofs": [
           {
             "audits": [],
@@ -5539,7 +5919,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-52, 48],
-        "proof_traits": ["delicate"],
         "proofs": [
           {
             "audits": [],
@@ -5612,10 +5991,6 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC (+ AD for club)",
         "horizon_tier": "frontier",
         "pos": [-42, 24],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -5690,7 +6065,6 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC (+ AD)",
         "horizon_tier": "frontier",
         "pos": [-37, 36],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
@@ -5728,7 +6102,6 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC (+ AD)",
         "horizon_tier": "frontier",
         "pos": [-39, 43],
-        "proof_traits": ["deep_machinery"],
         "proofs": [
           {
             "audits": [],
@@ -5766,7 +6139,6 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC (+ AD)",
         "horizon_tier": "cliff",
         "pos": [-45, 49],
-        "proof_traits": ["delicate"],
         "proofs": [
           {
             "audits": [],
@@ -5849,12 +6221,12 @@ window.ISLAND_DATA = {
       },
       {
         "id": "fg_pr01_successor_forcing",
-        "title": "Forcing with the Ideal of Hyperfinite Restrictions",
+        "title": "Forcing alternatives for amenable successors",
         "kind": "result",
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-23",
-        "statement": "Provisional research node investigating whether forcing with the ideal of hyperfinite restrictions can rule out amenable immediate successors of $E_0$ (generic fiber construction, $\\sigma$-FAM-linkedness, preservation of hyper-$u$-amenability).",
+        "statement": "For an amenable Borel successor $E$, the Boolean algebra of Borel sets modulo hyperfinite restrictions and its invariant subalgebra are homogeneous. Either the full algebra is ccc, only the invariant one is ccc and the full forcing collapses $\\omega_1$, or there are $\\aleph_1$ disjoint invariant restrictions of full degree. No nonzero interval of the full algebra is $\\sigma$-FAM-linked. If $E$ fails hyper-$u$-amenability the forcing adds a dominating real.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-22, -16],
@@ -5862,7 +6234,7 @@ window.ISLAND_DATA = {
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Provisional manuscript-level node (audit assignment only)",
+            "location": "Main theorem and dominating-real corollary",
             "manuscript_id": "ms_successor_forcing",
             "techniques": [],
             "verification": "ai_unverified"
@@ -5870,25 +6242,29 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-successor-forcing-audit.txt"],
+          "audit_requested": [
+            "astra-successor-forcing-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Excludes invalid shortcuts: ccc => sigma-FAM-linkedness and atomless ccc => adds a real"],
+          "required_clarifications": [
+            "Excludes invalid shortcuts: ccc => sigma-FAM-linkedness and atomless ccc => adds a real"
+          ],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+          "verdict": "manuscript_available_no_completed_audit_identified"
         }
       },
       {
         "id": "fg_pr02_successor_quotients",
-        "title": "Hyperfinite Kernels and Successor Quotients",
+        "title": "When diffuse maps must have hyperfinite kernels",
         "kind": "result",
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-23",
-        "statement": "Provisional research node investigating whether a hypothetical amenable $E_0$-successor can be decomposed via diffuse homomorphisms to $E_0$ with hyperfinite kernels (point fibers vs. class preimages, intermediate forcing models, Frisch–Shinko–Vidnyánszky hardness).",
+        "statement": "Assume invariant Borel sets modulo hyperfinite restrictions form the two-element algebra. If forcing with the full quotient preserves $\\omega_1$ and successorhood, then every Borel homomorphism to a CBER with hyperfinite preimages of individual target classes has a hyperfinite kernel. For a hyperfinite target this implies hyperhyperfiniteness and lexicographic $\\mathbb Z\\times\\mathbb Z$ orderability.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-19, -18],
@@ -5896,7 +6272,7 @@ window.ISLAND_DATA = {
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Provisional manuscript-level node (audit assignment only)",
+            "location": "Main theorem and its absolute-kernel corollary",
             "manuscript_id": "ms_successor_quotients",
             "techniques": [],
             "verification": "ai_unverified"
@@ -5904,33 +6280,36 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-quotient-audit.txt"],
+          "audit_requested": [
+            "astra-quotient-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Existence of a suitable diffuse homomorphism to E_0 remains a research objective"],
+          "required_clarifications": [
+            "Existence of a suitable diffuse homomorphism to E_0 remains a research objective"
+          ],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+          "verdict": "manuscript_available_no_completed_audit_identified"
         }
       },
       {
         "id": "fg_pr04_product_treeings_agreement",
-        "title": "Product Treeings and Coloring Agreement",
+        "title": "Agreement of colorings between treeability and amenability",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "treeability_structurability",
         "date": "2026-12-23",
-        "statement": "Provisional research node investigating whether product treeings and agreement properties of Borel colorings (two-strip argument, Naryshkin–Vaccaro) yield new structural criteria for hyperfiniteness; central open question is whether amenability implies the agreement property.",
+        "statement": "If $E\\times E_0$ is treeable, there is a Borel coloring $c:E\\times2^\\mathbb N\\to\\mathbb N$ such that for any distinct $y\\mathrel{E_0}z$ the pairs $e$ with $c(e,y)=c(e,z)$ generate a smooth relation. This agreement condition implies amenability of $E$. Hyperfiniteness of $E$ suffices for the product to be treeable.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [8, -28],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Provisional manuscript-level node (audit assignment only)",
+            "location": "Main theorem, two-strip argument",
             "manuscript_id": "ms_product_agreement",
             "techniques": [],
             "verification": "ai_unverified"
@@ -5938,7 +6317,9 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["astra-agreement-audit.txt"],
+          "audit_requested": [
+            "astra-agreement-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
@@ -5946,51 +6327,61 @@ window.ISLAND_DATA = {
           "report": "",
           "required_clarifications": [],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
-        }
+          "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "pos": [42, -4]
       },
       {
         "id": "fg_pr08_cyclic_density_one",
-        "title": "Cyclic Density-One Subgroup Model",
-        "kind": "result",
+        "title": "Universal conjugacy models from cyclic orbits",
+        "kind": "universal_target",
         "status": "claimed",
         "cluster": "amenability_hyperfiniteness",
         "date": "2026-12-23",
-        "statement": "Provisional candidate-counterexample node developing a cyclic subgroup model contrasting the hyperfinite cofinite domain $D_0$ against the density-one domain (where failure of continuous, literally invariant, or relatively open choices does not yet defeat arbitrary Borel choices).",
+        "statement": "For $\\Gamma=\\mathbb F_\\infty * (\\mathop{\\ast}_{n\\ge1} C_{n!})$, restrict conjugacy of subgroups $H$ by requiring $\\{n:g\\in C_{n!}H\\}$ to have density one for each $g$. The result is amenable and universal for amenable CBERs under Borel embedding. Cofiniteness instead gives a universal hyperfinite relation. No $\\boldsymbol\\Sigma^0_3$ superset of the cofinite domain yields an amenable restriction. On the density-one domain, hyperfiniteness is equivalent to choosing an infinite set of indices Borelly, invariant modulo finite differences and almost contained in each of the sets for $g$.",
         "axioms": "ZFC",
-        "horizon_tier": "frontier",
+        "horizon_tier": "focal_portal",
         "pos": [-6, -7],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Provisional manuscript-level node (audit assignment only)",
+            "location": "Universality, hull and selection theorems",
             "manuscript_id": "ms_cyclic_tests",
-            "techniques": ["tech_mt02_cardinal_selection"],
+            "techniques": [
+              "tech_mt02_cardinal_selection"
+            ],
             "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["cyclic-tests-audit.txt"],
+          "audit_requested": [
+            "cyclic-tests-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Defeating arbitrary Borel choices respecting conjugation mod finite differences remains open"],
+          "required_clarifications": [
+            "Defeating arbitrary Borel choices respecting conjugation mod finite differences remains open"
+          ],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
-        }
+          "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "aliases": [
+          "Cyclic density-one subgroup model"
+        ]
       },
       {
         "id": "fg_pr09_cyclic_observations",
-        "title": "Restricted Cyclic-Observation Obstructions",
+        "title": "Separate observations of cyclic orbits lose information",
         "kind": "barrier",
         "status": "claimed",
         "cluster": "turing_boundedness",
         "date": "2026-12-23",
-        "statement": "Provisional method-barrier node targeting negative results for randomized eventual-difference procedures using restricted observations ($b_k = k + 2$), sparse pair reconstruction, and conditional random thinning—a barrier to restricted observation schemes rather than unrestricted Borel maps.",
+        "statement": "For the universal cyclic test $d$, observing each generator orbit separately, even with its full labels, cannot give a randomized escape or randomized eventual difference modulo $b_k$ when $b_k\\ge2$ and $\\sum_k1/b_k=\\infty$. The obstruction extends to the prescribed small batches. Sparse observations of pairs can reconstruct the subgroup. The argument leaves unrestricted randomized maps open.",
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [4, 21],
@@ -5998,33 +6389,39 @@ window.ISLAND_DATA = {
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Provisional manuscript-level node (audit assignment only)",
+            "location": "Main theorem, reconstruction and thinning",
             "manuscript_id": "ms_cyclic_observations",
-            "techniques": ["tech_mt02_cardinal_selection"],
+            "techniques": [
+              "tech_mt02_cardinal_selection"
+            ],
             "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["cyclic-observations-audit.txt"],
+          "audit_requested": [
+            "cyclic-observations-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Barrier to restricted observation schemes, not a counterexample to hyperfiniteness"],
+          "required_clarifications": [
+            "Barrier to restricted observation schemes, not a counterexample to hyperfiniteness"
+          ],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+          "verdict": "manuscript_available_no_completed_audit_identified"
         }
       },
       {
         "id": "fg_pr10_row_selection_j",
-        "title": "Row Selection and the Candidate Relation $J$",
+        "title": "Row selection distinguishes two hyperfiniteness tests",
         "kind": "result",
         "status": "claimed",
         "cluster": "amenability_hyperfiniteness",
         "date": "2026-12-23",
-        "statement": "Provisional candidate-counterexample & method-barrier node on deterministic row selection from finite partition alphabets, obstructing synchronization via common finite quotients and introducing the concrete candidate relation $J$ (Sec. 11) whose hyperfiniteness is open.",
+        "statement": "For a free Borel action of a countably infinite group, take the diagonal action on points and arrays of partitions with row-$n$ classes of size at most $n$, capturing each pair on a density-one set of rows. Its relation $T$ is amenable. Hyperfiniteness of $T$ is equivalent to Borel choices of a row from each dyadic block eventually agreeing along orbits and capturing each prescribed group element with the identity. Requiring eventual insensitivity to erasing a fixed finite interval, uniformly in the array for each point, tests hyperfiniteness of the original action.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [19, -29],
@@ -6032,33 +6429,39 @@ window.ISLAND_DATA = {
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Provisional manuscript-level node (audit assignment only)",
+            "location": "Main theorem and §11",
             "manuscript_id": "ms_row_selection",
-            "techniques": ["tech_mt02_cardinal_selection"],
+            "techniques": [
+              "tech_mt02_cardinal_selection"
+            ],
             "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["row-selection-audit.txt"],
+          "audit_requested": [
+            "row-selection-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Hyperfiniteness of relation J (Sec. 11) is explicitly open"],
+          "required_clarifications": [
+            "Hyperfiniteness of relation J (Sec. 11) is explicitly open"
+          ],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+          "verdict": "manuscript_available_no_completed_audit_identified"
         }
       },
       {
         "id": "fg_pr11_tail_translations",
-        "title": "Sharp Eventual-Translation Thresholds",
+        "title": "A sharp summability threshold for eventual translations",
         "kind": "result",
         "status": "claimed",
         "cluster": "amenability_hyperfiniteness",
         "date": "2026-12-23",
-        "statement": "Provisional research node on positive hyperfiniteness results for eventual translation relations and sharp logarithmic/iterated-logarithmic thresholds uniform over finite quotient sequences, leaving open whether fixed quotient sequences outside the summability regime are hyperfinite.",
+        "statement": "Let $R_n\\to\\infty$ be positive integers, $0\\le w_n\\le1$, and use finite quotients of $\\mathbb F_2$ injective on the word ball of radius $10R_n$. Allow a fixed blank symbol of infinite length. On sequences with $\\sum_{|x_n|\\le R_n+c}w_n=\\infty$ for some $c$, equivalence by a common eventual right translation is hyperfinite for every such quotient sequence iff $\\sum_n w_ne^{-\\epsilon R_n}<\\infty$ for every $\\epsilon>0$. Failure permits a nonamenable choice of quotients.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [10, -4],
@@ -6066,15 +6469,19 @@ window.ISLAND_DATA = {
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Provisional manuscript-level node (audit assignment only)",
+            "location": "Sharp threshold theorem",
             "manuscript_id": "ms_tail_translations",
-            "techniques": ["tech_mt02_cardinal_selection"],
+            "techniques": [
+              "tech_mt02_cardinal_selection"
+            ],
             "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
         "verification_record": {
-          "audit_requested": ["tail-translations-audit.txt"],
+          "audit_requested": [
+            "tail-translations-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
@@ -6082,17 +6489,17 @@ window.ISLAND_DATA = {
           "report": "",
           "required_clarifications": [],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+          "verdict": "manuscript_available_no_completed_audit_identified"
         }
       },
       {
         "id": "fg_pr12_cardinal_algebras",
-        "title": "Cardinal Algebras and the Algebraic Structure of Successor Degrees",
+        "title": "Successor multiplicities and the measure-hyperfinite ideal",
         "kind": "result",
         "status": "claimed",
         "cluster": "e0_successors",
-        "date": "2026-12-23",
-        "statement": "Provisional research node deriving algebraic degree-structure consequences from immediate $E_0$-successors and projectively separable relations: cardinal-algebra quotients by measure-hyperfinite degrees, successor atoms and successor-free ideals, disjoint-sum multiplicity profiles, product factorization/cancellation, and embeddability.",
+        "date": "2026-12-15",
+        "statement": "For the finite-cover family $F_p$, let $G_f$ be the sum of $E_0$ and $f(p)$ copies of $F_p$ for each branch and cost parameter $p$, with $f$ Borel into $\\mathbb N\\cup\\{\\infty\\}$. Then $G_f\\le_B G_g$ iff $G_f\\le_m G_g$ iff $f\\le g$ pointwise. Separately, the order modulo the measure-hyperfinite ideal is given by $R\\le_B S\\oplus H$ for some measure-hyperfinite $H$. The successor-free part of that quotient is nontrivial and atomless.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-35, 4],
@@ -6100,23 +6507,27 @@ window.ISLAND_DATA = {
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Provisional manuscript-level node (audit assignment only)",
+            "location": "Quotient and multiplicity propositions",
             "manuscript_id": "ms_dual_addendum",
             "techniques": [],
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1,
+        "strength_tier": 2,
         "verification_record": {
-          "audit_requested": ["dual-addendum-audit.txt"],
+          "audit_requested": [
+            "dual-addendum-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Quotient order in a cardinal algebra must not be silently identified with measure reducibility"],
+          "required_clarifications": [
+            "Quotient order in a cardinal algebra must not be silently identified with measure reducibility"
+          ],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+          "verdict": "manuscript_available_no_completed_audit_identified"
         }
       },
       {
@@ -6130,7 +6541,9 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-2, -12],
-        "proof_traits": ["probabilistic"],
+        "proof_traits": [
+          "probabilistic"
+        ],
         "proofs": [
           {
             "audits": [
@@ -6142,14 +6555,18 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorem 4 (Sec. 5)",
             "manuscript_id": "ms_bounded_width",
-            "techniques": ["tech_escaping_mergers"],
+            "techniques": [
+              "tech_escaping_mergers"
+            ],
             "verification": "ai_audited"
           }
         ],
         "strength_tier": 1,
         "verification_record": {
           "audit_requested": [],
-          "dependency_caveats": ["Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"],
+          "dependency_caveats": [
+            "Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"
+          ],
           "machine_verified": false,
           "method": "independent_ai_referee",
           "outstanding_mathematical_gaps": [],
@@ -6173,22 +6590,27 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-40, -6],
-        "proof_traits": ["probabilistic"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorems 3, 9 (Sec. 3 & App. A)",
             "manuscript_id": "ms_gl26",
-            "techniques": ["tech_admissible_entropy"],
+            "techniques": [
+              "tech_admissible_entropy"
+            ],
             "verification": "human_checked"
           },
           {
             "audits": [],
-            "drops_dependencies": ["Trace method (single successor)"],
+            "drops_dependencies": [
+              "Trace method (single successor)"
+            ],
             "location": "Sec. 2 & Appendix A",
             "manuscript_id": "ms_successors",
-            "techniques": ["tech_admissible_entropy"],
+            "techniques": [
+              "tech_admissible_entropy"
+            ],
             "verification": "ai_audited"
           }
         ],
@@ -6205,17 +6627,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [8, 12],
-        "proof_traits": [
-          "beautiful",
-          "deep_machinery"
-        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Theorem 1",
             "manuscript_id": "ms_splitting_degrees",
-            "techniques": ["tech_thompson_disjoint"],
+            "techniques": [
+              "tech_thompson_disjoint"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -6314,7 +6734,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [15, 19],
-        "proof_traits": ["probabilistic"],
         "proofs": [
           {
             "audits": [],
@@ -6349,10 +6768,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [18, 22],
-        "proof_traits": [
-          "delicate",
-          "surprising"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -6371,7 +6786,9 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["The invariant set B depends on the prescribed countable lists of tests; does not assert E|_B is Borel bounded"],
+          "required_clarifications": [
+            "The invariant set B depends on the prescribed countable lists of tests; does not assert E|_B is Borel bounded"
+          ],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
         }
@@ -6443,7 +6860,9 @@ window.ISLAND_DATA = {
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Applies to the distinguished subspace W, not to all of E or X_infty"],
+          "required_clarifications": [
+            "Applies to the distinguished subspace W, not to all of E or X_infty"
+          ],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
         }
@@ -6459,17 +6878,15 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [8, 19],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
             "location": "Finite Baire-class characterization",
             "manuscript_id": "ms_proper_subtrees",
-            "techniques": ["tech_mt02_cardinal_selection"],
+            "techniques": [
+              "tech_mt02_cardinal_selection"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -6497,7 +6914,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [4, 18],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
@@ -6524,14 +6940,14 @@ window.ISLAND_DATA = {
       {
         "id": "fg_sigma12_g0_dichotomy",
         "title": "The $\\boldsymbol{\\Sigma}^1_2$ $G_0$ Dichotomy",
-        "short_title": "G₀ dichotomies in the projective hierarchy",
+        "short_title": "Projective graph coloring",
         "kind": "result",
         "status": "proved",
         "cluster": "projective_hierarchies",
         "date": "2026-12-15",
-        "statement": "Higher-projective analogue of the classical $G_0$ dichotomy for $\\boldsymbol{\\Sigma}^1_2$ relations, replacing countable Borel colorings by prewellordering colorings of length at most $\\omega_1$, with controlled descriptive complexity and $\\boldsymbol{\\Delta}^1_3$ comparison under AD via a uniform tree-operator framework.",
-        "summary": "The classical $G_0$ dichotomy says that an analytic graph either has a countable Borel coloring or receives a continuous homomorphism from one canonical graph, $\\mathbb{G}_0$. Analogues hold throughout the projective hierarchy, with colorings by ordinals. What is new is that each level needs at most local determinacy assumptions. That such results follow from the full axiom of determinacy was already well known. The newest proofs use only determinacy, through games, and no inner model theory.",
-        "axioms": "ZFC (+ AD comparison)",
+        "statement": "In ZF + DC, every $\\boldsymbol\\Sigma^1_2$ digraph on an analytic metric space receives a continuous homomorphism from $\\mathbb G_0$ or has a prewellordering coloring of length at most $\\omega_1$ with comparison in $\\Delta(\\Sigma^{\\clubsuit}(\\boldsymbol\\Pi^1_1))$. Under analytic determinacy every such comparison belongs to $\\Delta(\\text{⅁}(D_{\\omega+1}(\\boldsymbol\\Pi^1_1)))$, hence is $\\boldsymbol\\Delta^1_3$ and $\\aleph_0$-universally Baire. The alternatives are then exclusive.",
+        "summary": "The classical graph coloring dichotomy has analogues throughout the projective hierarchy. Ordinal colors replace natural numbers, and games on integers control how complicated the comparison of colors can be. At even levels the assumptions for producing a coloring and for excluding the other alternative differ.",
+        "axioms": "ZF + DC, with analytic determinacy for the comparison bound and exclusivity",
         "horizon_tier": "frontier",
         "pos": [-56, 36],
         "proof_traits": [
@@ -6542,23 +6958,44 @@ window.ISLAND_DATA = {
           {
             "audits": [
               {
-                "auditor": "Author; ChatGPT; Gemini",
-                "verdict": "Checked by the author, who wrote and revised the paper jointly with ChatGPT. Also audited repeatedly by ChatGPT and Gemini."
+                "auditor": "B. Miller, ChatGPT and Gemini",
+                "verdict": "Checked by B. Miller, who wrote and revised the paper jointly with ChatGPT. Also audited repeatedly by ChatGPT and Gemini."
               }
             ],
             "drops_dependencies": [],
-            "location": "Main Dichotomy & Uniform Tree-Operator Framework",
+            "location": "Earlier version checked by B. Miller, main dichotomy and tree operators",
             "manuscript_id": "ms_sigma12_g0",
             "techniques": [
               "tech_mt01_tree_calculus",
               "tech_uniform_tree_ops"
             ],
             "verification": "human_checked"
+          },
+          {
+            "manuscript_id": "ms_sigma_new",
+            "location": "Theorem 2, December 26 revision",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_revision",
+                "verdict": "The December 26 report found no unresolved gap in the four main theorems."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 3,
         "headline": "g0",
-        "importance": 2
+        "importance": 2,
+        "aliases": [
+          "Sigma12gzero",
+          "Sigma 1 2",
+          "G0",
+          "Club coloring"
+        ]
       },
       {
         "id": "fg_smooth_mixing_bases",
@@ -6567,11 +7004,10 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-24",
-        "statement": "Non-measure-hyperfiniteness is characterized by a smooth-to-1 homomorphism from a free continuous mixing pmp $\\mathbb{F}_2$-action on Cantor space; any quasi-invariant probability $\\mu$ can be prescribed as the pushforward iff the target is $\\mu$-nowhere hyperfinite (with mixing source for ergodic $\\mu$).",
+        "statement": "Nonamenability is characterized by smooth-to-one homomorphisms from free continuous mixing probability-preserving $\\mathbb F_2$ actions on Cantor space. Separately, a quasi-invariant probability $\\mu$ can be prescribed as the pushforward precisely for a $\\mu$-nowhere hyperfinite target, with mixing available for ergodic $\\mu$. Prescribing the marginal does not assert continuity of that same map.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-22, 1],
-        "proof_traits": ["unifying"],
         "proofs": [
           {
             "audits": [
@@ -6583,7 +7019,9 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Main Theorems (R14-R15)",
             "manuscript_id": "ms_smooth_bases",
-            "techniques": ["tech_mt05_controlled_realizations"],
+            "techniques": [
+              "tech_mt05_controlled_realizations"
+            ],
             "verification": "ai_audited"
           }
         ],
@@ -6615,11 +7053,12 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-26, -10],
-        "proof_traits": ["unifying"],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Ambient topology for lossless => Borel successor"],
+            "drops_dependencies": [
+              "Ambient topology for lossless => Borel successor"
+            ],
             "location": "Theorems 4, 5, 6 (Sec. 2-4)",
             "manuscript_id": "ms_g26_bmr",
             "techniques": [
@@ -6642,10 +7081,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-29, -2],
-        "proof_traits": [
-          "beautiful",
-          "surprising"
-        ],
         "proofs": [
           {
             "audits": [],
@@ -6656,7 +7091,7 @@ window.ISLAND_DATA = {
               "tech_admissible_entropy",
               "tech_mt08_elementary_cost_replacement"
             ],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -6667,7 +7102,9 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "finite-covers-review.tex",
-          "required_clarifications": ["New strengthening proved inside referee review; not yet independently re-audited"],
+          "required_clarifications": [
+            "New strengthening proved inside referee review; not yet independently re-audited"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
         }
@@ -6683,18 +7120,19 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-35, -1],
-        "proof_traits": ["playful"],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Variational allocation (replaced by finite max-flow & compactness)"],
+            "drops_dependencies": [
+              "Variational allocation (replaced by finite max-flow & compactness)"
+            ],
             "location": "Proof simplifications & twisted-energy example",
             "manuscript_id": "ms_finite_covers_review",
             "techniques": [
               "tech_admissible_entropy",
               "tech_mt08_elementary_cost_replacement"
             ],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -6705,7 +7143,9 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "finite-covers-review.tex",
-          "required_clarifications": ["New simplifications proved inside referee review"],
+          "required_clarifications": [
+            "New simplifications proved inside referee review"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
         }
@@ -6721,7 +7161,9 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-42, 10],
-        "proof_traits": ["deep_machinery"],
+        "proof_traits": [
+          "deep_machinery"
+        ],
         "proofs": [
           {
             "audits": [],
@@ -6732,7 +7174,7 @@ window.ISLAND_DATA = {
               "tech_mt09_mixed_spectral_machinery",
               "tech_twisted_spectral"
             ],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -6743,7 +7185,9 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "successor-basis-audit.tex",
-          "required_clarifications": ["Substantive proof step supplied inside referee audit; not yet independently re-audited"],
+          "required_clarifications": [
+            "Substantive proof step supplied inside referee audit; not yet independently re-audited"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
         }
@@ -6759,11 +7203,12 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-43, 12],
-        "proof_traits": ["deep_machinery"],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Grebik-Lutz lossless-expansion theorem (not needed for successor-basis construction)"],
+            "drops_dependencies": [
+              "Grebik-Lutz lossless-expansion theorem (not needed for successor-basis construction)"
+            ],
             "location": "Abelian homology-cover spectral propagation",
             "manuscript_id": "ms_successor_basis_audit",
             "techniques": [
@@ -6771,7 +7216,7 @@ window.ISLAND_DATA = {
               "tech_mt09_mixed_spectral_machinery",
               "tech_twisted_spectral"
             ],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -6782,7 +7227,9 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "successor-basis-audit.tex",
-          "required_clarifications": ["Substantive proof step supplied inside referee audit; not yet independently re-audited"],
+          "required_clarifications": [
+            "Substantive proof step supplied inside referee audit; not yet independently re-audited"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
         }
@@ -6798,18 +7245,18 @@ window.ISLAND_DATA = {
         "axioms": "ZF+DC",
         "horizon_tier": "frontier",
         "pos": [-25, -7],
-        "proof_traits": [
-          "beautiful",
-          "unifying"
-        ],
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Discrete finite expansion towers & zero-dimensionality"],
+            "drops_dependencies": [
+              "Discrete finite expansion towers & zero-dimensionality"
+            ],
             "location": "Shortened dynamical small-set expansion proof",
             "manuscript_id": "ms_successor_audit",
-            "techniques": ["tech_fractional_orient"],
-            "verification": "ai_audited"
+            "techniques": [
+              "tech_fractional_orient"
+            ],
+            "verification": "ai_unverified"
           }
         ],
         "strength_tier": 1,
@@ -6820,7 +7267,9 @@ window.ISLAND_DATA = {
           "method": "author_or_audit_extension",
           "outstanding_mathematical_gaps": [],
           "report": "successor-audit.tex",
-          "required_clarifications": ["Generalization proved inside referee report; no subsequent independent audit identified"],
+          "required_clarifications": [
+            "Generalization proved inside referee report; no subsequent independent audit identified"
+          ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
         }
@@ -6836,7 +7285,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-20, -4],
-        "proof_traits": ["deep_machinery"],
         "proofs": [
           {
             "audits": [],
@@ -6859,7 +7307,7 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "turing_boundedness",
         "date": "2026-12-20",
-        "statement": "Constructs continuum-many free continuous $\\mathbb{F}_2$-actions on Cantor space failing Borel boundedness and pairwise incomparable under countable-to-1 Borel homomorphisms (via Bourgain-Varju + Ioana rigidity); any non-Borel-bounded Borel $E_0$-successor needs uncountably many disjoint self-bireducible restrictions.",
+        "statement": "There are continuum many free continuous Cantor actions of $\\mathbb F_2$ whose orbit relations fail Borel boundedness. Every Borel homomorphism between distinct members has a point fiber on which the source is nonamenable. Thus even homomorphisms with amenable fibers cannot compare them. A non-Borel-bounded Borel successor failing hyperfiniteness for some probability has uncountably many disjoint invariant restrictions of its full degree.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [12, 13],
@@ -6867,23 +7315,29 @@ window.ISLAND_DATA = {
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Email synopsis (treeable-nonbounded.pdf)",
+            "location": "Main theorem and successor corollary",
             "manuscript_id": "ms_treeable_nbb",
-            "techniques": ["tech_random_cohen_forcing"],
-            "verification": "email_claim"
+            "techniques": [
+              "tech_random_cohen_forcing"
+            ],
+            "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1,
+        "strength_tier": 2,
         "verification_record": {
-          "audit_requested": ["treeable-nonbounded-audit.txt"],
+          "audit_requested": [
+            "treeable-nonbounded-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Takes non-Borel-boundedness of Turing equivalence as an input (requires separate verification)"],
+          "required_clarifications": [
+            "Takes non-Borel-boundedness of Turing equivalence as an input (requires separate verification)"
+          ],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+          "verdict": "manuscript_available_no_completed_audit_identified"
         }
       },
       {
@@ -6904,10 +7358,14 @@ window.ISLAND_DATA = {
         "proofs": [
           {
             "audits": [],
-            "drops_dependencies": ["Martin's Conjecture"],
+            "drops_dependencies": [
+              "Martin's Conjecture"
+            ],
             "location": "Main Theorem & p. 7 (CBER Ch. 5, p. 118)",
             "manuscript_id": "ms_turing_nbb",
-            "techniques": ["tech_random_cohen_forcing"],
+            "techniques": [
+              "tech_random_cohen_forcing"
+            ],
             "verification": "ai_unverified"
           }
         ],
@@ -6924,10 +7382,6 @@ window.ISLAND_DATA = {
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-14, 7],
-        "proof_traits": [
-          "delicate",
-          "surprising"
-        ],
         "proofs": [
           {
             "audits": [
@@ -6958,33 +7412,40 @@ window.ISLAND_DATA = {
       },
       {
         "id": "fg_von_neumann_cber",
-        "title": "von Neumann Conjecture for CBERs (Classwise Injective vs. Countable-to-1)",
-        "short_title": "von Neumann dichotomy",
+        "title": "The von Neumann dichotomy for countable Borel equivalence relations",
+        "short_title": "The von Neumann dichotomy",
         "kind": "result",
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-17",
-        "statement": "Every nonamenable CBER admits a continuous classwise injective (locally finite-to-1) homomorphism from a free pmp $\\mathbb{F}_2$ action, but Thompson's group $F \\curvearrowright 2^D$ admits no countable-to-1 Borel homomorphism from any positive restriction of a free pmp $\\mathbb{F}_2$ action.",
-        "summary": "Every countable Borel equivalence relation is either amenable or contains the trace of a free group: it receives a continuous homomorphism, injective on each class, from the orbit relation of a free measure-preserving action of the free group on two generators. In general this map cannot be made countable-to-one. There is also a relative version, for one relation inside another.",
+        "statement": "For a CBER $E$ on a Polish space exactly one alternative holds. Either $E$ is amenable, or there is a continuous homomorphism to $E$, injective on each orbit, from a free continuous $\\mathbb F_2$ action on Cantor space preserving an ergodic Borel probability measure of full support. The countable-to-one strengthening fails in general.",
+        "summary": "A countable Borel equivalence relation is amenable or receives a continuous map from a free, probability-preserving action of the free group on two generators. The map sends related points to related points and is injective on each orbit. Requiring countable fibers would lose examples.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-24, 4],
-        "proof_traits": ["unifying"],
+        "proof_traits": [
+          "unifying"
+        ],
         "proofs": [
+          {
+            "manuscript_id": "ms_vn_one",
+            "location": "Main theorem",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_mt07_direct_von_neumann"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          },
           {
             "audits": [],
             "drops_dependencies": [
-              "Fujiwara & Jiang-Wu (replaced by direct overlap-operator inequality ||K_p|| <= sqrt(||lambda(p)||))",
-              "Measured von Neumann theorem (direct diagonal averaging, weighted affinity & walk counting)",
-              "Operator-algebra representation theory of Jiang-Wu"
+              "Measured von Neumann theorem (direct diagonal averaging, weighted affinity & walk counting)"
             ],
-            "location": "Parts I & II, Thms 1 & 1.1 (CBER Ch. 8, p. 226)",
+            "location": "Part I, original proof of the dichotomy (recorded with the two-part manuscript)",
             "manuscript_id": "ms_vonneumann",
             "techniques": [
-              "tech_mt03_fixed_factor_amplification",
-              "tech_mt04_overlap_operator",
-              "tech_mt07_direct_von_neumann",
-              "tech_thompson_disjoint"
+              "tech_mt07_direct_von_neumann"
             ],
             "verification": "ai_audited"
           }
@@ -6994,21 +7455,22 @@ window.ISLAND_DATA = {
         "importance": 2,
         "human_check": {
           "state": "in_progress",
-          "note": "The author is checking this proof now."
+          "note": "B. Miller is checking this proof now."
         }
       },
       {
         "id": "fg_width_and_unions",
-        "title": "Bounded-Width Strata ($W_M$), Width-2 Unions & Polynomial Covers",
+        "title": "Strong width two for unions and amenable treeings",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-16",
-        "statement": "Every amenable treeable CBER and every increasing union of hyperfinite CBERs has strong width at most 2 ($W_2$); throughout the increasing-union closure of finite-width relations, hyperfiniteness $\\iff$ Borel non-domination; width $M$ yields polynomial arbitrary Cartesian-power covers $N_k(P) = O(k^2)$.",
+        "statement": "Write $W_M$ for eventual capture of each related pair by one of $M$ finite Borel subrelations at each stage, and $S_M$ for the same requirement on every finite subset of a class. Increasing unions of hyperfinite relations and amenable treeable relations belong to $S_2\\subseteq W_2$. Within the increasing-union closure of finite width, hyperfiniteness is equivalent to Borel non-domination. Width $M$ also gives Cartesian-power covers of polynomial size $O(k^2)$ in the exponent $k$.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [4, -14],
-        "proof_traits": ["unifying"],
+        "proof_traits": [
+          "unifying"
+        ],
         "proofs": [
           {
             "audits": [
@@ -7030,7 +7492,9 @@ window.ISLAND_DATA = {
         "strength_tier": 2,
         "verification_record": {
           "audit_requested": [],
-          "dependency_caveats": ["Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"],
+          "dependency_caveats": [
+            "Applies to supplied PDFs rather than LaTeX sources; external attribution clarifications requested"
+          ],
           "machine_verified": false,
           "method": "independent_ai_referee",
           "outstanding_mathematical_gaps": [],
@@ -7041,39 +7505,39 @@ window.ISLAND_DATA = {
           ],
           "status": "V3",
           "verdict": "correct_subject_to_explicit_conventions"
-        }
+        },
+        "pos": [34, -32]
       },
       {
         "id": "fg_width_bilinear_audit",
-        "title": "Audit + Bilinear Width Bounds & Stabilizer-Core $A \\Leftrightarrow S$",
+        "title": "Bilinear bounds and the stabilizer-core criterion",
         "kind": "result",
         "status": "claimed",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-17",
-        "statement": "Independently certifies FA & BW, sharpens $W_M \\subseteq S_{2^{M-1}}$ and $L_M \\subseteq S_{\\binom{2M}{M}/2}$ via exterior/tensor bilinear forms, gives ordered-cover criteria for $(U)/(S)$, and proves $A \\Leftrightarrow R \\Leftrightarrow U \\Leftrightarrow S$ for continuous actions on $\\sigma$-compact Polish spaces with amenable stabilizer-core quotients.",
+        "statement": "The report derives $W_M \\subseteq S_{2^{M-1}}$ and $L_M \\subseteq S_{\\binom{2M}{M}/2}$ via exterior/tensor bilinear forms, gives ordered-cover criteria for $(U)/(S)$, and proves $A \\Leftrightarrow R \\Leftrightarrow U \\Leftrightarrow S$ for continuous actions on $\\sigma$-compact Polish spaces with amenable stabilizer-core quotients.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
-        "pos": [10, -18],
-        "proof_traits": ["beautiful"],
         "proofs": [
           {
             "audits": [],
             "drops_dependencies": [],
-            "location": "Theorems 2, 4, 6; Prop. 1, 3",
+            "location": "Additional results in the report, Theorems 2, 4, 6 and Propositions 1, 3",
             "manuscript_id": "ms_fa_audit",
             "techniques": [
               "tech_diagonal_averaging",
               "tech_hellinger_tensor",
               "tech_mt11_bilinear_width_conversion"
             ],
-            "verification": "ai_audited"
+            "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [27, -23]
       },
       {
         "id": "open_adq01_quantifier_interchange",
-        "title": "Open Problem: Interchange Exhaustion & Tolerance Quantifiers?",
+        "title": "Interchange Exhaustion & Tolerance Quantifiers?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7087,7 +7551,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_adq02_compact_intrinsic",
-        "title": "Open Problem: Compact Witnesses for Intrinsic Positive Defects?",
+        "title": "Compact Witnesses for Intrinsic Positive Defects?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7101,7 +7565,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_adq03_uniform_shrinking",
-        "title": "Open Problem: Shrinking Intrinsic Defects with Uniformly Bounded Edge Lengths?",
+        "title": "Shrinking Intrinsic Defects with Uniformly Bounded Edge Lengths?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7115,7 +7579,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_adq04_closure_amenability",
-        "title": "Open Problem: Characterize Amenability via Union & Homomorphism Closures?",
+        "title": "Characterize Amenability via Union & Homomorphism Closures?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7129,21 +7593,21 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_adq05_width_defect",
-        "title": "Open Problem: Quantitative Defect Characterization of Bounded Width?",
+        "title": "Quantitative Defect Characterization of Bounded Width?",
         "kind": "open_boundary",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-24",
         "statement": "Does bounded width ($W_M$) admit a quantitative characterization in terms of uniform or intrinsic kernel defects?",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
-        "pos": [0, -21],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [27, -35]
       },
       {
         "id": "open_adq06_derandomize_partitions",
-        "title": "Open Problem: Derandomize Partitions to Well-Founded Trees?",
+        "title": "Derandomize Partitions to Well-Founded Trees?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7157,7 +7621,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_adq07_wellfounded_to_finite_height",
-        "title": "Open Problem: Replace Well-Founded Separation Trees by Finite-Height Trees?",
+        "title": "Replace Well-Founded Separation Trees by Finite-Height Trees?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7171,7 +7635,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_adq08_det_poly_covers",
-        "title": "Open Problem: Deterministic Polynomial Cartesian-Power Covers for Amenable CBERs?",
+        "title": "Deterministic Polynomial Cartesian-Power Covers for Amenable CBERs?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7185,63 +7649,63 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_adq09_cocycle_preserves_width",
-        "title": "Open Problem: Do Integer-Cocycle Extensions Preserve Finite Width?",
+        "title": "Do Integer-Cocycle Extensions Preserve Finite Width?",
         "kind": "open_boundary",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-24",
         "statement": "Do integer-cocycle extensions with finite-width kernel always preserve finite width?",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
-        "pos": [25, -16],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [19, -36]
       },
       {
         "id": "open_adq10_hhf_z_star_z",
-        "title": "Open Problem: Hyperfiniteness of $\\mathsf{HHF}$ $\\mathbb{Z}*\\mathbb{Z}$-Orderable Relations?",
+        "title": "Hyperfiniteness of $\\mathsf{HHF}$ $\\mathbb{Z}*\\mathbb{Z}$-Orderable Relations?",
         "kind": "open_boundary",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-24",
         "statement": "Is every hyperhyperfinite ($\\mathsf{HHF}$) $\\mathbb{Z}*\\mathbb{Z}$-orderable CBER (equivalently, every $\\mathsf{HHF}$ relation with a hyperfinite integer-cocycle kernel) hyperfinite?",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
-        "pos": [28, -20],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "pos": [43, -36]
       },
       {
         "id": "open_adq11_cyclic_vs_strong_width",
-        "title": "Open Problem: Cyclic Approximation Bounds vs. Strong Width?",
+        "title": "Cyclic Approximation Bounds vs. Strong Width?",
         "kind": "open_boundary",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-24",
         "statement": "What is the precise quantitative relationship between cyclic coboundary approximation bounds $w_q(d)$ and strong width?",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
-        "pos": [20, -12],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [33, -36]
       },
       {
         "id": "open_amen_finite_width",
-        "title": "Open Problem: Amenable $\\Rightarrow$ Finite Width & Closure of $W_2$?",
+        "title": "Does amenability imply finite width?",
         "kind": "open_boundary",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-16",
-        "statement": "Does every Borel amenable CBER have finite width (or lie in $\\sigma\\mathcal{W}$)? Is $W_2$ closed under countable increasing unions?",
+        "statement": "Does every amenable CBER have finite width? More weakly, must it be an increasing union of finite-width relations? The width bounds on the individual terms may be unbounded. Independently, are the pair-width class $W_2$ or the strong-width class $S_2$ closed under increasing unions?",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
-        "pos": [0, -16],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "pos": [30, -49]
       },
       {
         "id": "open_bb_amen_hf",
-        "title": "Open Problem: Borel Bounded + Amenable $\\Rightarrow$ Hyperfinite?",
+        "title": "Borel Bounded + Amenable $\\Rightarrow$ Hyperfinite?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7255,12 +7719,12 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_ctbl_nbb_basis",
-        "title": "Open Problem: Countable-to-1 Basis for Non-Borel-Bounded Nonamenable CBERs?",
+        "title": "Countable-to-one free-group witnesses beyond boundedness?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "turing_boundedness",
         "date": "2026-12-24",
-        "statement": "Is there a countable-to-1 basis for non-Borel-bounded nonamenable CBERs?",
+        "statement": "Does every nonamenable CBER failing Borel boundedness admit a countable-to-one Borel homomorphism from the orbit relation of some free probability-preserving $\\mathbb F_2$ action? The boundedness of the binary Thompson example is a separate question.",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
         "pos": [14, 15],
@@ -7269,49 +7733,49 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_cuq01_parity_coboundary",
-        "title": "Open Problem: Is $\\beta \\bmod 2$ Always an Eventual Coboundary?",
+        "title": "Can one always solve the parity equation?",
         "kind": "open_boundary",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
-        "statement": "For every commuting countable-to-1 pair $(S, A)$, is the shift cocycle $\\beta \\bmod 2$ always an eventual coboundary? (A negative answer refutes the Increasing Union Problem.)",
+        "statement": "For commuting countable-to-one Borel self-maps $S,A$ with $S$ aperiodic, must the shift cocycle of $E_0(E_S,A)$ modulo two be an eventual coboundary? Failure would refute the increasing union conjecture. Success for this one modulus does not supply unbounded moduli.",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
-        "pos": [23, -22],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [55, -32]
       },
       {
         "id": "open_cuq02_c1_equals_c2",
-        "title": "Open Problem: Does $C_1 = C_2$ & Pushing Up Counterexamples?",
+        "title": "Does $C_1 = C_2$ & Pushing Up Counterexamples?",
         "kind": "open_boundary",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
         "statement": "Does $C_1 = C_2$ (every increasing union of hhf relations is hhf), and can a counterexample to the union conjecture be pushed up one stage?",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
-        "pos": [12, -28],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [33, -60]
       },
       {
         "id": "open_cuq03_hhf_h2_vanishing",
-        "title": "Open Problem: Does $H^2(E, A) = 0$ for Every hhf Relation?",
+        "title": "Does $H^2(E, A) = 0$ for Every hhf Relation?",
         "kind": "open_boundary",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-25",
         "statement": "Does $H^2(E, A) = 0$ hold for every hyperhyperfinite CBER $E$ and Borel abelian group $A$? (A nonzero $H^2$ would refute both the union conjecture and treeability of $E$.)",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
-        "pos": [19, -34],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "pos": [49, -22]
       },
       {
         "id": "open_explicit_2lift",
-        "title": "Open Problem: Explicit 2-Lift Lossless Expander?",
+        "title": "Explicit 2-Lift Lossless Expander?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "e0_successors",
@@ -7325,7 +7789,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_grigorchuk_gh",
-        "title": "Open Problem: Generic Hyperfiniteness for Grigorchuk & Exact Groups?",
+        "title": "Generic Hyperfiniteness for Grigorchuk & Exact Groups?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7339,7 +7803,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_hfq01_amenable_satisfies_p",
-        "title": "Open Problem: Does Every Amenable CBER Satisfy $P$?",
+        "title": "Does Every Amenable CBER Satisfy $P$?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7353,7 +7817,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_hfq02_amenable_treeable_q",
-        "title": "Open Problem: Does Every Amenable Treeable CBER Satisfy $Q$?",
+        "title": "Does Every Amenable Treeable CBER Satisfy $Q$?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7367,7 +7831,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_hfq03_compact_reflection_p",
-        "title": "Open Problem: Does Failure of $P$ Reflect to Compact Restrictions?",
+        "title": "Does Failure of $P$ Reflect to Compact Restrictions?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7381,7 +7845,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_hfq04_q_sigma12_characterization",
-        "title": "Open Problem: Is $Q$ Expressible by a $\\boldsymbol{\\Sigma}^1_2$ Condition?",
+        "title": "Is $Q$ Expressible by a $\\boldsymbol{\\Sigma}^1_2$ Condition?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7395,7 +7859,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_hfq05_diffuse_hom_to_e0",
-        "title": "Open Problem: Diffuse Homomorphism to $E_0$ for $\\mathbb{C}_E = 2$ Amenable Successors?",
+        "title": "Diffuse Homomorphism to $E_0$ for $\\mathbb{C}_E = 2$ Amenable Successors?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "e0_successors",
@@ -7409,7 +7873,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_hfq06_forcing_absolute_successor",
-        "title": "Open Problem: When Is Immediate Successorhood Forcing-Absolute?",
+        "title": "When Is Immediate Successorhood Forcing-Absolute?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "e0_successors",
@@ -7423,7 +7887,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_hfq07_strengthen_constructibility_bounds",
-        "title": "Open Problem: Strengthen Constructibility Bounds on Positive Fibers?",
+        "title": "Strengthen Constructibility Bounds on Positive Fibers?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "e0_successors",
@@ -7437,7 +7901,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_hhf_from_lupini_obstruction",
-        "title": "Open Problem: Countable-to-One Analogue of Lupini's Obstruction ($\\mathsf{HHF} \\neq \\mathsf{HF}$)?",
+        "title": "Countable-to-One Analogue of Lupini's Obstruction ($\\mathsf{HHF} \\neq \\mathsf{HF}$)?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7451,26 +7915,30 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_non_ap_rn_cocycles",
-        "title": "Open Problem: Successors with Non-Almost-Periodic Radon-Nikodym Cocycles?",
+        "title": "Can all equivalent densities have amenable kernels?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "e0_successors",
-        "date": "2026-12-24",
-        "statement": "Can immediate $E_0$-successors be constructed with non-almost-periodic Radon-Nikodym cocycles?",
+        "date": "2026-12-23",
+        "statement": "Can the rank-two construction force amenability of the zero kernel of the logarithmic Radon–Nikodym cocycle after every equivalent change of density? The Maharam extension leads to restrictions with countable vertical sections. Non-almost-periodicity alone does not supply the conclusion.",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
         "pos": [-32, 15],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "aliases": [
+          "Non-almost-periodic Radon–Nikodym cocycles",
+          "Maharam extension"
+        ]
       },
       {
         "id": "open_nonbounded_successor",
-        "title": "Open Problem: Non-Borel-Bounded Successor of $E_0$?",
+        "title": "Non-Borel-Bounded Successor of $E_0$?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "turing_boundedness",
         "date": "2026-12-20",
-        "statement": "Does there exist a Borel successor of $E_0$ that fails Borel boundedness (necessarily admitting uncountably many disjoint invariant restrictions bireducible with itself)?",
+        "statement": "Is any Borel successor of $E_0$ non-Borel-bounded? In the non-measure-hyperfinite case the treeable-nonbounded argument forces uncountably many disjoint invariant copies up to bireducibility.",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
         "pos": [15, 11],
@@ -7479,7 +7947,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_q10a_dual_first_limit",
-        "title": "Open Problem: Unrestricted Dual First-Limit Ulm-Type Dichotomy?",
+        "title": "Unrestricted Dual First-Limit Ulm-Type Dichotomy?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "projective_hierarchies",
@@ -7493,7 +7961,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_q10b_admissible_presentations",
-        "title": "Open Problem: Admissible Presentations Eliminating Continuous Conflicts?",
+        "title": "Admissible Presentations Eliminating Continuous Conflicts?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "projective_hierarchies",
@@ -7507,7 +7975,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_q10c_cofinal_reflection",
-        "title": "Open Problem: Analytic Search Reflection with Cofinal Ordinal Bounds?",
+        "title": "Analytic Search Reflection with Cofinal Ordinal Bounds?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "projective_hierarchies",
@@ -7521,7 +7989,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_q10d_intrinsic_obstructions",
-        "title": "Open Problem: Can Continuous Obstructions Be Made Intrinsic?",
+        "title": "Can Continuous Obstructions Be Made Intrinsic?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "projective_hierarchies",
@@ -7535,7 +8003,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_q10e_higher_difference_levels",
-        "title": "Open Problem: Classification at Higher Countable Difference Levels?",
+        "title": "Classification at Higher Countable Difference Levels?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "projective_hierarchies",
@@ -7549,7 +8017,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_qbi_large_cardinals",
-        "title": "Open Problem: Optimal Consistency Strength for Problem 3.34?",
+        "title": "Optimal Consistency Strength for Problem 3.34?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "polish_quotients",
@@ -7563,21 +8031,40 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_relative_vn",
-        "title": "Open Problem: Relative von Neumann Dichotomy?",
-        "kind": "open_boundary",
-        "status": "open",
+        "title": "One extension detects the relative obstruction",
+        "kind": "result",
+        "status": "claimed",
         "cluster": "e0_successors",
-        "date": "2026-12-24",
-        "statement": "Is there a relative von Neumann dichotomy for CBERs?",
+        "date": "2026-12-27",
+        "statement": "For $F\\subseteq E$, hereditary relative amenability can be tested on the single class-bijective extension obtained by marking an arbitrary subset of the current class. Every Borel subrelation there must be amenable relative to its intersection with the lifted $F$. Equivalently, for every Borel homomorphism $\\pi:R\\to E$, amenability of $R\\cap(\\pi\\times\\pi)^{-1}(F)$ implies amenability of $R$.",
         "axioms": "ZFC",
-        "horizon_tier": "near_open",
+        "horizon_tier": "frontier",
         "pos": [-24, 2],
-        "proofs": [],
-        "strength_tier": 1
+        "proofs": [
+          {
+            "manuscript_id": "ms_relative_amenability",
+            "location": "Theorem 4.4 and Proposition 5.3",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_transversal"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
+          }
+        ],
+        "strength_tier": 2,
+        "aliases": [
+          "Open Problem: Relative von Neumann Dichotomy?"
+        ]
       },
       {
         "id": "open_sdq01_canonical_root_test",
-        "title": "Open Problem: Does the Canonical Root Test Lack a Borel Bound on $X_\\infty$?",
+        "title": "Does the Canonical Root Test Lack a Borel Bound on $X_\\infty$?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "turing_boundedness",
@@ -7591,7 +8078,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_sdq02_binary_thompson_bb",
-        "title": "Open Problem: Is the Binary Thompson Relation Borel Bounded?",
+        "title": "Is the Binary Thompson Relation Borel Bounded?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "turing_boundedness",
@@ -7605,7 +8092,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_sdq03_canonical_test_thompson",
-        "title": "Open Problem: Does the Canonical Test $d$ Have a Borel Bound for $F$?",
+        "title": "Does the Canonical Test $d$ Have a Borel Bound for $F$?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "turing_boundedness",
@@ -7619,7 +8106,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_sdq04_limit_baire_accessibility",
-        "title": "Open Problem: Extend Accessibility Through Limit Baire Classes?",
+        "title": "Extend Accessibility Through Limit Baire Classes?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "turing_boundedness",
@@ -7633,7 +8120,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_sdq05_transfer_nonboundedness_fibers",
-        "title": "Open Problem: Transfer Non-Borel-Boundedness Across Controlled Fibers?",
+        "title": "Transfer Non-Borel-Boundedness Across Controlled Fibers?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "turing_boundedness",
@@ -7647,12 +8134,12 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_smooth_no_basis",
-        "title": "Open Problem: Smooth-to-1 Strengthening of Anti-Basis Theorem?",
+        "title": "Smooth-to-1 Strengthening of Anti-Basis Theorem?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "e0_successors",
         "date": "2026-12-15",
-        "statement": "Can the failure of minimal elements below $E$ in `successorbasis.pdf` be strengthened from countable-to-1 to smooth-to-1 or measure-hyperfinite-to-1 homomorphisms?",
+        "statement": "Can the failure of minimal elements below $E$ in successorbasis.pdf be strengthened from countable-to-1 to smooth-to-1 or measure-hyperfinite-to-1 homomorphisms?",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
         "pos": [-38, 12],
@@ -7661,12 +8148,12 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_spanning_subtreeings",
-        "title": "Open Problem: Borel Spanning Subtreeings of Borel Graphings?",
+        "title": "Does measure subtreeability characterize amenability?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "treeability_structurability",
-        "date": "2026-12-24",
-        "statement": "Which Borel graphings admit Borel spanning subtreeings?",
+        "date": "2026-12-23",
+        "statement": "Call a graphing measure subtreeable if for every Borel probability it admits a Borel spanning subtreeing on an invariant conull set. If every Borel graphing of $E$ is measure subtreeable, must $E$ be amenable? Separately, which individual graphings admit Borel spanning subtreeings everywhere? A single acyclic graphing does not force amenability.",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
         "pos": [26, -4],
@@ -7675,21 +8162,25 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_successors_of_successors",
-        "title": "Open Problem: Structure of Successors of Successors?",
+        "title": "Higher successors that are countably join-irreducible",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "e0_successors",
-        "date": "2026-12-24",
-        "statement": "What is the structure of successors of $E_0$-successors, at finite and countable heights?",
+        "date": "2026-12-21",
+        "statement": "Can one obtain an immediate successor of an $E_0$-successor which, whenever it reduces to a countable disjoint sum, already reduces to a summand? How far can such steps continue through finite and countable heights?",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
         "pos": [-35, 1],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "aliases": [
+          "Successors of successors",
+          "Higher successors"
+        ]
       },
       {
         "id": "open_u_implies_s",
-        "title": "Open Problem: $(U) \\Rightarrow (S)$ & Unrestricted Base-1 Covers?",
+        "title": "$(U) \\Rightarrow (S)$ & Unrestricted Base-1 Covers?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "amenability_hyperfiniteness",
@@ -7703,7 +8194,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_ulm_dichotomies",
-        "title": "Open Problem: Higher-Projective Ulm-Type Dichotomies?",
+        "title": "Higher-Projective Ulm-Type Dichotomies?",
         "kind": "open_boundary",
         "status": "open",
         "cluster": "projective_hierarchies",
@@ -7717,17 +8208,17 @@ window.ISLAND_DATA = {
       },
       {
         "id": "open_w2_implies_h",
-        "title": "Open Problem: $W_2 \\Rightarrow$ Hyperfiniteness?",
+        "title": "Does width two imply hyperfiniteness?",
         "kind": "open_boundary",
         "status": "open",
-        "cluster": "amenability_hyperfiniteness",
+        "cluster": "width_unions",
         "date": "2026-12-16",
-        "statement": "Does width two ($W_2$) imply hyperfiniteness? Equivalently, is every increasing union of hyperfinite CBERs Borel non-dominating? (Would settle the Increasing Union Problem.)",
+        "statement": "Is every member of $W_2$ hyperfinite? Even the strong-width version for $S_2$ would settle the increasing union problem. The latter problem alone is equivalent to Borel non-domination for every hyperhyperfinite relation.",
         "axioms": "ZFC",
         "horizon_tier": "near_open",
-        "pos": [4, -17],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "pos": [24, -37]
       },
       {
         "id": "ut_universal_amenable_test",
@@ -7736,7 +8227,7 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "amenability_hyperfiniteness",
         "date": "2026-12-20",
-        "statement": "Explicit amenable CBER $\\mathcal{U}$ on a $\\Pi^0_3$ space with one continuous test $d: \\mathcal{U} \\to \\omega^\\omega$ reducing Borel boundedness, hyperfiniteness (via $b_n = 2 + \\lfloor n^{1/3}\\rfloor$ avoidance), and randomized coalescence (sharp $\\sum 1/b_n = \\infty$ threshold) of ALL amenable CBERs to $d$.",
+        "statement": "There is an amenable relation $U$ on a $\\boldsymbol\\Pi^0_3$ subspace of a compact zero-dimensional metrizable space and a continuous $d$ into Baire space. For every amenable $E$ and Borel test $\\varphi$, a Borel embedding $i:E\\hookrightarrow U$ makes $d(i(x))$ dominate $\\varphi(x)$ coordinatewise. A bound for $d$ tests Borel boundedness of all amenable relations. Eventual avoidance of its residues modulo $2+\\lfloor n^{1/3}\\rfloor$, invariant modulo eventual equality, tests hyperfiniteness of all of them.",
         "axioms": "ZFC",
         "horizon_tier": "focal_portal",
         "pos": [2, -6],
@@ -7746,21 +8237,25 @@ window.ISLAND_DATA = {
             "drops_dependencies": [],
             "location": "Theorems 1, 2, 4; Cor. 5",
             "manuscript_id": "ms_amenable_tests",
-            "techniques": ["tech_escaping_mergers"],
+            "techniques": [
+              "tech_escaping_mergers"
+            ],
             "verification": "ai_unverified"
           }
         ],
         "strength_tier": 2,
         "verification_record": {
-          "audit_requested": ["amenable-tests-audit.txt"],
+          "audit_requested": [
+            "amenable-tests-audit.txt"
+          ],
           "dependency_caveats": [],
           "machine_verified": false,
           "method": "none_completed",
           "outstanding_mathematical_gaps": [],
           "report": "",
-          "required_clarifications": ["Exact comparison relation for universality must be extracted from the manuscript"],
+          "required_clarifications": [],
           "status": "V0",
-          "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+          "verdict": "manuscript_available_no_completed_audit_identified"
         }
       },
       {
@@ -7789,28 +8284,39 @@ window.ISLAND_DATA = {
       {
         "id": "fg_relative_vn",
         "title": "Relative von Neumann Dichotomy",
-        "short_title": "Relative von Neumann dichotomy",
+        "short_title": "The relative von Neumann dichotomy",
         "kind": "result",
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-26",
-        "statement": "Suppose that $F \\subseteq E$ are countable Borel equivalence relations on a Polish space. Then exactly one of the following holds: (1) $E$ is hereditarily amenable relative to $F$, that is, every Borel subequivalence relation of every class-bijective extension of $E$ is amenable relative to the pullback of $F$; (2) there is a continuous homomorphism to $E$, from the orbit equivalence relation of a free continuous action of $\\mathbb{F}_2$ on $2^{\\mathbb{N}}$ preserving an ergodic Borel probability measure of full support, that sends distinct related points to $F$-inequivalent points. In particular, (2) holds whenever $E$ is not amenable relative to $F$. Moreover, (1) is equivalent to amenability of a single relation $E^{\\perp F}$ on partial transversals of $F$, whose smoothness is equivalent to $E$ having $\\sigma$-bounded-finite-index over $F$.",
-        "summary": "This is the von Neumann dichotomy for a pair of relations, one inside the other. Either the larger relation is amenable relative to the smaller one, in a strong hereditary sense, or a free group action maps into the larger relation so that distinct related points stay apart even modulo the smaller one. It is the analogue for amenability of the relative Glimm-Effros dichotomy of Clemens, Conley and Miller.",
+        "statement": "Suppose that $F \\subseteq E$ are countable Borel equivalence relations on a Polish space. Then exactly one of the following holds: (1) $E$ is hereditarily amenable relative to $F$, that is, every Borel subequivalence relation of every class-bijective extension of $E$ is amenable relative to its intersection with the lifted $F$; (2) there is a continuous homomorphism to $E$, from the orbit equivalence relation of a free continuous action of $\\mathbb{F}_2$ on $2^{\\mathbb{N}}$ preserving an ergodic Borel probability measure of full support, that sends distinct related points to $F$-inequivalent points. In particular, (2) holds whenever $E$ is not amenable relative to $F$. Moreover, (1) is equivalent to amenability of a single relation $E^{\\perp F}$ on partial transversals of $F$, whose smoothness is equivalent to $E$ having $\\sigma$-bounded-finite-index over $F$.",
+        "summary": "Suppose one equivalence relation sits inside another. Either hereditary relative amenability holds, or a free group action maps into the larger relation with distinct points of each orbit landing in different classes of the smaller one. Testing every subrelation on the original space can miss this obstruction.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-22, 3],
-        "proof_traits": ["unifying"],
+        "proof_traits": [
+          "unifying"
+        ],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": [],
-            "location": "Theorems 1, 2 & 4.4, Proposition 4.5",
             "manuscript_id": "ms_relative_amenability",
-            "techniques": [],
-            "verification": "ai_unverified"
+            "location": "Theorems 1, 2 and 4.4, Proposition 4.5",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_transversal"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 3,
+        "headline": "relative",
+        "importance": 2
       },
       {
         "id": "fg_relative_vn_normal",
@@ -7825,35 +8331,49 @@ window.ISLAND_DATA = {
         "pos": [-20, 2],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": [],
-            "location": "Theorem 3, Propositions 5.1, 5.5 & 5.6",
             "manuscript_id": "ms_relative_amenability",
-            "techniques": [],
-            "verification": "ai_unverified"
+            "location": "Theorem 3 and §5",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_transversal"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 1
       },
       {
         "id": "bar_relative_restrictions",
-        "title": "Barrier: Relative Amenability of Every Restriction Is Not Enough",
+        "title": "Relative Amenability of Every Restriction Is Not Enough",
         "kind": "barrier",
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-26",
-        "statement": "BARRIER: There are treeable countable Borel equivalence relations $F \\subseteq E$ such that $E \\restriction A$ is amenable relative to $F \\restriction A$ for every Borel set $A$, yet $E$ contains the orbit equivalence relation $R$ of a free probability-measure-preserving Borel action of $\\mathbb{F}_2$ for which $R \\cap F$ is equality. So hereditary relative amenability cannot be replaced by relative amenability of all Borel restrictions.",
+        "statement": "There are treeable countable Borel equivalence relations $F \\subseteq E$ such that $E \\restriction A$ is amenable relative to $F \\restriction A$ for every Borel set $A$, yet $E$ contains the orbit equivalence relation $R$ of a free probability-measure-preserving Borel action of $\\mathbb{F}_2$ for which $R \\cap F$ is equality. So hereditary relative amenability cannot be replaced by relative amenability of all Borel restrictions.",
         "axioms": "ZFC",
         "horizon_tier": "cliff",
         "pos": [-22, -1],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": [],
-            "location": "Proposition 6.4 (using actions of Grebík & Lutz)",
-            "manuscript_id": "ms_relative_amenability",
-            "techniques": [],
-            "verification": "ai_unverified"
+            "manuscript_id": "ms_relative_stronger",
+            "location": "§2, example for restrictions",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_transversal"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 1
@@ -7871,12 +8391,19 @@ window.ISLAND_DATA = {
         "pos": [-19, -2],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": [],
-            "location": "Theorem 4",
             "manuscript_id": "ms_relative_amenability",
-            "techniques": [],
-            "verification": "ai_unverified"
+            "location": "Theorem 4",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_transversal"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 1
@@ -7888,18 +8415,33 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-26",
-        "statement": "For a countable group $\\Gamma$ and $\\Lambda \\le \\Gamma$, hereditary amenability of the orbit equivalence relation of $\\Gamma$ relative to that of $\\Lambda$ depends only on the action of $\\Gamma$ on $\\Gamma/\\Lambda$. It holds for every Borel action of $\\Gamma$ if and only if it holds for some free action preserving a Borel probability measure, if and only if there are Borel functions assigning to each non-empty $A \\subseteq \\Gamma/\\Lambda$ probability measures $p_n(A)$ on $A$ with $\\|p_n(\\gamma A) - \\gamma_* p_n(A)\\|_1 \\to 0$ for all $\\gamma \\in \\Gamma$. It can also be read off from a single restriction of the orbit equivalence relation of the binary shift of $\\Gamma$.",
+        "statement": "For a countable group $\\Gamma$ and $\\Lambda \\le \\Gamma$, hereditary amenability of the orbit equivalence relation of $\\Gamma$ relative to that of $\\Lambda$ depends only on the action of $\\Gamma$ on $\\Gamma/\\Lambda$. It holds for every Borel action of $\\Gamma$ if and only if it holds for some free action preserving a Borel probability measure, if and only if there are Borel functions assigning to each non-empty $A \\subseteq \\Gamma/\\Lambda$ probability measures $p_n(A)$ on $A$ with $\\|p_n(\\gamma A) - \\gamma_* p_n(A)\\|_1 \\to 0$ for all $\\gamma \\in \\Gamma$. It can also be read off from a single restriction of the orbit equivalence relation of the binary shift of $\\Gamma$. In the free binary shift, let $U$ consist of sets containing the identity and $V$ of those in $U$ meeting each left $\\Lambda$-coset at most once. Relative amenability on $U$ and ordinary amenability on $V$ are each equivalent to this condition.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-17, 2],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": [],
-            "location": "Theorem 5",
-            "manuscript_id": "ms_relative_amenability",
+            "manuscript_id": "ms_relative_stronger",
+            "location": "Theorem 2",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_transversal"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
+          },
+          {
+            "manuscript_id": "ms_binary_test",
+            "location": "Binary shift criterion",
+            "verification": "ai_unverified",
             "techniques": [],
-            "verification": "ai_unverified"
+            "audits": [],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 1
@@ -7911,49 +8453,107 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "e0_successors",
         "date": "2026-12-26",
-        "statement": "If the action of a countable group $\\Gamma$ on $\\Gamma/\\Lambda$ is extensively amenable, then the orbit equivalence relation of $\\Gamma$ is hereditarily amenable relative to that of $\\Lambda$, for every Borel action of $\\Gamma$. There are examples in which the subrelation is neither amenable nor normal. Extensive amenability is not necessary: the conclusion also holds for the pointwise stabilizers in Thompson's group of non-empty finite sets of dyadic rationals in $(0,1)$, although the action of Thompson's group on those dyadic rationals is not extensively amenable.",
+        "statement": "If the action of a countable group $\\Gamma$ on $\\Gamma/\\Lambda$ is extensively amenable, then the orbit equivalence relation of $\\Gamma$ is hereditarily amenable relative to that of $\\Lambda$, for every Borel action of $\\Gamma$. There are examples in which the subrelation is neither amenable nor normal. The hereditary conclusion also holds for the pointwise stabilizers in Thompson's group of non-empty finite sets of dyadic rationals in $(0,1)$, although the action of Thompson's group on those dyadic rationals is not extensively amenable.",
         "axioms": "ZFC",
         "horizon_tier": "frontier",
         "pos": [-16, 6],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": [],
-            "location": "Propositions 8.3 & 8.5, Example 8.4",
-            "manuscript_id": "ms_relative_amenability",
-            "techniques": [],
-            "verification": "ai_unverified"
+            "manuscript_id": "ms_relative_stronger",
+            "location": "§4, extensive amenability and the dyadic stabilizers",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_transversal"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 1
       },
       {
         "id": "open_relative_subrelations",
-        "title": "Open Problem: Do Subrelations of $E$ Itself Detect the Relative Dichotomy?",
-        "kind": "open_boundary",
-        "status": "open",
+        "title": "Internal relative amenability can miss a free action",
+        "kind": "barrier",
+        "status": "claimed",
         "cluster": "e0_successors",
-        "date": "2026-12-26",
-        "statement": "Suppose that every Borel equivalence relation $E^\\prime \\subseteq E$ is amenable relative to $E^\\prime \\cap F$. Is $E$ hereditarily amenable relative to $F$? The answer is yes when $F$ is amenable or normal in $E$, and for the orbit equivalence relations of a countable group and a subgroup on the free part of the binary shift.",
+        "date": "2026-12-27",
+        "statement": "For some subgroup $\\Lambda\\leq\\mathbb F_2$ and a free probability-preserving Borel action, let $F\\subseteq E$ be their orbit relations. Every Borel $T\\subseteq E$ is amenable relative to $T\\cap F$, yet a free probability-preserving action maps continuously into $E$ transversely to $F$. The source can be chosen on Cantor space with an ergodic full-support measure. Thus class-bijective extensions are essential even for treeable $E$. In the Bernoulli shift on $[0,1]^{\\mathbb F_2}$ the internal conclusion is obtained on an invariant conull set depending on the subrelation.",
         "axioms": "ZFC",
-        "horizon_tier": "near_open",
+        "horizon_tier": "cliff",
         "pos": [-24, 0],
-        "proofs": [],
-        "strength_tier": 1
+        "proofs": [
+          {
+            "manuscript_id": "ms_relative_stronger",
+            "location": "Theorem 1",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_line"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
+          }
+        ],
+        "strength_tier": 2,
+        "aliases": [
+          "Open Problem: Do Subrelations of $E$ Itself Detect the Relative Dichotomy?",
+          "Internal versus hereditary relative amenability"
+        ]
       },
       {
         "id": "open_relative_subgroups",
-        "title": "Open Problem: Do Subgroups Detect Amenability on Subsets of $\\Gamma/\\Lambda$?",
-        "kind": "open_boundary",
-        "status": "open",
+        "title": "Subgroup orbits do not detect amenability on subsets",
+        "kind": "barrier",
+        "status": "claimed",
         "cluster": "e0_successors",
-        "date": "2026-12-26",
-        "statement": "Suppose that every subgroup of $\\Gamma$ acts amenably on each of its orbits in $\\Gamma/\\Lambda$. Is the action of $\\Gamma$ on $\\Gamma/\\Lambda$ amenable on subsets, that is, does it satisfy the condition that characterizes hereditary relative amenability of the orbit equivalence relations?",
+        "date": "2026-12-27",
+        "statement": "There is a subgroup $\\Lambda\\leq\\mathbb F_2$ such that every subgroup acts amenably on each of its orbits in $\\mathbb F_2/\\Lambda$, yet the action is not amenable on subsets. The failure concerns Borel, asymptotically equivariant probabilities supported on each nonempty subset.",
         "axioms": "ZFC",
-        "horizon_tier": "near_open",
+        "horizon_tier": "cliff",
         "pos": [-15, 3],
-        "proofs": [],
-        "strength_tier": 1
+        "proofs": [
+          {
+            "manuscript_id": "ms_relative_stronger",
+            "location": "Theorem 3",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_line"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
+          },
+          {
+            "manuscript_id": "ms_subset",
+            "location": "Main theorem",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_line"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "strength_tier": 2,
+        "aliases": [
+          "Open Problem: Do Subgroups Detect Amenability on Subsets of $\\Gamma/\\Lambda$?",
+          "Question 7.3",
+          "Amenability on subsets"
+        ]
       },
       {
         "id": "fg_odd_level_closure",
@@ -7963,17 +8563,24 @@ window.ISLAND_DATA = {
         "cluster": "projective_hierarchies",
         "date": "2026-12-26",
         "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, there are ordinals $\\kappa_c$, for $c \\in \\mathbb{N}^{<\\mathbb{N}}$, such that the ordinals below them are coded by $\\boldsymbol{\\Pi}^1_{2n}$ sets of reals, and $\\boldsymbol{\\Pi}^1_{2n+1}$ and $\\boldsymbol{\\Sigma}^1_{2n+1}$ are closed under both quantifiers over them, as well as over the well-ordered set $D$ of finite sequences of integers and such ordinals. For $n = 1$ this is the closure theorem of Kechris and Martin, with a different description of the ordinals. Zhu proved theorems of this kind for all $n$ by means of higher sharps. The new proof uses only games on the integers and trees on ordinals.",
-        "axioms": "ZF+DC + Det(Delta^1_{2n})",
+        "axioms": "ZF + DC + Det(Δ¹₂ₙ)",
         "horizon_tier": "frontier",
         "pos": [-64, 34],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": ["Inner models, higher sharps, and generic extensions"],
-            "location": "Theorem 2",
-            "manuscript_id": "ms_g0_odd_levels",
-            "techniques": ["tech_first_failure_games"],
-            "verification": "ai_unverified"
+            "manuscript_id": "ms_closure",
+            "location": "Theorem 1",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_first_failure_games"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_closure_audit",
+                "verdict": "Sections 1–12 of the preceding revision were reviewed. Main results retained with local clarifications. This audit did not cover §§13–16."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 2
@@ -7986,17 +8593,24 @@ window.ISLAND_DATA = {
         "cluster": "projective_hierarchies",
         "date": "2026-12-26",
         "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every $\\boldsymbol{\\Sigma}^1_{2n+1}$ set of reals is the projection of a tree on $\\mathbb{N} \\times D$ that is $\\boldsymbol{\\Delta}^1_{2n+1}$ in the codes, where $D$ is the well-ordered set from the closure theorem. For $n = 1$ this is due to Martin and Solovay. Together with closure, this is what keeps the colorings in the odd-level $\\mathbb{G}_0$ dichotomy inside $\\boldsymbol{\\Delta}^1_{2n+1}$.",
-        "axioms": "ZF+DC + Det(Delta^1_{2n})",
+        "axioms": "ZF + DC + Det(Δ¹₂ₙ)",
         "horizon_tier": "frontier",
         "pos": [-63, 37],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": ["Inner models, higher sharps, and generic extensions"],
-            "location": "Theorem 3",
-            "manuscript_id": "ms_g0_odd_levels",
-            "techniques": ["tech_first_failure_games"],
-            "verification": "ai_unverified"
+            "manuscript_id": "ms_closure",
+            "location": "Theorem 2",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_first_failure_games"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_closure_audit",
+                "verdict": "Sections 1–12 of the preceding revision were reviewed. Main results retained with local clarifications. This audit did not cover §§13–16."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 2
@@ -8009,17 +8623,24 @@ window.ISLAND_DATA = {
         "cluster": "projective_hierarchies",
         "date": "2026-12-26",
         "statement": "For $n \\ge 1$ under $\\mathrm{Det}(\\boldsymbol{\\Delta}^1_{2n})$, every limit ordinal $\\beta < \\boldsymbol{\\delta}^1_{2n+1}$ either has cofinality $\\omega$, or is the supremum of the range of a function $\\varphi \\colon A \\to \\beta$ on a $\\boldsymbol{\\Delta}^1_{2n+1}$ set $A$ of reals that is bounded below $\\beta$ on every $\\boldsymbol{\\Sigma}^1_1$ subset of $A$, and whose values can be compared at level $2n+1$ with the ranks of nodes in a $\\boldsymbol{\\Delta}^1_{2n+1}$-coded tree that represents $\\beta$. This is used to define the colorings at even levels.",
-        "axioms": "ZF+DC + Det(Delta^1_{2n})",
+        "axioms": "ZF + DC + Det(Δ¹₂ₙ)",
         "horizon_tier": "frontier",
         "pos": [-66, 35],
         "proofs": [
           {
-            "audits": [],
-            "drops_dependencies": [],
-            "location": "Theorem 4",
-            "manuscript_id": "ms_g0_odd_levels",
-            "techniques": ["tech_first_failure_games"],
-            "verification": "ai_unverified"
+            "manuscript_id": "ms_closure",
+            "location": "Theorem 3",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_first_failure_games"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_closure_audit",
+                "verdict": "Sections 1–12 of the preceding revision were reviewed. Main results retained with local clarifications. This audit did not cover §§13–16."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 1
@@ -8031,27 +8652,1075 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "cluster": "projective_hierarchies",
         "date": "2026-12-26",
-        "statement": "Suppose that $\\kappa$ is an infinite ordinal and $G$ is a digraph on $\\mathbb{N}^\\mathbb{N}$ that is the projection of a tree $S$ on $\\kappa \\times \\mathbb{N}^2 \\times \\mathbb{N}$. Then there is a continuous homomorphism from $\\mathbb{G}_0$ to $G$, or $G$ has a prewellordering coloring that is $\\Delta(\\Sigma^{\\clubsuit}_S(\\boldsymbol{\\Pi}^1_1))$, that is, both it and its complement are defined by applying an isomorphism-invariant $\\boldsymbol{\\Pi}^1_1$ condition to the restrictions of $S$ to a club of countable subsets of $\\kappa$. No determinacy is assumed.",
-        "axioms": "ZF+DC",
+        "statement": "Suppose that $\\kappa$ is an infinite ordinal and $G$ is a digraph on $\\mathbb{N}^\\mathbb{N}$ that is the projection of a tree $S$ on $\\kappa \\times \\mathbb{N}^2 \\times \\mathbb{N}$. Then there is a continuous homomorphism from $\\mathbb{G}_0$ to $G$, or $G$ has a prewellordering coloring that is $\\Delta(\\Sigma^{\\clubsuit}_S(\\boldsymbol{\\Pi}^1_1))$, that is, both it and its complement are defined by applying an isomorphism-invariant $\\boldsymbol{\\Pi}^1_1$ condition to the restrictions of $S$ to a club of countable subsets of $\\kappa$. No determinacy is assumed. If the homomorphism fails, one can choose the coloring with $|\\kappa|^+$-Borel color classes and comparison, with the actual color of each point stabilizing on a club. For cardinal $\\kappa$ the available colors have order type $\\kappa$.",
+        "axioms": "ZF + DC",
         "horizon_tier": "frontier",
         "pos": [-55, 40],
         "proofs": [
           {
-            "audits": [],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_applications_audit",
+                "verdict": "The review retained the theorem under its stated hypotheses, taking the foundations paper as input."
+              }
+            ],
             "drops_dependencies": [],
             "location": "Theorem 1",
             "manuscript_id": "ms_even_levels_g0",
-            "techniques": [],
-            "verification": "ai_unverified"
+            "techniques": [
+              "tech_club"
+            ],
+            "verification": "ai_audited"
+          },
+          {
+            "manuscript_id": "ms_sigma_new",
+            "location": "Theorem 3.1, simultaneous Borel and club bounds",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_revision",
+                "verdict": "The December 26 report found no unresolved gap in the four main theorems."
+              }
+            ],
+            "drops_dependencies": []
           }
         ],
         "strength_tier": 2
+      },
+      {
+        "id": "fg_relative_chain",
+        "cluster": "e0_successors",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_relative_stronger",
+            "location": "Theorem 4",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_line"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Six distinct conditions on one treeable relation",
+        "statement": "Fix the free part of the Grebík–Lutz action of $\\mathbb F_2$ in their Theorem 3, with orbit relation $E$ and distinguished measure $\\mu$. There is a chain $\\Delta=F_0\\subsetneq\\cdots\\subsetneq F_6=E$ for which exactly the first $i$ conditions hold over $F_i$, in order of increasing strength. They are relative amenability, the same on all restrictions, internal, hereditary and extensive relative amenability, and $\\sigma$-bounded-finite-index. All separations persist on every invariant $\\mu$-conull Borel set.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-27, 8]
+      },
+      {
+        "id": "fg_diffuse_witness",
+        "cluster": "e0_successors",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_relative_stronger",
+            "location": "§2, escape estimate and conditional distributions",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_transversal"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Transverse witnesses have diffuse conditional laws",
+        "statement": "Assume internal relative amenability of $E$ over $F$. For a transverse Borel homomorphism $\\pi:R\\to E$ from a free probability-preserving $\\mathbb F_2$ action and any positive Borel $B$, condition the normalized restriction to $B$ on $\\pi(y)$. The resulting law of the set of $F$-classes hit by $\\pi([y]_R\\cap B)$ is almost surely atomless. In particular $\\pi$ cannot be countable-to-one on any positive Borel set.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-11, -2]
+      },
+      {
+        "id": "fg_line_stabilizers",
+        "cluster": "treeability_structurability",
+        "date": "2026-12-26",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_line",
+            "location": "Stabilizer criterion",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_line"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          },
+          {
+            "manuscript_id": "ms_relative_stronger",
+            "location": "§5, stabilizer criterion",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_line"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_relative_audit",
+                "verdict": "Minor revision recommended. The audit found no gap requiring a change to a numbered theorem."
+              }
+            ],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "A stabilizer test for countable sections",
+        "statement": "Let a free probability-preserving action of $\\mathbb F_2$ on $(X,\\mu)$ be nonbranching over the line, and let the group act on $\\mathbb R$ by increasing homeomorphisms. On a Borel $P\\subseteq X\\times\\mathbb R$ with countable vertical sections, the diagonal relation is amenable off a null set for integrated counting measure iff every $t$ with $\\mu(P^t)>0$ has amenable stabilizer. If every null restriction of the base is amenable, this also tests Borel amenability everywhere.",
+        "strength_tier": 1,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [19, -2]
+      },
+      {
+        "id": "fg_width_atoms",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_hyper_width",
+            "location": "§1, atomicity criterion",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_atoms"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "When an amenability witness retains atoms",
+        "statement": "Let $\\mathcal W$ be finite width and $\\mathsf H=\\mathcal U(\\mathcal W)$ its increasing countable unions. Then $E\\in\\mathsf H$ iff there are Borel probability kernels $p_{m,b}^x$ on $[x]_E$ such that for each $x\\mathrel E y$, for all but finitely many $m$, $\\|p_{m,b}^x-p_{m,b}^y\\|_\\infty\\to0$ as $b\\to\\infty$, and for every $x$, infinitely many $m$ satisfy $\\liminf_b\\|p_{m,b}^x\\|_\\infty>0$. No uniform lower bound is required.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "proof_traits": [
+          "unifying"
+        ],
+        "pos": [36, -55]
+      },
+      {
+        "id": "fg_width_arrays",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_iterate",
+            "location": "§1, kernel arrays",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_atoms"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Nested cofinite quantifiers count union steps",
+        "statement": "Put $\\mathsf H_0=\\mathcal W$ and $\\mathsf H_\\alpha=\\mathcal U(\\bigcup_{\\beta<\\alpha}\\mathsf H_\\beta)$ for positive countable $\\alpha$. For $1\\le r<\\omega$, membership in $\\mathsf H_r$ is equivalent to Borel kernels $p_{i_1,\\ldots,i_r,b}$ with finite columns and at most $i_r$ atoms per probability, satisfying $\\forall x\\mathrel E y\\ \\forall^\\infty i_1\\cdots\\forall^\\infty i_r\\ \\lim_b\\|p^x-p^y\\|_1=0$. The cofinite quantifiers are nested.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [30, -55]
+      },
+      {
+        "id": "fg_width_escape",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_iterate",
+            "location": "§2, finite and countable ranks",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_escaping_mergers"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          },
+          {
+            "manuscript_id": "ms_hyper_width",
+            "location": "§2, the first union stage",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_escaping_mergers"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Two successive escapes test every subrelation",
+        "statement": "For $E\\in\\mathsf H_r$ at any finite stage starting from finite width, two fixed Borel tests $\\phi(x),\\psi(x,u)$ suffice for all Borel $D\\subseteq E$. Hyperfiniteness of $D$ is equivalent to Borel answers $u,v$, invariant modulo eventual equality along $D$, with $u(x)\\not\\le^*\\phi(x)$ and $v(x)\\not\\le^*\\psi(x,u(x))$ everywhere. For $r=1$ the first answer already makes $D$ hyperhyperfinite. At arbitrary countable ranks one can use an escape followed by a bound.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [42, -56]
+      },
+      {
+        "id": "fg_width_hardness",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_iterate",
+            "location": "§2, complexity consequence",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "A strict union step forces completeness",
+        "statement": "If $\\mathsf H_{r+1}\\ne\\mathsf H_r$ for $1\\le r<\\omega$, then membership in $\\mathsf H_r$ is $\\boldsymbol\\Sigma^1_2$-complete, already on Borel restrictions of a single amenable member of $\\mathsf H_{r+1}$. The hypothesis of a strict step remains open.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [46, -45]
+      },
+      {
+        "id": "open_width_union",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [],
+        "title": "Is one union of finite-width relations enough?",
+        "statement": "Is $\\mathsf H_2=\\mathsf H_1$ when $\\mathsf H_0$ is finite width? Equivalently, in the interval construction for two unions, can one unmatched endpoint per side be replaced by eventual perfect matching over finite width?",
+        "strength_tier": 2,
+        "kind": "open_boundary",
+        "horizon_tier": "near_open",
+        "status": "open",
+        "pos": [25, -45]
+      },
+      {
+        "id": "fg_width_linear",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_hyper_width",
+            "location": "§4, finite iterations",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "A linear bound from any strong width",
+        "statement": "For all $M\\ge1$ and $r\\ge0$, $\\mathcal U^r(S_M)\\subseteq S_{(r+1)M}$. The width bound at the leaves must be common. A further increasing union with $r,M$ allowed to vary lies in $\\mathsf H_1$.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [48, -51]
+      },
+      {
+        "id": "fg_width_cohom",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_hyper_width",
+            "location": "§3, Borel cohomology",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Strong width bounds Borel cohomology",
+        "statement": "Suppose Borel maps $q_b$ move each point within its class and eventually send every finite subset of a class to at most $M$ points. For every Borel abelian coefficient group, all cocycles of degree $d\\ge M$ are pointwise eventual values of coboundaries, and $H^d(E,A)=0$ for $d\\ge2M$. This applies to $S_M$.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [49, -34]
+      },
+      {
+        "id": "fg_width_lift",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_hyper_width",
+            "location": "§5, measure and category",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Width lifts on one set conull in every fiber",
+        "statement": "For a Borel homomorphism $\\pi:E\\to K$ with $E$ amenable and a Borel family of probabilities on the respective fibers, a single invariant Borel set conull in each fiber inherits $W_M$, $S_M$, $\\mathsf H_1$ or hyperfiniteness from $K$. For a Polish product projection onto a hyperfinite target, the comeager-in-each-fiber conclusion for hyperfiniteness needs no amenability of $E$.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [24, -51]
+      },
+      {
+        "id": "fg_matching_rank",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_iterate",
+            "location": "§§3–4, matching and ranks",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_matching"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "One matching step absorbs two unions",
+        "statement": "Start with $\\mathcal B_0=\\mathcal W$. At positive countable $\\alpha$, replace each point by a finite row of copies whose length tends to infinity. At each stage use a relation of rank below $\\alpha$ on the copies, respecting $E$. Require boundedly many unmatched entries on either side of an optimal matching for each related pair, with the bound depending on the pair. Then $\\mathcal U^2(\\mathcal B_\\alpha)$ and integer-ordered extensions over $\\mathcal B_\\alpha$ lie in $\\mathcal B_{\\alpha+1}$. Every stage is amenable. Vanishing proportional error, even over finite relations, characterizes amenability.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [52, -44],
+        "aliases": [
+          "Matching hierarchy",
+          "B_alpha",
+          "integer-ordered extensions"
+        ]
+      },
+      {
+        "id": "fg_matching_fixed",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_round",
+            "location": "§1, extension bound",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_matching"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          },
+          {
+            "manuscript_id": "ms_iterate",
+            "location": "§4, universality and stopping",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_matching"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Closure and stabilization of the matching hierarchy",
+        "statement": "Let $\\mathcal D=\\bigcup_{\\alpha<\\omega_1}\\mathcal B_\\alpha$. A Borel homomorphism $\\pi:E\\to F$ with $E\\cap\\ker\\pi\\in\\mathcal B_\\beta$ and $F\\in\\mathcal B_\\alpha$ gives $E\\in\\mathcal B_{\\gamma+\\alpha}$, where $\\gamma=0$ if $\\beta=0$ and $\\gamma=\\beta+1$ otherwise. Every positive countable stage has an invariantly universal member. If $\\mathcal D$ exhausts amenability, some countable stage does. The full class is also closed under finite-index extensions.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [48, -40]
+      },
+      {
+        "id": "open_matching_exhaustion",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [],
+        "title": "Does every amenable relation have countable matching rank?",
+        "statement": "Is $\\mathcal D$ the class of all amenable CBERs? More strongly, does the first matching step $\\mathcal B_1$ suffice? A positive answer to the first question need not yield finite width.",
+        "strength_tier": 2,
+        "kind": "open_boundary",
+        "horizon_tier": "near_open",
+        "status": "open",
+        "pos": [54, -38]
+      },
+      {
+        "id": "fg_rounding",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_round",
+            "location": "§§2–3, rounding theorem",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_matching",
+              "tech_round"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Exhaustion reduces to rounding lists on graphs of degree three",
+        "statement": "Exhaustion is equivalent to the following. For some fixed $K$ and arbitrarily large $h$, there are $R,\\epsilon>0$ such that every Borel graph of maximum degree three with amenable connectedness relation and an $(R,\\epsilon)$-list admits $h$ Borel subrelations in $\\mathcal D$ missing each edge at most $K$ times. The input is a finite list of uniformly finite subrelations capturing each radius-$R$ ball in at least a $1-\\epsilon$ fraction of entries. The output loss is absolute.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [54, -50]
+      },
+      {
+        "id": "bar_rounding",
+        "cluster": "width_unions",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_round",
+            "location": "§§2–4, persistence and VC dimension",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_round"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "What a failure of bounded loss would force",
+        "statement": "Let $q_h(G)$ be the least loss attainable eventually on each edge by a sequence of length-$h$ lists from $\\mathcal D$. Outside $\\mathcal D$, $q_h(G)\\to\\infty$. If exhaustion fails, one amenable graph of maximum degree three retains arbitrarily large loss through any fixed finite number of adaptive restrictions imposing more accurate input lists. For $q_h>K$ and sufficiently small edge failure fraction, the failure sets whose endpoints support a restriction outside $\\mathcal D$ shatter $K+1$ indices.",
+        "strength_tier": 1,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [58, -44]
+      },
+      {
+        "id": "fg_order_normal",
+        "cluster": "amenability_hyperfiniteness",
+        "date": "2026-12-21",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_order",
+            "location": "§1, normal form",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Equality suffices as a target in the closure rules",
+        "statement": "Start from hyperfinite relations and close under countable increasing unions, integer-ordered extensions and Borel homomorphisms to members with every point fiber in the class. The same least class results if the homomorphism rule only allows equality as target. Individual fiber hypotheses differ from a common bound on the kernel relation.",
+        "strength_tier": 1,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-6, -14]
+      },
+      {
+        "id": "fg_mixed_large",
+        "cluster": "amenability_hyperfiniteness",
+        "date": "2026-12-20",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_mixed",
+            "location": "Main theorem",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "One hyperfinite restriction for mixed notions of largeness",
+        "statement": "For measure-hyperfinite $E$ and countably many Borel maps from finite products of nonempty Polish spaces to its domain, there is a single invariant Borel hyperfinite restriction whose preimage under each map is large for the prescribed nested quantifiers. Each quantifier may be category or probability, with the probability depending Borelly on previous variables.",
+        "strength_tier": 1,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [0, -21]
+      },
+      {
+        "id": "fg_uniform_sections",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-26",
+        "axioms": "ZF + DC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_uniform_new",
+            "location": "Theorem 1",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_revision",
+                "verdict": "The December 26 report found no unresolved gap in the four main theorems."
+              }
+            ],
+            "drops_dependencies": []
+          },
+          {
+            "manuscript_id": "ms_sigma_new",
+            "location": "Theorem 1, strengthened uniformity",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_uniform_tree_ops"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_revision",
+                "verdict": "The December 26 report found no unresolved gap in the four main theorems."
+              }
+            ],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "One coloring for uniformly analytic sections",
+        "statement": "For an infinite cardinal $\\kappa$, Hausdorff $X$ and a family of digraphs on $X$ indexed by $\\kappa^\\mathbb N$ with uniformly analytic sections, exactly one alternative holds. A single quasi-Borel map on the product colors every section by natural numbers, or some section receives a continuous homomorphism from $\\mathbb G_0$. For $\\omega_1$ and analytic Hausdorff $X$, very uniformly analytic sections give color fibers with very uniformly bi-analytic sections.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-68, 20]
+      },
+      {
+        "id": "fg_even_codes",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-27",
+        "axioms": "ZF+DC + Det(Delta^1_{2n}); for exclusivity, Det((omega+1)-Pi^1_{2n+1})",
+        "proofs": [
+          {
+            "manuscript_id": "ms_closure",
+            "location": "Theorems 4–5",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_club"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "From coded trees to the club quantifier",
+        "statement": "Let $n\\ge0$ and assume $\\mathrm{Det}(\\boldsymbol\\Delta^1_{2n})$. Every $\\boldsymbol\\Sigma^1_{2n+2}$ subset of Baire space is projected from a tree on $\\boldsymbol\\delta^1_{2n+1}\\times\\mathbb N^2$ that is $\\boldsymbol\\Sigma^1_{2n+1}$ in the codes. The club pointclass $\\Sigma_n^{\\clubsuit}(\\boldsymbol\\Pi^1_1)$ contains $\\boldsymbol\\Pi^1_{2n+2}$. Under $\\mathrm{Det}((\\omega+1)\\text{-}\\boldsymbol\\Pi^1_{2n+1})$ it lies in $\\text{⅁}((\\omega+1)\\text{-}\\boldsymbol\\Pi^1_{2n+1})$, hence in $\\boldsymbol\\Delta^1_{2n+3}$.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-59, 17]
+      },
+      {
+        "id": "fg_sharp_lengths",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-27",
+        "axioms": "ZF + DC + Det(Δ¹₂ₙ) for cardinal bounds, AD for lengths",
+        "proofs": [
+          {
+            "manuscript_id": "ms_applications_audit",
+            "location": "Optional corollaries, pp. 6–7. New arguments in the review.",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_first_failure_games"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Sharp sizes and order types of projective colorings",
+        "statement": "Put $m=2n+1$, $\\lambda=|D|$ for the data order in the closure theorem ($\\lambda=\\aleph_0$ at $n=0$), and $\\delta=\\boldsymbol\\delta^1_m$. Under $\\mathrm{Det}(\\boldsymbol\\Delta^1_{2n})$, among digraphs receiving no continuous homomorphism from $\\mathbb G_0$, the optimal uniform cardinal bounds on the numbers of colors at levels $\\boldsymbol\\Sigma^1_m$ and $\\boldsymbol\\Sigma^1_{m+1}$ are $\\lambda$ and $|\\delta|$. Under AD the optimal order types are $\\lambda$ and $\\lambda^+=\\delta$.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-51, 17]
+      },
+      {
+        "id": "fg_lupini_cup",
+        "cluster": "amenability_hyperfiniteness",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_transport",
+            "location": "§§1–2",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_bits",
+              "tech_future_only_box_selection"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "A nonzero cup product in Lupini’s relation",
+        "statement": "For Lupini’s $H=E_0(E_0,T)$ there are Borel one-cocycles $\\alpha,\\beta$ with values in $\\mathbb Z/2$ such that $[\\alpha\\smile\\beta]\\ne0$. The Borel cohomological dimensions over $\\mathbb Z/2$ and $\\mathbb Z$ are both two. Moreover $\\alpha$ is not a pointwise limit of Borel coboundaries. The classes of $H$ need not be countable.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "proof_traits": [
+          "surprising"
+        ],
+        "pos": [1, -18]
+      },
+      {
+        "id": "fg_shift_obstruction",
+        "cluster": "treeability_structurability",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_shift",
+            "location": "Main theorem",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "A bipartite shift obstruction of dimension two",
+        "statement": "On $[\\mathbb N]^\\mathbb N$ with shift $S$, a Borel graph $G$ of uncountable degree has $G\\cup G_S$ bipartite and $E_G\\cap E_0=\\Delta$. The horizontal relation is hypersmooth. The joint relation is an increasing union of hypersmooth relations but is not hypersmooth. Its Borel cohomological dimension is two over both $\\mathbb Z/2$ and $\\mathbb Z$. Any Borel set allowing finitely many vertical colors leaves a complement requiring infinitely many horizontal colors.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [35, -14]
+      },
+      {
+        "id": "fg_shift_product",
+        "cluster": "treeability_structurability",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_transport",
+            "location": "§3, agreement sets and hyperhyperfinite horizontal relations",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_bits"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Two cases of the shift product partition",
+        "statement": "For a locally countable bipartite Borel graph $G$ on $X$, the product with $[\\mathbb N]^\\mathbb N$ has a vertically invariant Borel partition into a vertically three-colorable and a horizontally two-colorable piece if $E_G$ is hyperhyperfinite. It also suffices that finite-valued Borel tests $f_n$ into a common finite set have Borel two-colorable pairwise agreement sets. For the free shift of $(\\mathbb Z/2)^{*3}$ this works on one invariant Bernoulli-conull set for every vertical parameter.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [40, -10]
+      },
+      {
+        "id": "open_shift_product",
+        "cluster": "treeability_structurability",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [],
+        "title": "Can the product partition be made everywhere?",
+        "statement": "For the free shift graph of $(\\mathbb Z/2)^{*3}$, does the vertical three-color versus horizontal two-color partition exist on the entire product? More generally, which locally countable bipartite Borel graphs admit such partitions?",
+        "strength_tier": 2,
+        "kind": "open_boundary",
+        "horizon_tier": "near_open",
+        "status": "open",
+        "pos": [31, -18]
+      },
+      {
+        "id": "fg_equal_conull",
+        "cluster": "polish_quotients",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_transport",
+            "location": "§4, using Theorem G of hypersmooth.pdf",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_level_process_resets"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Equal iterates are hypersmooth on a conull set",
+        "statement": "For a hyperfinite $E$ and a Borel endomorphism $T$ of $E$, let $x\\mathrel H y$ iff some equal iterates are $E$-related. For every Borel probability there is a conull Borel set on which $H$ is hypersmooth, even without a countability assumption on $T$. A single real eventually dominating the reset threshold almost surely yields the restriction.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-24, 29]
+      },
+      {
+        "id": "fg_mass_embedding",
+        "cluster": "e0_successors",
+        "date": "2026-12-15",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_dual_addendum",
+            "location": "Positive amplifications, mass proposition",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Embedding positive amplifications requires enough mass",
+        "statement": "Let $E,F$ be intermediate finite-cover relations on branches $t,s$. For positive Borel $A,B$ in their countable amplifications, the restriction over $A$ Borel embeds into that over $B$ iff $E\\le_B F$ and $\\widehat\\mu_t(A)\\le\\widehat\\mu_s(B)$, with counting measure in the added coordinate. This is also equivalent to invariant Borel embeddability.",
+        "strength_tier": 1,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-31, -19]
+      },
+      {
+        "id": "fg_product_cancel",
+        "cluster": "e0_successors",
+        "date": "2026-12-15",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_dual_addendum",
+            "location": "Product cancellation corollary",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Cancellation for a fixed intermediate factor",
+        "statement": "Let $E$ be an intermediate finite-cover relation. If $S$ is measure hyperfinite or intermediate on a different branch, then $E\\times R\\le_B E\\times S$ iff $R\\le_B S$, and likewise under measure reducibility. The branch restriction on the target is essential to this formulation.",
+        "strength_tier": 1,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-31, -5]
+      },
+      {
+        "id": "fg_martin_borel",
+        "cluster": "turing_boundedness",
+        "date": "2026-12-26",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_srinivasan",
+            "location": "Theorem 1.1 and §9, Hexagon 2612.09069v1. Formalization reported in the paper, not rerun here.",
+            "verification": "lean_formalized",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Borel Martin’s conjecture, Part I",
+        "statement": "For every Borel $H:2^\\omega\\to2^\\omega$ preserving Turing equivalence, exactly one alternative holds on a Turing cone. Either the degree of $H(x)$ is constant, or $x\\le_T H(x)$. This concerns degree maps admitting a Borel lift. Section 9 reports a Lean derivation of the formalized first-order statement from ZFC.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "proved",
+        "aliases": [
+          "Srinivasan",
+          "Borel Martin I",
+          "2612.09069"
+        ],
+        "pos": [7, 35]
+      },
+      {
+        "id": "fg_cone_constant",
+        "cluster": "turing_boundedness",
+        "date": "2026-12-27",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_cone_notes",
+            "location": "Cone constancy deduction, using the ordinary case of cone-localization.tex",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Cone constancy for maps to amenable targets",
+        "statement": "Using Borel Martin I, every Borel homomorphism from Turing equivalence to $E_0$ is constant modulo $E_0$ on a cone. The growing-degree alternative would give a countable-to-one homomorphism to a hyperfinite relation on a cone. In the constant-degree case, one of countably many target classes captures a cone by Borel determinacy. Cone localization then extends the conclusion to every amenable CBER.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [6, 41]
+      },
+      {
+        "id": "bar_thompson_countable",
+        "cluster": "e0_successors",
+        "date": "2026-12-17",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [
+              "Fujiwara & Jiang-Wu (replaced by direct overlap-operator inequality ||K_p|| <= sqrt(||lambda(p)||))",
+              "Operator-algebra representation theory of Jiang-Wu"
+            ],
+            "location": "Part II, countable-to-one obstruction",
+            "manuscript_id": "ms_vonneumann",
+            "techniques": [
+              "tech_mt03_fixed_factor_amplification",
+              "tech_mt04_overlap_operator",
+              "tech_thompson_disjoint"
+            ],
+            "verification": "ai_audited"
+          }
+        ],
+        "title": "Thompson’s action rules out countable fibers",
+        "statement": "For Thompson’s group $F$ acting on binary configurations on the interior dyadic rationals, the orbit relation is nonamenable. No restriction to a positive Borel set of a free probability-preserving Borel $\\mathbb F_2$ action admits a countable-to-one Borel homomorphism into this relation.",
+        "strength_tier": 2,
+        "kind": "barrier",
+        "horizon_tier": "cliff",
+        "status": "claimed",
+        "pos": [-20, 5]
+      },
+      {
+        "id": "fg_amenable_ideal",
+        "cluster": "amenability_hyperfiniteness",
+        "date": "2026-12-19",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_vn_one",
+            "location": "§4, amenable restrictions",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Amenability in families and on analytic sets",
+        "statement": "Amenability is $\\boldsymbol\\Pi^1_1$-complete in Borel families of CBERs. For fixed $E$, sets covered by invariant Borel amenable restrictions form a $\\boldsymbol\\Pi^1_1$-on-$\\boldsymbol\\Sigma^1_1$ ideal. Every analytic set outside it contains a Cantor set on each nonempty relatively open part of which $E$ is nonamenable. Amenability can be checked on all fibers of an invariant Borel map to a standard Borel space.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [6, -17]
+      },
+      {
+        "id": "fg_amenable_spectrum",
+        "cluster": "e0_successors",
+        "date": "2026-12-19",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_vn_one",
+            "location": "§5, restrictions of a fixed relation",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "One controlling measure or perfectly many disjoint obstructions",
+        "statement": "For a CBER $E$ on a Polish space, either the amenable Borel restrictions are exactly the null sets of one finite quasi-invariant measure, or there is a continuous injection of $2^\\mathbb N\\times2^\\mathbb N$ with vertical Cantor images having disjoint saturations and nonamenability on every nonempty relatively open part. In the latter case amenability is $\\boldsymbol\\Pi^1_1$-complete already for $G_\\delta$ restrictions in Borel families.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-49, -4]
+      },
+      {
+        "id": "fg_common_cantor",
+        "cluster": "e0_successors",
+        "date": "2026-12-20",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_coin_family",
+            "location": "Main theorem",
+            "verification": "ai_audited",
+            "techniques": [
+              "tech_jacobian_rigidity"
+            ],
+            "audits": [
+              {
+                "auditor_manuscript": "ms_successor_families_referee",
+                "verdict": "The referee endorsed the main theorem with clarifications on transport of measures and recovery of the exact group."
+              }
+            ],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Inclusion and incomparability on one Cantor set",
+        "statement": "On one positive Cantor set $K$, a family of $F_\\sigma$ immediate successors $E_I$ indexed by $I\\subseteq\\mathbb N$ has inclusion exactly when the parameters are included. Distinct members are incomparable under both Borel and measure reducibility. Every nonempty parameter gives measured type $\\mathrm{III}_1$. For each member the hyperfinite restrictions are exactly the null ones for the common measure.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-31, 8]
+      },
+      {
+        "id": "fg_weak_successors",
+        "cluster": "e0_successors",
+        "date": "2026-12-20",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_weak",
+            "location": "Main theorem",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Weak reducibility sees inclusion in two successor families",
+        "statement": "There are treeable and nontreeable families of $F_\\sigma$ successors on Cantor space. Within each, $E_I$ admits a countable-to-one Borel homomorphism into $E_J$ iff $E_I\\subseteq E_J$ iff $I\\subseteq J$. Borel reducibility requires $I=J$. All members are successors for Borel and measure reducibility, and none is a successor for weak reducibility.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-34, 12]
+      },
+      {
+        "id": "fg_pmp_common",
+        "cluster": "e0_successors",
+        "date": "2026-12-19",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_pmp_more",
+            "location": "Main theorem",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_admissible_entropy"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "An increasing continuum of probability-preserving successors",
+        "statement": "On a single Cantor probability space there is an increasing family $(R_t)_{0\\le t\\le1}$ of ergodic probability-preserving relations with jointly $F_\\sigma$ graph, pairwise incomparable successors in both orders. Their hyperfinite restrictions are precisely the null sets. Every Borel isomorphism of positive restrictions of any two intermediate CBERs between $R_0$ and $R_1$ preserves unnormalized mass.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-43, -16]
+      },
+      {
+        "id": "bar_successor_thinning",
+        "cluster": "e0_successors",
+        "date": "2026-12-20",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_binary_referee",
+            "location": "§§10–11, additional consequence in the referee report",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Why thinning a shift successor cannot give an amenable successor",
+        "statement": "If $E$ is hyperfinite on every null set for a fixed probability, and nonempty $F$ admits a countable-to-one Borel homomorphism to $E$, there is one probability $\\nu$ on the source for which $\\nu$-hyperfiniteness of $F$ implies Borel hyperfiniteness. In particular any amenable such $F$ is hyperfinite.",
+        "strength_tier": 2,
+        "kind": "barrier",
+        "horizon_tier": "cliff",
+        "status": "claimed",
+        "pos": [-38, 18]
+      },
+      {
+        "id": "fg_continuous_bias",
+        "cluster": "e0_successors",
+        "date": "2026-12-23",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_rank3",
+            "location": "Rank-three model and kernel calculation. Discussion only.",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Continuous bias and a nonamenable kernel",
+        "statement": "The rank-three construction with $\\mathbb F_3=\\langle a_0,a_1,b\\rangle$ proposes a treeable $F_\\sigma$ type $\\mathrm{III}_1$ successor with a genuinely non-almost-periodic Radon–Nikodym cocycle and hyperfiniteness exactly on null restrictions. In the model the canonical kernel comes from $\\langle a_0,a_1\\rangle\\cong\\mathbb F_2$ and is nonamenable. The construction awaits independent verification.",
+        "strength_tier": 1,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-32, 19]
+      },
+      {
+        "id": "fg_join_heights",
+        "cluster": "e0_successors",
+        "date": "2026-12-21",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_joins",
+            "location": "Disjoint-sum argument. Pull back the invariant summands of a reduction.",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Higher successors from disjoint sums",
+        "statement": "For pairwise incomparable Borel successors $(E_i)$ of $E_0$, the sums $E_0\\oplus\\bigoplus_{i\\in I}E_i$ for subsets of a countable index set realize inclusion under Borel reducibility. Between $E_0$ and the full sum every degree has this form. Adding one missing index gives an immediate successor. The assertion concerns that interval, without asserting that the sum is a least upper bound in the entire degree order.",
+        "strength_tier": 1,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [-49, -12]
+      },
+      {
+        "id": "fg_spanning_hf",
+        "cluster": "treeability_structurability",
+        "date": "2026-12-23",
+        "axioms": "ZFC",
+        "proofs": [
+          {
+            "manuscript_id": "ms_spanning",
+            "location": "Finite approximations and the measure-hyperfinite corollary",
+            "verification": "ai_unverified",
+            "techniques": [],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "title": "Every hyperfinite graphing admits a spanning subtreeing",
+        "statement": "Every Borel graphing of a hyperfinite CBER contains a Borel acyclic subgraph with the same connected components. Extend forests through finite approximations, joining components inside each finite induced graph. Consequently every graphing of an amenable CBER admits a Borel spanning subtreeing on an invariant conull set for each probability.",
+        "strength_tier": 2,
+        "kind": "result",
+        "horizon_tier": "frontier",
+        "status": "claimed",
+        "pos": [35, -9]
       }
     ],
     "manuscripts": [
       {
         "audience": "human",
-        "authors": ["Ben Miller (with Sol / Astra)"],
+        "authors": [
+          "B. Miller (with Sol / Astra)"
+        ],
         "date": "2026-12-16",
         "file": "amenability-announcement.pdf",
         "id": "ms_amen_announce",
@@ -8061,7 +9730,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "llm_optimized",
-        "authors": ["Ben Miller (with Sol / Astra)"],
+        "authors": [
+          "B. Miller (with Sol / Astra)"
+        ],
         "date": "2026-12-16",
         "file": "amenability-paper.pdf",
         "id": "ms_amen_paper",
@@ -8071,17 +9742,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Independent AI Referee (GPT-6.3 Astra)"],
+        "authors": [
+          "Independent AI Referee (GPT-6.3 Astra)"
+        ],
         "date": "2026-12-16",
         "file": "amenability-audit(3).tex",
         "id": "ms_amenability_audit_3",
         "role": "referee_report",
         "title": "Independent Audit of Borel Amenability <=> Measure Hyperfiniteness (Slutsky 2612.00062v1) & Research Note",
-        "verification": "ai_audited"
+        "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-20",
         "file": "amenable-tests.pdf",
         "id": "ms_amenable_tests",
@@ -8091,7 +9766,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-20",
         "file": "bernoulli-homomorphisms.pdf",
         "id": "ms_bernoulli_hom",
@@ -8101,37 +9778,45 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-20",
         "file": "biased-successors.pdf",
         "id": "ms_biased_successors",
         "role": "draft",
         "title": "Successors of E_0 from Biased Coins",
-        "verification": "ai_unverified"
+        "verification": "ai_audited"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-24",
         "file": "binary-successors-referee.pdf",
         "id": "ms_binary_referee",
         "role": "referee_report",
         "title": "Independent Referee Report on Binary-Shift Successors & Null-Set Self-Reproduction",
-        "verification": "ai_audited"
+        "verification": "ai_unverified"
       },
       {
         "audience": "human",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-20",
         "file": "binary-successors.pdf",
         "id": "ms_binary_successors",
         "role": "draft",
         "title": "Successors of E_0 from the Binary Shift",
-        "verification": "ai_unverified"
+        "verification": "ai_audited"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-23",
         "file": "borel-cardinal-characteristics-final.pdf",
         "id": "ms_borel_cardinal",
@@ -8141,7 +9826,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "llm_optimized",
-        "authors": ["Ben Miller (with Sol / Astra)"],
+        "authors": [
+          "B. Miller (with Sol / Astra)"
+        ],
         "date": "2026-12-16",
         "file": "bounded-width.pdf",
         "id": "ms_bounded_width",
@@ -8151,7 +9838,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with Sol / Astra)"],
+        "authors": [
+          "B. Miller (with Sol / Astra)"
+        ],
         "date": "2026-12-14",
         "file": "borel-successors-consolidated.pdf",
         "id": "ms_bse26",
@@ -8175,7 +9864,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["K. Slutsky (organizer, AI-produced)"],
+        "authors": [
+          "K. Slutsky (organizer, AI-produced)"
+        ],
         "date": "2026-12-16",
         "file": "CBER solutions combined.pdf (Ch. 14, p. 402, hexagon:2612.04671)",
         "id": "ms_ch14_slutsky",
@@ -8185,7 +9876,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-19",
         "file": "CBER solutions combined.pdf (Ch. 15, p. 430)",
         "id": "ms_ch15_cn",
@@ -8195,7 +9888,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Jason Zesheng Chen"],
+        "authors": [
+          "Jason Zesheng Chen"
+        ],
         "date": "2026-09-17",
         "file": "arXiv:2609.02997v2 (also CBER solutions combined.pdf, Ch. 16, p. 440)",
         "id": "ms_ch16_chen",
@@ -8205,7 +9900,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-19",
         "file": "CBER solutions combined.pdf (Ch. 17 & App., p. 444, 544)",
         "id": "ms_ch17_rec",
@@ -8215,7 +9912,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Tomasz Steifer (mixed human/AI; human understanding: all parts)"],
+        "authors": [
+          "Tomasz Steifer (mixed human/AI; human understanding: all parts)"
+        ],
         "date": "2026-12-09",
         "file": "arXiv:2612.13960 / hexagon:2612.00938v1 (also CBER Ch. 18-19, p. 459)",
         "id": "ms_ch18_steifer",
@@ -8225,7 +9924,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-19",
         "file": "CBER solutions combined.pdf (Ch. 19, p. 479)",
         "id": "ms_ch19_1225",
@@ -8235,7 +9936,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-14",
         "file": "CBER solutions combined.pdf (Ch. 1, p. 4)",
         "id": "ms_ch1_qbi",
@@ -8245,7 +9948,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-19",
         "file": "CBER solutions combined.pdf (Ch. 20, p. 487)",
         "id": "ms_ch20_133",
@@ -8255,7 +9960,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-19",
         "file": "CBER solutions combined.pdf (Ch. 21-22, p. 493)",
         "id": "ms_ch21_struct",
@@ -8265,7 +9972,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-19",
         "file": "CBER solutions combined.pdf (Ch. 23, p. 507)",
         "id": "ms_ch23_compact",
@@ -8275,7 +9984,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-19",
         "file": "CBER solutions combined.pdf (Ch. 24 & App., p. 525, 547)",
         "id": "ms_ch24_gh",
@@ -8285,7 +9996,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Konstantin Slutsky (organizer, AI-produced)"],
+        "authors": [
+          "Konstantin Slutsky (organizer, AI-produced)"
+        ],
         "date": "2026-12-10",
         "file": "hexagon:2612.01012v1 (also CBER Ch. 2, p. 25)",
         "id": "ms_ch2_kalton",
@@ -8295,7 +10008,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-18",
         "file": "CBER solutions combined.pdf (Ch. 3, p. 71)",
         "id": "ms_ch3_418",
@@ -8305,7 +10020,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-18",
         "file": "CBER solutions combined.pdf (Ch. 4, p. 76)",
         "id": "ms_ch4_427",
@@ -8315,7 +10032,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-19",
         "file": "CBER solutions combined.pdf (Ch. 5, p. 83)",
         "id": "ms_ch5_bb",
@@ -8325,7 +10044,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Lean-backed draft (Ch. 6)"],
+        "authors": [
+          "Lean-backed draft (Ch. 6)"
+        ],
         "date": "2026-12-18",
         "file": "CBER solutions combined.pdf (Ch. 6, p. 126, solvable.tex)",
         "id": "ms_ch6_solvable",
@@ -8335,7 +10056,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["M. Lupini"],
+        "authors": [
+          "M. Lupini"
+        ],
         "date": "2026-12-16",
         "file": "CBER solutions combined.pdf (Ch. 7, p. 133)",
         "id": "ms_ch7_lupini",
@@ -8345,17 +10068,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-23",
         "file": "class-separation-audited.tex",
         "id": "ms_class_separation",
         "role": "draft",
         "title": "Class Separation, Localized Row Predicates, and Exact Rejected-Index Growth",
-        "verification": "ai_audited"
+        "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-14",
         "file": "compact-conflicts.tex",
         "id": "ms_compact_conflicts",
@@ -8365,7 +10092,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-20",
         "file": "compact-defect.tex",
         "id": "ms_compact_defect",
@@ -8375,7 +10104,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-24",
         "file": "compact-realizations-final.pdf",
         "id": "ms_compact_realizations",
@@ -8385,7 +10116,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-20",
         "file": "cone-localization.pdf",
         "id": "ms_cone_local",
@@ -8395,7 +10128,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-22",
         "file": "coordinate-orders.tex",
         "id": "ms_coordinate_orders",
@@ -8405,9 +10140,11 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Claude (project note for Ben Miller)"],
+        "authors": [
+          "Claude (project note for B. Miller)"
+        ],
         "date": "2026-12-25",
-        "file": "countable-results.pdf",
+        "file": "countable-results(1).pdf",
         "id": "ms_countable_results",
         "role": "draft",
         "title": "Countable Results on the Increasing Union Problem",
@@ -8415,27 +10152,33 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
-        "date": "2026-12-23",
-        "file": "cyclic-observations-audit.txt (audit assignment)",
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
+        "date": "2026-12-21",
+        "file": "cyclic-observations.tex",
         "id": "ms_cyclic_observations",
-        "role": "provisional_draft",
+        "role": "draft",
         "title": "Observations of Cyclic Orbits and Randomized Eventual Difference",
         "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
-        "date": "2026-12-23",
-        "file": "cyclic-tests-audit.txt (audit assignment)",
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
+        "date": "2026-12-20",
+        "file": "cyclic-tests.tex",
         "id": "ms_cyclic_tests",
-        "role": "provisional_draft",
+        "role": "draft",
         "title": "Cyclic Orbits and Borel Amenability",
         "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-23",
         "file": "diagonal-obstructions-revised.pdf",
         "id": "ms_diag_obstructions",
@@ -8445,17 +10188,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
-        "date": "2026-12-23",
-        "file": "dual-addendum-audit.txt (audit assignment)",
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
+        "date": "2026-12-15",
+        "file": "dual-addendum-final.tex",
         "id": "ms_dual_addendum",
-        "role": "provisional_draft",
-        "title": "Further Consequences of Two Finite-Cover Constructions (Cardinal Algebras & Successor Degrees)",
+        "role": "draft",
+        "title": "Further consequences of two finite-cover constructions",
         "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-23",
         "file": "equality-fibers.tex",
         "id": "ms_equality_fibers",
@@ -8465,17 +10212,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Ben Miller (with Claude)"],
-        "date": "2026-12-26",
-        "file": "even-levels.pdf",
+        "authors": [
+          "B. Miller (with Claude)"
+        ],
+        "date": "2026-12-27",
+        "file": "g0-even-levels(1).pdf",
         "id": "ms_even_levels_g0",
         "role": "draft",
         "title": "The G_0 Dichotomy at Even Levels of the Projective Hierarchy",
-        "verification": "ai_unverified"
+        "verification": "ai_audited"
       },
       {
         "audience": "human",
-        "authors": ["Ben Miller (with ChatGPT)"],
+        "authors": [
+          "B. Miller (with ChatGPT)"
+        ],
         "date": "2026-10-19",
         "file": "even_projective_g0.pdf",
         "id": "ms_even_projective_g0_oct",
@@ -8485,27 +10236,33 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Patrick Lutz (via GPT-6.3 Astra Max)"],
+        "authors": [
+          "Patrick Lutz (via GPT-6.3 Astra Max)"
+        ],
         "date": "2026-12-17",
         "file": "finite-approximations-audit.pdf",
         "id": "ms_fa_audit",
         "role": "audit_and_extension",
         "title": "Independent Audit and Research Note: Finite Approximations of CBERs",
-        "verification": "ai_audited"
+        "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Independent AI Referee (GPT-6.3 Astra)"],
+        "authors": [
+          "Independent AI Referee (GPT-6.3 Astra)"
+        ],
         "date": "2026-12-15",
         "file": "finite-covers-review.tex",
         "id": "ms_finite_covers_review",
         "role": "referee_report",
         "title": "Independent Referee Review: Successors of E_0 from Finite Covers",
-        "verification": "ai_audited"
+        "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-23",
         "file": "free-group-overlap.pdf",
         "id": "ms_free_group_overlap",
@@ -8515,17 +10272,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Ben Miller (with Claude)"],
-        "date": "2026-12-26",
-        "file": "g0-odd-levels.pdf",
+        "authors": [
+          "B. Miller (with Claude)"
+        ],
+        "date": "2026-12-27",
+        "file": "g0-odd-levels(3).pdf",
         "id": "ms_g0_odd_levels",
         "role": "draft",
         "title": "The G_0 Dichotomy at Odd Levels of the Projective Hierarchy",
-        "verification": "ai_unverified"
+        "verification": "ai_audited"
       },
       {
         "audience": "human",
-        "authors": ["Jan Grebik (with GPT-6.3 Astra)"],
+        "authors": [
+          "Jan Grebik (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-18",
         "file": "Borel-and-measure-reducibility-proofs.pdf",
         "id": "ms_g26_bmr",
@@ -8591,7 +10352,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Xing-Yu Hu"],
+        "authors": [
+          "Xing-Yu Hu"
+        ],
         "date": "2026-12-01",
         "file": "arXiv:2612.11812v1 [math.LO]",
         "id": "ms_hu_graphings",
@@ -8601,7 +10364,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-23",
         "file": "hyperfinite-fibers.tex",
         "id": "ms_hyperfinite_fibers",
@@ -8611,7 +10376,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with Claude)"],
+        "authors": [
+          "Alexander Kechris (with Claude)"
+        ],
         "date": "2026-12-24",
         "file": "hypersmooth.pdf",
         "id": "ms_hypersmooth_sigma12",
@@ -8621,7 +10388,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-22",
         "file": "integer-cocycles-width.tex",
         "id": "ms_integer_cocycles_width",
@@ -8631,7 +10400,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-21",
         "file": "intrinsic-defect.tex",
         "id": "ms_intrinsic_defect",
@@ -8641,7 +10412,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-23",
         "file": "joint-reflection.tex",
         "id": "ms_joint_reflection",
@@ -8664,7 +10437,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (with GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-17",
         "file": "Email thread (Alekos, Dec 17)",
         "id": "ms_kechris_sigma12",
@@ -8687,17 +10462,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-22",
         "file": "local-ranks-audited.tex",
         "id": "ms_local_ranks",
         "role": "draft",
         "title": "Uniform Sequential Local Coloring and Continuous Obstructions for Rejected Entries",
-        "verification": "ai_audited"
+        "verification": "ai_unverified"
       },
       {
         "audience": "human",
-        "authors": ["Martino Lupini (with ChatGPT / Codex / Claude)"],
+        "authors": [
+          "Martino Lupini (with ChatGPT / Codex / Claude)"
+        ],
         "date": "2026-12-24",
         "file": "Hypersmooth-unions-revised.pdf",
         "id": "ms_lupini_hypersmooth",
@@ -8707,7 +10486,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Ben Miller (with Sol / Astra)"],
+        "authors": [
+          "B. Miller (with Sol / Astra)"
+        ],
         "date": "2026-12-16",
         "file": "measure-hyperfiniteness.pdf (also CBER Ch. 11, p. 326)",
         "id": "ms_meas_hyp",
@@ -8717,9 +10498,11 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Ben Miller"],
+        "authors": [
+          "B. Miller"
+        ],
         "date": "2026-12-22",
-        "file": "Email thread (Ben Miller, Dec 22, 2026)",
+        "file": "Email thread (B. Miller, Dec 22, 2026)",
         "id": "ms_miller_dec22_emails",
         "role": "email_note",
         "title": "Intermediate Anti-Basis Classes & Invariant-Measure Hyperfiniteness vs. Borel von Neumann",
@@ -8727,7 +10510,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Jan Grebik (with GPT-6.3 Astra)"],
+        "authors": [
+          "Jan Grebik (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-21",
         "file": "No-Borel-successor-basis.pdf",
         "id": "ms_no_borel_basis",
@@ -8737,7 +10522,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Alexander Kechris (via GPT-6.3 Astra)"],
+        "authors": [
+          "Alexander Kechris (via GPT-6.3 Astra)"
+        ],
         "date": "2026-12-17",
         "file": "ordered-lotteries.pdf",
         "id": "ms_ordered_lotteries",
@@ -8747,7 +10534,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-22",
         "file": "ordered-unions.tex",
         "id": "ms_ordered_unions",
@@ -8757,17 +10546,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
-        "date": "2026-12-23",
-        "file": "astra-agreement-audit.txt (audit assignment)",
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
+        "date": "2026-12-20",
+        "file": "agreement.tex",
         "id": "ms_product_agreement",
-        "role": "provisional_draft",
+        "role": "draft",
         "title": "Treeings of Products and Agreement of Borel Colorings",
         "verification": "ai_unverified"
       },
       {
         "audience": "human",
-        "authors": ["Ben Miller (with ChatGPT & Gemini)"],
+        "authors": [
+          "B. Miller (with ChatGPT & Gemini)"
+        ],
         "date": "2026-10-14",
         "file": "projectivegzero.pdf",
         "id": "ms_projective_g0_oct",
@@ -8777,7 +10570,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-21",
         "file": "proper-subtrees.tex",
         "id": "ms_proper_subtrees",
@@ -8787,7 +10582,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-23",
         "file": "quotient-fibers.tex",
         "id": "ms_quotient_fibers",
@@ -8797,27 +10594,33 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Ben Miller (with Claude, ChatGPT & Gemini)"],
-        "date": "2026-12-26",
-        "file": "relative-amenability-v5.pdf",
+        "authors": [
+          "B. Miller"
+        ],
+        "date": "2026-12-27",
+        "file": "relative-dichotomy.tex",
         "id": "ms_relative_amenability",
         "role": "draft",
-        "title": "Relative Amenability of Countable Borel Equivalence Relations",
-        "verification": "ai_unverified"
+        "title": "A relative von Neumann dichotomy for countable Borel equivalence relations",
+        "verification": "ai_audited"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
-        "date": "2026-12-23",
-        "file": "row-selection-audit.txt (audit assignment)",
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
+        "date": "2026-12-20",
+        "file": "row-selection.tex",
         "id": "ms_row_selection",
-        "role": "provisional_draft",
+        "role": "draft",
         "title": "Selecting Rows of Finite Partitions (and the Relation J)",
         "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-24",
         "file": "sequential-ranks.tex",
         "id": "ms_sequential_ranks",
@@ -8827,7 +10630,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-15",
         "file": "sigma12gzero(20261215-225038).tex",
         "id": "ms_sigma12_g0",
@@ -8837,7 +10642,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-24",
         "file": "smooth-bases.pdf",
         "id": "ms_smooth_bases",
@@ -8847,7 +10654,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Independent AI Referee (GPT-6.3 Astra)"],
+        "authors": [
+          "Independent AI Referee (GPT-6.3 Astra)"
+        ],
         "date": "2026-12-24",
         "file": "smooth-bases-referee-report.tex; smooth-bases-second-audit.tex",
         "id": "ms_smooth_bases_referee",
@@ -8857,7 +10666,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-21",
         "file": "splitting-degrees.tex",
         "id": "ms_splitting_degrees",
@@ -8867,17 +10678,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Independent AI Referee (GPT-6.3 Astra)"],
+        "authors": [
+          "Independent AI Referee (GPT-6.3 Astra)"
+        ],
         "date": "2026-12-14",
         "file": "successor-audit.tex",
         "id": "ms_successor_audit",
         "role": "referee_report",
         "title": "Independent Audit of the Original Borel Successor of E_0 & Dynamical Small-Set Expansion",
-        "verification": "ai_audited"
+        "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with Sol / Astra)"],
+        "authors": [
+          "B. Miller (with Sol / Astra)"
+        ],
         "date": "2026-12-15",
         "file": "successorbasis.pdf (also CBER Ch. 8, p. 172)",
         "id": "ms_successor_basis",
@@ -8887,17 +10702,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Independent AI Referee (GPT-6.3 Astra)"],
+        "authors": [
+          "Independent AI Referee (GPT-6.3 Astra)"
+        ],
         "date": "2026-12-15",
         "file": "successor-basis-audit.tex",
         "id": "ms_successor_basis_audit",
         "role": "referee_report",
         "title": "Independent Audit: Projective Separability and the Failure of Successor Bases",
-        "verification": "ai_audited"
+        "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Independent AI Referee (GPT-6.3 Astra)"],
+        "authors": [
+          "Independent AI Referee (GPT-6.3 Astra)"
+        ],
         "date": "2026-12-19",
         "file": "successor-families-referee.pdf",
         "id": "ms_successor_families_referee",
@@ -8907,27 +10726,33 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
-        "date": "2026-12-23",
-        "file": "astra-successor-forcing-audit.txt (audit assignment)",
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
+        "date": "2026-12-20",
+        "file": "successor-forcing.tex",
         "id": "ms_successor_forcing",
-        "role": "provisional_draft",
+        "role": "draft",
         "title": "Successors of E_0 and the Ideal of Hyperfinite Restrictions",
         "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
-        "date": "2026-12-23",
-        "file": "astra-quotient-audit.txt (audit assignment)",
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
+        "date": "2026-12-20",
+        "file": "quotient-fibers.tex",
         "id": "ms_successor_quotients",
-        "role": "provisional_draft",
+        "role": "draft",
         "title": "Hyperfinite Kernels and Successors of E_0",
         "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Independent AI Referee (GPT-6.3 Astra)"],
+        "authors": [
+          "Independent AI Referee (GPT-6.3 Astra)"
+        ],
         "date": "2026-12-15",
         "file": "successorproofs-review.tex",
         "id": "ms_successorproofs_review",
@@ -8937,7 +10762,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with Sol / Astra)"],
+        "authors": [
+          "B. Miller (with Sol / Astra)"
+        ],
         "date": "2026-12-15",
         "file": "successors.pdf (also CBER Ch. 8, p. 204)",
         "id": "ms_successors",
@@ -8947,29 +10774,35 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
-        "date": "2026-12-23",
-        "file": "tail-translations-audit.txt (audit assignment)",
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
+        "date": "2026-12-20",
+        "file": "tail-translations.tex",
         "id": "ms_tail_translations",
-        "role": "provisional_draft",
+        "role": "draft",
         "title": "Hyperfiniteness of Eventual Translations",
         "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-20",
-        "file": "treeable-nonbounded.pdf (email synopsis)",
+        "file": "treeable-nonbounded.tex",
         "id": "ms_treeable_nbb",
         "role": "draft",
         "title": "Treeable Equivalence Relations That Fail Borel Boundedness",
-        "verification": "email_claim"
+        "verification": "ai_unverified"
       },
       {
         "audience": "hybrid",
-        "authors": ["Patrick Lutz (with GPT-6.3 Astra)"],
+        "authors": [
+          "Patrick Lutz (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-20",
-        "file": "CBER solutions combined.pdf (Ch. 5, p. 118)",
+        "file": "Turing_equivalence_and_Borel_boundedness.pdf",
         "id": "ms_turing_nbb",
         "role": "draft",
         "title": "Turing Equivalence Is Not Borel Bounded",
@@ -8977,7 +10810,9 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-20",
         "file": "uniform-defect.tex",
         "id": "ms_uniform_defect",
@@ -8987,17 +10822,21 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "hybrid",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-23",
         "file": "upper-row-reviewed.tex",
         "id": "ms_upper_row",
         "role": "draft",
         "title": "Upper-Row Constructions and Ulm-Type Dichotomies at the First Limit",
-        "verification": "ai_audited"
+        "verification": "ai_unverified"
       },
       {
         "audience": "human",
-        "authors": ["Ben Miller (with GPT-6.3 Astra)"],
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
         "date": "2026-12-17",
         "file": "vonneumann-II.pdf (also CBER Ch. 8, p. 226-240)",
         "id": "ms_vonneumann",
@@ -9007,13 +10846,317 @@ window.ISLAND_DATA = {
       },
       {
         "audience": "human",
-        "authors": ["Yang Zheng"],
+        "authors": [
+          "Yang Zheng"
+        ],
         "date": "2026-12-19",
         "file": "arXiv:2612.31785v1 [math.LO]",
         "id": "ms_zheng_l1",
         "role": "preprint",
         "title": "A Countable Borel Equivalence Relation Strictly Between E_0 and R^N / l^1",
         "verification": "human_checked"
+      },
+      {
+        "id": "ms_relative_stronger",
+        "audience": "human",
+        "file": "relative-strengthenings.tex",
+        "title": "Strengthenings of relative amenability for countable Borel equivalence relations",
+        "verification": "ai_audited",
+        "role": "draft",
+        "date": "2026-12-27",
+        "authors": [
+          "B. Miller"
+        ]
+      },
+      {
+        "id": "ms_relative_audit",
+        "audience": "human",
+        "file": "relative-final-audit.tex",
+        "title": "Final audit of the two relative amenability papers",
+        "verification": "ai_unverified",
+        "role": "audit",
+        "date": "2026-12-27",
+        "authors": []
+      },
+      {
+        "id": "ms_line",
+        "audience": "human",
+        "file": "nonbranching-over-the-line.tex",
+        "title": "Nonbranching over the line",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-26",
+        "authors": []
+      },
+      {
+        "id": "ms_subset",
+        "audience": "human",
+        "file": "amenability-on-subsets.tex",
+        "title": "Amenability on subsets",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-26",
+        "authors": []
+      },
+      {
+        "id": "ms_binary_test",
+        "audience": "human",
+        "file": "binary-shift-test.tex",
+        "title": "A binary shift test for hereditary relative amenability",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-26",
+        "authors": []
+      },
+      {
+        "id": "ms_hyper_width",
+        "audience": "human",
+        "file": "hyper-finite-width.tex",
+        "title": "Increasing unions of finite-width equivalence relations",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-27",
+        "authors": []
+      },
+      {
+        "id": "ms_iterate",
+        "audience": "human",
+        "file": "iterating-width.tex",
+        "title": "Iterating finite width and approximating amenability",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-27",
+        "authors": []
+      },
+      {
+        "id": "ms_round",
+        "audience": "human",
+        "file": "rounding-and-exhaustion.tex",
+        "title": "Rounding finite lists and exhausting the amenable relations",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-27",
+        "authors": []
+      },
+      {
+        "id": "ms_order",
+        "audience": "human",
+        "file": "order-closure.tex",
+        "title": "Closure under unions, integer orders and homomorphisms",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-21",
+        "authors": []
+      },
+      {
+        "id": "ms_mixed",
+        "audience": "human",
+        "file": "mixed-hyperfiniteness.tex",
+        "title": "Hyperfiniteness for mixtures of measure and category",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-20",
+        "authors": []
+      },
+      {
+        "id": "ms_applications_audit",
+        "audience": "human",
+        "file": "g0-applications-audit.tex",
+        "title": "The projective G₀ dichotomies — review and sharp bounds",
+        "verification": "ai_unverified",
+        "role": "audit",
+        "date": "2026-12-27",
+        "authors": []
+      },
+      {
+        "id": "ms_closure_audit",
+        "audience": "human",
+        "file": "closure-revision-audit.tex",
+        "title": "Closure, Souslin representations and cofinalities — revision audit",
+        "verification": "ai_unverified",
+        "role": "audit",
+        "date": "2026-12-27",
+        "authors": []
+      },
+      {
+        "id": "ms_closure",
+        "audience": "human",
+        "file": "closure-souslin-clubs(1).pdf",
+        "title": "Closure, Souslin representations, and the club quantifier in the projective hierarchy",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-27",
+        "authors": []
+      },
+      {
+        "id": "ms_uniform_new",
+        "audience": "human",
+        "file": "uniformgzero(20261226-190957).tex",
+        "title": "Two generalizations of the G₀ dichotomy",
+        "verification": "ai_audited",
+        "role": "draft",
+        "date": "2026-12-26",
+        "authors": [
+          "B. Miller"
+        ]
+      },
+      {
+        "id": "ms_sigma_new",
+        "audience": "human",
+        "file": "sigma12gzero(20261226-190959).tex",
+        "title": "Two more generalizations of the G₀ dichotomy",
+        "verification": "ai_audited",
+        "role": "draft",
+        "date": "2026-12-26",
+        "authors": [
+          "B. Miller"
+        ]
+      },
+      {
+        "id": "ms_revision",
+        "audience": "human",
+        "file": "g0-revision-report.pdf",
+        "title": "What changed in the two papers",
+        "verification": "ai_unverified",
+        "role": "audit",
+        "date": "2026-12-26",
+        "authors": []
+      },
+      {
+        "id": "ms_transport",
+        "audience": "human",
+        "file": "transported-bits.tex",
+        "title": "Transported bits and shift partitions",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-27",
+        "authors": []
+      },
+      {
+        "id": "ms_shift",
+        "audience": "human",
+        "file": "Shift-partition-3.pdf",
+        "title": "A shift partition obstruction",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-27",
+        "authors": [
+          "Zoltán Vidnyánszky"
+        ]
+      },
+      {
+        "id": "ms_srinivasan",
+        "audience": "human",
+        "file": "2612.09069v1.pdf",
+        "title": "Part I of Martin’s conjecture for Borel functions",
+        "verification": "lean_formalized",
+        "role": "preprint",
+        "date": "2026-12-26",
+        "authors": [
+          "Keshav Srinivasan"
+        ]
+      },
+      {
+        "id": "ms_cone_notes",
+        "audience": "human",
+        "file": "Research discussion, December 27",
+        "title": "Consequences of Borel Martin I for homomorphisms on cones",
+        "verification": "ai_unverified",
+        "role": "discussion",
+        "date": "2026-12-27",
+        "authors": []
+      },
+      {
+        "id": "ms_vn_one",
+        "audience": "human",
+        "file": "vonneumann-I-corollaries.tex",
+        "title": "The von Neumann conjecture for countable Borel equivalence relations I",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-19",
+        "authors": [
+          "B. Miller"
+        ]
+      },
+      {
+        "id": "ms_necessary",
+        "audience": "human",
+        "file": "amenable-successor-test-revised.tex",
+        "title": "A necessary condition for amenable successors",
+        "verification": "ai_audited",
+        "role": "draft",
+        "date": "2026-12-20",
+        "authors": []
+      },
+      {
+        "id": "ms_coin_family",
+        "audience": "human",
+        "file": "successor-families-revised.tex",
+        "title": "Successor families on one Cantor set",
+        "verification": "ai_audited",
+        "role": "draft",
+        "date": "2026-12-20",
+        "authors": []
+      },
+      {
+        "id": "ms_pmp_more",
+        "audience": "human",
+        "file": "pmp-successor-addendum.tex",
+        "title": "Preserving the mass of positive restrictions",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-20",
+        "authors": []
+      },
+      {
+        "id": "ms_weak",
+        "audience": "human",
+        "file": "weak-successors.tex",
+        "title": "Weak reducibility and nontreeable successors of E₀",
+        "verification": "ai_unverified",
+        "role": "draft",
+        "date": "2026-12-20",
+        "authors": []
+      },
+      {
+        "id": "ms_randomness",
+        "audience": "human",
+        "file": "successor-randomness.txt",
+        "title": "Randomness notions giving a successor of E₀ for the fair binary shift of F₂",
+        "verification": "ai_unverified",
+        "role": "note",
+        "date": "2026-12-20",
+        "authors": []
+      },
+      {
+        "id": "ms_rank3",
+        "audience": "human",
+        "file": "Research discussion, December 23",
+        "title": "Continuous bias, kernels and the Maharam extension",
+        "verification": "ai_unverified",
+        "role": "discussion",
+        "date": "2026-12-23",
+        "authors": []
+      },
+      {
+        "id": "ms_joins",
+        "audience": "human",
+        "file": "Research discussion, December 21",
+        "title": "Disjoint sums and higher successors",
+        "verification": "ai_unverified",
+        "role": "discussion",
+        "date": "2026-12-21",
+        "authors": []
+      },
+      {
+        "id": "ms_spanning",
+        "audience": "human",
+        "file": "Research discussion, December 23",
+        "title": "Measure subtreeability of graphings and relations",
+        "verification": "ai_unverified",
+        "role": "discussion",
+        "date": "2026-12-23",
+        "authors": []
       }
     ],
     "techniques": [
@@ -9236,6 +11379,48 @@ window.ISLAND_DATA = {
         "description": "Equivariant tree-operator recursion and uniform ordinal-parametrized separation for higher-projective dichotomies.",
         "id": "tech_uniform_tree_ops",
         "name": "Equivariant Tree Operators & Uniform Ordinal Reflection"
+      },
+      {
+        "id": "tech_transversal",
+        "color": "#e58843",
+        "description": "Mark a subset of a class that meets each smaller class at most once. Moving the base point inside the mark converts transversality into ordinary amenability.",
+        "name": "Partial transversals"
+      },
+      {
+        "id": "tech_line",
+        "color": "#ce9359",
+        "description": "Separate labels with positive mass from diffuse labels and test the former through their stabilizers.",
+        "name": "Equivariant labels on the line"
+      },
+      {
+        "id": "tech_atoms",
+        "color": "#f4b545",
+        "description": "Track the largest atom of a probability kernel as its rows approach invariance. A positive lower bound may depend on the point and the row.",
+        "name": "Persistent atoms"
+      },
+      {
+        "id": "tech_matching",
+        "color": "#f98e62",
+        "description": "Replace each point by more and more copies. Compare two rows by counting the entries left unmatched modulo a simpler relation.",
+        "name": "Matching finite rows"
+      },
+      {
+        "id": "tech_round",
+        "color": "#e09d45",
+        "description": "Record which members of a finite list miss an edge and sample the index set to force a shattered subset if bounded loss fails.",
+        "name": "Sampling failure patterns"
+      },
+      {
+        "id": "tech_club",
+        "color": "#19b9b6",
+        "description": "Restrict the presenting tree to countably many ordinals. On a club, the local color of each fixed point agrees with its global color.",
+        "name": "Color stabilization on clubs"
+      },
+      {
+        "id": "tech_bits",
+        "color": "#51ae78",
+        "description": "Track how a single bit flip moves under successive updates. Approximate coboundaries would give forbidden finite choices determined by the future.",
+        "name": "Transported bits"
       }
     ],
     "edges": [
@@ -9751,9 +11936,9 @@ window.ISLAND_DATA = {
       },
       {
         "from": "fg_continuum_borel_successors",
-        "note": "Refutes countable basis for non-hyperfinite CBERs (least size is continuum).",
+        "note": "Part (i) has a negative answer. A basis must represent continuum many incomparable minimal degrees.",
         "to": "prob_kechris_8_48",
-        "type": "resolves"
+        "type": "partial_resolves"
       },
       {
         "from": "fg_cu01_commuting_pair_coboundary",
@@ -9886,12 +12071,6 @@ window.ISLAND_DATA = {
         "note": "Supplies the quantitative overlap inequality ||K_p|| <= sqrt(||lambda(p)||) underlying the countable-to-1 obstruction in von Neumann II.",
         "to": "fg_von_neumann_cber",
         "type": "implies"
-      },
-      {
-        "from": "fg_g0_even_levels",
-        "note": "Depends on odd-level closure, Souslin representations, and cofinality results.",
-        "to": "fg_g0_odd_levels",
-        "type": "depends_on"
       },
       {
         "from": "fg_g0_even_levels",
@@ -10111,9 +12290,9 @@ window.ISLAND_DATA = {
       },
       {
         "from": "fg_lossless_measure_successor",
-        "note": "Resolves existence of a measure-reducibility successor of E_0.",
+        "note": "The construction supplies an immediate successor under measure reducibility.",
         "to": "prob_cm17_successor",
-        "type": "resolves"
+        "type": "partial_resolves"
       },
       {
         "from": "fg_lupini_hypersmooth_unions",
@@ -10135,9 +12314,9 @@ window.ISLAND_DATA = {
       },
       {
         "from": "fg_no_borel_basis_uncond",
-        "note": "Removes measure-hyperfinite => hyperfinite caveat via level-dependent biased coins.",
+        "note": "A different example addresses the Borel order without assuming amenability implies hyperfiniteness.",
         "to": "fg_no_successor_basis",
-        "type": "strengthens"
+        "type": "relates_to"
       },
       {
         "from": "fg_no_borel_basis_uncond",
@@ -10375,7 +12554,7 @@ window.ISLAND_DATA = {
       },
       {
         "from": "fg_pr08_cyclic_density_one",
-        "note": "Density-one vs. cofinite cyclic subgroup model linked to the universal amenable test.",
+        "note": "The conjugacy model supplies a second universal object under Borel embeddings.",
         "to": "ut_universal_amenable_test",
         "type": "relates_to"
       },
@@ -10567,9 +12746,9 @@ window.ISLAND_DATA = {
       },
       {
         "from": "fg_turing_not_bb",
-        "note": "Answers Problem 8.25(ii) negatively in ZFC via random forcing + paired Cohen table.",
+        "note": "Part (ii) fails. Turing equivalence is not Borel bounded.",
         "to": "prob_kechris_8_25",
-        "type": "resolves"
+        "type": "partial_resolves"
       },
       {
         "from": "fg_vf01_nonstandard_isometric_counterexample",
@@ -10579,9 +12758,9 @@ window.ISLAND_DATA = {
       },
       {
         "from": "fg_von_neumann_cber",
-        "note": "Resolves Problem 8.48(ii): positive for classwise injective, negative for countable-to-1 via Thompson's group F.",
+        "note": "Part (ii) holds with classwise injective homomorphisms as comparison, but fails for Borel reductions by the countable-to-one obstruction.",
         "to": "prob_kechris_8_48",
-        "type": "resolves"
+        "type": "partial_resolves"
       },
       {
         "from": "fg_width_and_unions",
@@ -10765,9 +12944,9 @@ window.ISLAND_DATA = {
       },
       {
         "from": "open_hhf_from_lupini_obstruction",
-        "note": "A positive construction would settle the Increasing Union Problem negatively and make hyperfiniteness Sigma^1_2-complete.",
+        "note": "A countable counterexample would refute the union conjecture.",
         "to": "prob_cber_union",
-        "type": "implies"
+        "type": "relates_to"
       },
       {
         "from": "open_non_ap_rn_cocycles",
@@ -10777,7 +12956,7 @@ window.ISLAND_DATA = {
       },
       {
         "from": "open_nonbounded_successor",
-        "note": "Must have uncountably many disjoint invariant restrictions bireducible with itself.",
+        "note": "The disjoint restrictions conclusion here assumes failure of hyperfiniteness for some probability.",
         "to": "fg_treeable_nonbounded",
         "type": "open_boundary_of"
       },
@@ -10819,9 +12998,9 @@ window.ISLAND_DATA = {
       },
       {
         "from": "open_relative_vn",
-        "note": "Relative formulation motivated by the von Neumann dichotomy and prescribed marginals.",
+        "note": "Pullbacks describe which fibers can hide nonamenability.",
         "to": "fg_smooth_mixing_bases",
-        "type": "open_boundary_of"
+        "type": "relates_to"
       },
       {
         "from": "open_sdq01_canonical_root_test",
@@ -10897,9 +13076,9 @@ window.ISLAND_DATA = {
       },
       {
         "from": "ut_universal_amenable_test",
-        "note": "Connects to finite-list amenability and random coalescence.",
+        "note": "The randomized version of the test detects coalescence.",
         "to": "fg_rand_coalescence_char",
-        "type": "depends_on"
+        "type": "relates_to"
       },
       {
         "from": "ut_universal_amenable_test",
@@ -11035,13 +13214,13 @@ window.ISLAND_DATA = {
       },
       {
         "from": "fg_relative_vn",
-        "note": "Gives a relative von Neumann dichotomy for countable Borel equivalence relations.",
+        "note": "The single extension reduces the hereditary quantifier to an ordinary amenability test.",
         "to": "open_relative_vn",
-        "type": "resolves"
+        "type": "depends_on"
       },
       {
         "from": "fg_relative_vn",
-        "note": "The analogue for amenability. The earlier dichotomy also shows when the relation on partial transversals is smooth.",
+        "note": "Smoothness and amenability of the same partial-transversal relation govern the two relative dichotomies.",
         "to": "bg_ccm16_smooth_ideal",
         "type": "relates_to"
       },
@@ -11053,9 +13232,9 @@ window.ISLAND_DATA = {
       },
       {
         "from": "bar_relative_restrictions",
-        "note": "Rules out a version of the dichotomy that only looks at Borel restrictions.",
+        "note": "Relative amenability on every restriction is weaker than the hereditary condition.",
         "to": "fg_relative_vn",
-        "type": "blocks_strategy"
+        "type": "relates_to"
       },
       {
         "from": "fg_relative_property_t",
@@ -11077,15 +13256,15 @@ window.ISLAND_DATA = {
       },
       {
         "from": "open_relative_subrelations",
-        "note": "Asks whether the extensions in the definition of hereditary relative amenability are needed.",
+        "note": "Testing subrelations on the original space alone misses transverse witnesses.",
         "to": "fg_relative_vn",
-        "type": "open_boundary_of"
+        "type": "blocks_strategy"
       },
       {
         "from": "open_relative_subgroups",
-        "note": "Asks whether subgroups are enough to decide the condition on the coset space.",
+        "note": "Subgroup orbits test too few subsets.",
         "to": "fg_relative_coset_spaces",
-        "type": "open_boundary_of"
+        "type": "blocks_strategy"
       },
       {
         "from": "fg_g0_odd_levels",
@@ -11128,6 +13307,660 @@ window.ISLAND_DATA = {
         "note": "The trees are built on the well-ordered set from the closure theorem.",
         "to": "fg_odd_level_closure",
         "type": "depends_on"
+      },
+      {
+        "from": "open_relative_subrelations",
+        "to": "open_relative_subgroups",
+        "type": "depends_on",
+        "note": "The internal counterexample uses the subgroup constructed for the coset counterexample."
+      },
+      {
+        "from": "fg_relative_chain",
+        "to": "open_relative_subrelations",
+        "type": "extends",
+        "note": "The distinction between internal and hereditary amenability is one of five strict steps."
+      },
+      {
+        "from": "fg_relative_chain",
+        "to": "fg_relative_extensive_amenability",
+        "type": "relates_to",
+        "note": "Extensive relative amenability lies strictly above hereditary relative amenability."
+      },
+      {
+        "from": "fg_relative_chain",
+        "to": "bar_relative_restrictions",
+        "type": "relates_to",
+        "note": "The hierarchy also separates testing restrictions from testing all subrelations."
+      },
+      {
+        "from": "fg_diffuse_witness",
+        "to": "open_relative_subrelations",
+        "type": "relates_to",
+        "note": "Explains how a transverse witness evades every internal test."
+      },
+      {
+        "from": "fg_diffuse_witness",
+        "to": "fg_von_neumann_cber",
+        "type": "relates_to",
+        "note": "Gives a relative obstruction to countable fibers."
+      },
+      {
+        "from": "fg_line_stabilizers",
+        "to": "open_relative_subrelations",
+        "type": "relates_to",
+        "note": "Diffuse labels explain the role of the underlying action in the separation."
+      },
+      {
+        "from": "fg_width_atoms",
+        "to": "open_amen_finite_width",
+        "type": "reframes",
+        "note": "The remaining issue is whether the kernel can retain atoms at every point."
+      },
+      {
+        "from": "fg_width_atoms",
+        "to": "prob_hyp_vs_amen",
+        "type": "relates_to",
+        "note": "The atomicity condition asks for an intermediate approximation property."
+      },
+      {
+        "from": "fg_width_arrays",
+        "to": "fg_width_atoms",
+        "type": "extends",
+        "note": "At the first stage one can equivalently require finite columns and bounded supports."
+      },
+      {
+        "from": "fg_width_escape",
+        "to": "fg_cu06_single_test_width_stages",
+        "type": "extends",
+        "note": "At finite width a single escape suffices. The two tests stay uniform in the subrelation."
+      },
+      {
+        "from": "fg_width_hardness",
+        "to": "fg_width_escape",
+        "type": "depends_on",
+        "note": "An escaping parameter gives a finite-width restriction suitable for the hardness criterion."
+      },
+      {
+        "from": "fg_width_hardness",
+        "to": "fg_hf05_pi12_hardness_dichotomy",
+        "type": "relates_to",
+        "note": "Both turn a failure of closure into a complexity lower bound."
+      },
+      {
+        "from": "open_width_union",
+        "to": "fg_width_hardness",
+        "type": "open_boundary_of",
+        "note": "A negative answer would already force completeness of the first stage."
+      },
+      {
+        "from": "open_width_union",
+        "to": "open_cuq02_c1_equals_c2",
+        "type": "relates_to",
+        "note": "The analogous question for the hierarchy starting with hyperfinite relations has a different base."
+      },
+      {
+        "from": "fg_width_linear",
+        "to": "fg_cu06_single_test_width_stages",
+        "type": "generalizes",
+        "note": "Taking $M=1$ recovers the linear bound for unions starting with hyperfiniteness."
+      },
+      {
+        "from": "fg_width_cohom",
+        "to": "open_cuq03_hhf_h2_vanishing",
+        "type": "partial_progress_on",
+        "note": "Strong width two gives vanishing from degree four and approximation in degree two. Exact vanishing in degree two remains open."
+      },
+      {
+        "from": "fg_width_cohom",
+        "to": "fg_cu09_second_cohomology_lim1",
+        "type": "relates_to",
+        "note": "The derived-limit formulation asks for an exact splitting."
+      },
+      {
+        "from": "fg_width_lift",
+        "to": "fg_cu07_quotient_fibres_compressible",
+        "type": "generalizes",
+        "note": "The measured source may be any amenable relation and the width bound is preserved."
+      },
+      {
+        "from": "fg_matching_rank",
+        "to": "open_adq04_closure_amenability",
+        "type": "partial_progress_on",
+        "note": "The hierarchy is closed under the two operations after taking the union of all countable stages."
+      },
+      {
+        "from": "fg_matching_rank",
+        "to": "fg_width_arrays",
+        "type": "extends",
+        "note": "Two increasing unions cost one matching step."
+      },
+      {
+        "from": "fg_matching_rank",
+        "to": "prob_hf_over_hf",
+        "type": "relates_to",
+        "note": "Matching accommodates an integer order without asserting a hyperfinite exhaustion."
+      },
+      {
+        "from": "fg_matching_fixed",
+        "to": "fg_matching_rank",
+        "type": "extends",
+        "note": "A bound on the kernel relation is a global hypothesis across all fibers."
+      },
+      {
+        "from": "open_matching_exhaustion",
+        "to": "fg_matching_fixed",
+        "type": "open_boundary_of",
+        "note": "Exhaustion would imply stabilization at a countable stage."
+      },
+      {
+        "from": "fg_rounding",
+        "to": "open_matching_exhaustion",
+        "type": "reframes",
+        "note": "A uniform loss bound for arbitrarily large output lengths would suffice."
+      },
+      {
+        "from": "bar_rounding",
+        "to": "fg_rounding",
+        "type": "relates_to",
+        "note": "These are necessary conditions on a counterexample. No such graph has been constructed."
+      },
+      {
+        "from": "fg_order_normal",
+        "to": "open_adq04_closure_amenability",
+        "type": "reframes",
+        "note": "The target can be simplified without changing the class."
+      },
+      {
+        "from": "fg_order_normal",
+        "to": "fg_hf01_fiber_closure_equiv",
+        "type": "relates_to",
+        "note": "Uniformizing hyperfinite fibers is the corresponding problem at the initial stage."
+      },
+      {
+        "from": "fg_mixed_large",
+        "to": "fg_null_self_reproduction",
+        "type": "relates_to",
+        "note": "Simultaneous largeness for prescribed tests still allows a nonhyperfinite remainder."
+      },
+      {
+        "from": "fg_uniform_sections",
+        "to": "bg_kst99_g0",
+        "type": "generalizes",
+        "note": "The same map works simultaneously for all parameters."
+      },
+      {
+        "from": "fg_sigma12_g0_dichotomy",
+        "to": "fg_uniform_sections",
+        "type": "relates_to",
+        "note": "The same tree operators control the complexity of the parameterized witnesses."
+      },
+      {
+        "from": "fg_even_codes",
+        "to": "fg_odd_level_cofinalities",
+        "type": "depends_on",
+        "note": "The cofinal maps control limit ranks in the tree coding."
+      },
+      {
+        "from": "fg_g0_even_levels",
+        "to": "fg_even_codes",
+        "type": "depends_on",
+        "note": "The even argument uses the common foundations directly."
+      },
+      {
+        "from": "fg_g0_even_levels",
+        "to": "bg_kst99_g0",
+        "type": "generalizes",
+        "note": "Coloring by ordinals replaces countable coloring at these levels."
+      },
+      {
+        "from": "fg_sharp_lengths",
+        "to": "fg_g0_odd_levels",
+        "type": "strengthens",
+        "note": "Inequality of coded data supplies the odd lower bound."
+      },
+      {
+        "from": "fg_sharp_lengths",
+        "to": "fg_g0_even_levels",
+        "type": "strengthens",
+        "note": "Inequality of coded ranks supplies the even lower bound."
+      },
+      {
+        "from": "fg_lupini_cup",
+        "to": "fg_lupini_hypersmooth_unions",
+        "type": "extends",
+        "note": "An additional tag turns the finite-choice obstruction into a cup product."
+      },
+      {
+        "from": "fg_lupini_cup",
+        "to": "open_cuq03_hhf_h2_vanishing",
+        "type": "relates_to",
+        "note": "This example has uncountable classes. The analogous degree-two question for countable classes is open."
+      },
+      {
+        "from": "fg_shift_obstruction",
+        "to": "fg_lupini_hypersmooth_unions",
+        "type": "converges_with",
+        "note": "Different constructions refute closure under increasing unions."
+      },
+      {
+        "from": "fg_shift_product",
+        "to": "fg_shift_obstruction",
+        "type": "relates_to",
+        "note": "The positive cases concern a product and countable horizontal degree."
+      },
+      {
+        "from": "fg_shift_product",
+        "to": "fg_pr04_product_treeings_agreement",
+        "type": "relates_to",
+        "note": "The agreement-set test links the coloring and product-treeing arguments."
+      },
+      {
+        "from": "open_shift_product",
+        "to": "fg_shift_product",
+        "type": "open_boundary_of",
+        "note": "The Bernoulli argument leaves exceptional configurations."
+      },
+      {
+        "from": "fg_equal_conull",
+        "to": "fg_hypersmooth_sigma12_complete",
+        "type": "relates_to",
+        "note": "Only the uniform reset theorem is needed for this consequence."
+      },
+      {
+        "from": "fg_equal_conull",
+        "to": "fg_lupini_hypersmooth_unions",
+        "type": "relates_to",
+        "note": "The conull restriction can depend on the measure."
+      },
+      {
+        "from": "fg_pr02_successor_quotients",
+        "to": "fg_hf12_absolute_successor_kernels",
+        "type": "relates_to",
+        "note": "The same absolute-kernel criterion is used to analyze the surviving successor."
+      },
+      {
+        "from": "fg_mass_embedding",
+        "to": "fg_su01_exact_measure_rigidity",
+        "type": "extends",
+        "note": "Rigidity makes the unnormalized masses visible to embeddings."
+      },
+      {
+        "from": "fg_product_cancel",
+        "to": "fg_pr12_cardinal_algebras",
+        "type": "relates_to",
+        "note": "Products complement the comparison of disjoint sums."
+      },
+      {
+        "from": "fg_martin_borel",
+        "to": "fg_ch19_cone_constancy_partial",
+        "type": "relates_to",
+        "note": "The dichotomy excludes the incomparability left by the earlier partial result."
+      },
+      {
+        "from": "fg_cone_constant",
+        "to": "prob_kechris_12_25",
+        "type": "resolves",
+        "note": "An affirmative answer for ordinary Borel homomorphisms follows already for the target $E_0$."
+      },
+      {
+        "from": "fg_cone_constant",
+        "to": "fg_martin_borel",
+        "type": "depends_on",
+        "note": "Apply Part I to the same Borel map, now viewed as preserving Turing equivalence."
+      },
+      {
+        "from": "fg_cone_constant",
+        "to": "bar_cone_localization",
+        "type": "depends_on",
+        "note": "On the localized hyperfinite restriction compose with a reduction to $E_0$."
+      },
+      {
+        "from": "fg_cone_constant",
+        "to": "fg_turing_not_bb",
+        "type": "strengthens",
+        "note": "Eventual equality on Baire space is hyperfinite. One output class on a cone is non-dominating."
+      },
+      {
+        "from": "fg_cone_constant",
+        "to": "fg_ch19_cone_constancy_partial",
+        "type": "extends",
+        "note": "Removes the additional invariance and rank assumptions."
+      },
+      {
+        "from": "bar_thompson_countable",
+        "to": "fg_von_neumann_cber",
+        "type": "relates_to",
+        "note": "Classwise injectivity allows fibers meeting uncountably many orbits."
+      },
+      {
+        "from": "bar_thompson_countable",
+        "to": "prob_kechris_8_48",
+        "type": "partial_resolves",
+        "note": "Part (ii) fails even for countable-to-one Borel homomorphisms, hence for Borel reductions."
+      },
+      {
+        "from": "bar_thompson_countable",
+        "to": "open_sdq02_binary_thompson_bb",
+        "type": "relates_to",
+        "note": "Whether this particular action is Borel bounded remains a separate issue."
+      },
+      {
+        "from": "fg_amenable_ideal",
+        "to": "fg_von_neumann_cber",
+        "type": "depends_on",
+        "note": "Witness measures detect the nonamenable analytic sets."
+      },
+      {
+        "from": "fg_amenable_spectrum",
+        "to": "fg_amenable_ideal",
+        "type": "extends",
+        "note": "The alternatives distinguish the complexity of restrictions of one fixed relation."
+      },
+      {
+        "from": "fg_amenable_spectrum",
+        "to": "fg_biased_coin_successors",
+        "type": "relates_to",
+        "note": "The null-ideal examples illustrate the first alternative."
+      },
+      {
+        "from": "fg_common_cantor",
+        "to": "fg_biased_coin_successors",
+        "type": "extends",
+        "note": "The common Cantor construction distinguishes examples even within the same measured type."
+      },
+      {
+        "from": "fg_weak_successors",
+        "to": "fg_common_cantor",
+        "type": "extends",
+        "note": "Changing the comparison makes inclusion visible and admits a nontreeable family."
+      },
+      {
+        "from": "fg_pmp_common",
+        "to": "fg_su01_exact_measure_rigidity",
+        "type": "relates_to",
+        "note": "The finite quotients rule out a change of scale for intermediate relations."
+      },
+      {
+        "from": "bar_successor_thinning",
+        "to": "fg_binary_kurtz_successor",
+        "type": "relates_to",
+        "note": "Applies to subrelations, restrictions and countable-fiber extensions of the shift examples."
+      },
+      {
+        "from": "fg_continuous_bias",
+        "to": "fg_biased_coin_successors",
+        "type": "relates_to",
+        "note": "The continuous bias changes the cocycle while leaving a free subgroup in its kernel."
+      },
+      {
+        "from": "open_non_ap_rn_cocycles",
+        "to": "fg_continuous_bias",
+        "type": "open_boundary_of",
+        "note": "The rank-three candidate retains a nonamenable kernel even for the original density."
+      },
+      {
+        "from": "fg_join_heights",
+        "to": "open_successors_of_successors",
+        "type": "partial_resolves",
+        "note": "These successor steps come from joins and leave the join-irreducible question open."
+      },
+      {
+        "from": "fg_spanning_hf",
+        "to": "open_spanning_subtreeings",
+        "type": "partial_resolves",
+        "note": "The first conclusion is global. The conull set in the second may depend on the measure."
+      },
+      {
+        "from": "fg_spanning_hf",
+        "to": "fg_elem_measure_hyp_amen",
+        "type": "depends_on",
+        "note": "Measure hyperfiniteness gives the conull version for each graphing."
+      },
+      {
+        "from": "fg_su03_mixed_spectral_lifts",
+        "to": "bg_bc19_cgvtvh26",
+        "type": "extends",
+        "note": "The spectral argument needs mixed lifts and edge-dependent weights."
+      },
+      {
+        "from": "fg_line_stabilizers",
+        "to": "bg_bgh19",
+        "type": "relates_to",
+        "note": "For the Bernoulli instance the entropy inequality controls branching."
+      },
+      {
+        "from": "fg_cu02_asdim_smooth_kernels",
+        "to": "bg_cjmstd23",
+        "type": "relates_to",
+        "note": "Finite Borel asymptotic dimension of free actions controls the cocycle quotient."
+      },
+      {
+        "from": "fg_pmp_common",
+        "to": "bg_gab00_km04",
+        "type": "relates_to",
+        "note": "Mass rigidity lets finite costs distinguish the restrictions."
+      },
+      {
+        "from": "fg_sigma12_g0_dichotomy",
+        "to": "bg_martin_det",
+        "type": "depends_on",
+        "note": "Analytic determinacy yields the difference-game determinacy used in the stronger comparison bound."
+      },
+      {
+        "from": "fg_no_borel_basis_uncond",
+        "to": "prob_kechris_8_48",
+        "type": "relates_to",
+        "note": "Failure of a basis of minimal degrees is a separate issue from the size of an arbitrary basis."
+      },
+      {
+        "from": "fg_width_hardness",
+        "to": "bg_fsv24_hhf_complexity",
+        "type": "depends_on",
+        "note": "The escape construction supplies the uniform positive instances for the hardness criterion."
+      },
+      {
+        "from": "fg_cu06_single_test_width_stages",
+        "to": "prob_cber_union",
+        "type": "partial_progress_on",
+        "note": "For one increasing union the strong width bound is two. Width one would give hyperfiniteness."
+      },
+      {
+        "from": "fg_matching_rank",
+        "to": "prob_hyp_vs_amen",
+        "type": "relates_to",
+        "note": "Every countable matching stage is amenable. Exhaustion is an intermediate question."
+      },
+      {
+        "from": "fg_lupini_cup",
+        "to": "bg_kl97_hypersmooth",
+        "type": "relates_to",
+        "note": "The degree-two obstruction is visible in the hypersmooth union problem."
+      },
+      {
+        "from": "fg_martin_borel",
+        "to": "bg_martin_det",
+        "type": "depends_on",
+        "note": "Borel determinacy is used in the proof of Part I."
+      },
+      {
+        "from": "fg_cone_constant",
+        "to": "fg_amenable_ideal",
+        "type": "relates_to",
+        "note": "The localized target is hyperfinite even when global hyperfiniteness is unknown."
+      },
+      {
+        "from": "ut_universal_amenable_treeable",
+        "to": "fg_amenable_successor_necessary",
+        "type": "relates_to",
+        "note": "The threshold test also applies to restrictions of the universal amenable treeable example."
+      },
+      {
+        "from": "fg_cu01_commuting_pair_coboundary",
+        "to": "fg_equal_conull",
+        "type": "relates_to",
+        "note": "Countability of the endomorphism distinguishes the hyperfinite target question from conull hypersmoothness."
+      },
+      {
+        "from": "open_cuq01_parity_coboundary",
+        "to": "fg_lupini_cup",
+        "type": "relates_to",
+        "note": "A parity cocycle resists approximation in the example with uncountable classes."
+      },
+      {
+        "from": "fg_shift_obstruction",
+        "to": "open_hhf_from_lupini_obstruction",
+        "type": "relates_to",
+        "note": "The horizontal graph has uncountable degree, leaving countable recoverability unresolved."
+      },
+      {
+        "from": "fg_matching_fixed",
+        "to": "fg_cu05_iterated_union_stages",
+        "type": "relates_to",
+        "note": "Universality detects stopping in two hierarchies with different initial classes."
+      },
+      {
+        "from": "fg_continuous_bias",
+        "to": "fg_inv_measure_hf_vs_vn",
+        "type": "relates_to",
+        "note": "Measured type alone does not determine the amenability of a cocycle kernel."
+      },
+      {
+        "from": "fg_weak_successors",
+        "to": "fg_continuum_borel_successors",
+        "type": "relates_to",
+        "note": "Countable-to-one maps compare examples that Borel reductions separate."
+      },
+      {
+        "from": "fg_relative_chain",
+        "to": "fg_relative_vn",
+        "type": "relates_to",
+        "note": "The fourth condition is precisely the one detected by the transverse witness."
+      },
+      {
+        "from": "fg_cone_constant",
+        "to": "fg_cu04_single_test_cone_fibres",
+        "type": "relates_to",
+        "note": "Realizing the degrees in a cone within one fiber differs from containing a cone of points."
+      },
+      {
+        "from": "fg_martin_borel",
+        "to": "fg_ch18_steifer_nonuniv",
+        "type": "relates_to",
+        "note": "A countable-to-one degree-preserving homomorphism cannot be constant in degree on a cone."
+      },
+      {
+        "from": "fg_product_cancel",
+        "to": "fg_martin_borel",
+        "type": "relates_to",
+        "note": "The cancellation discussion for a Turing factor starts from a different rigidity theorem."
+      },
+      {
+        "from": "fg_width_lift",
+        "to": "fg_mixed_large",
+        "type": "relates_to",
+        "note": "Fiberwise conullness differs from an iterated almost-everywhere conclusion."
+      },
+      {
+        "from": "fg_width_linear",
+        "to": "fg_width_and_unions",
+        "type": "extends",
+        "note": "The linear estimate starts with arbitrary strong width."
+      },
+      {
+        "from": "fg_shift_product",
+        "to": "prob_cber_union",
+        "type": "relates_to",
+        "note": "The construction uses two increasing sequences of finite approximations."
+      },
+      {
+        "from": "fg_lupini_cup",
+        "to": "fg_shift_obstruction",
+        "type": "converges_with",
+        "note": "Both examples have dimension two. The untagged shift example also resists pointwise approximation of its displacement by coboundaries."
+      },
+      {
+        "from": "fg_spanning_hf",
+        "to": "bg_djk94_hkl90",
+        "type": "relates_to",
+        "note": "Finite exhaustions allow one to extend an acyclic subgraph at each stage."
+      },
+      {
+        "from": "fg_relative_chain",
+        "to": "fg_line_stabilizers",
+        "type": "relates_to",
+        "note": "Nonbranching is used to build the separation between internal and hereditary relative amenability."
+      },
+      {
+        "from": "fg_hdrt_resolved",
+        "to": "fg_shift_obstruction",
+        "type": "relates_to",
+        "note": "Finite partition arguments and infinite Ramsey obstructions play different roles in these coloring problems."
+      },
+      {
+        "from": "fg_ch15_cn_structurable",
+        "to": "fg_ch13_finite_index_treeable",
+        "type": "relates_to",
+        "note": "Trees give the one-dimensional model for contractible simplicial structures."
+      },
+      {
+        "from": "fg_ch16_finite_index_free",
+        "to": "fg_ch13_finite_index_treeable",
+        "type": "relates_to",
+        "note": "Two preservation results for finite-index extensions use different structural hypotheses."
+      },
+      {
+        "from": "fg_ch20_no_meets_joins",
+        "to": "fg_treeable_nonbounded",
+        "type": "relates_to",
+        "note": "Both construct incomparable actions using profinite rigidity."
+      },
+      {
+        "from": "fg_ch21_22_structurability",
+        "to": "fg_cu05_iterated_union_stages",
+        "type": "relates_to",
+        "note": "The universal members for union stages use the theory of structurability."
+      },
+      {
+        "from": "fg_polish_graphings_hu",
+        "to": "open_spanning_subtreeings",
+        "type": "relates_to",
+        "note": "Prescribing a graphing imposes different constraints from finding a subtree in a given graphing."
+      },
+      {
+        "from": "fg_ch3_countable_sections",
+        "to": "fg_ch2_kalton_ec",
+        "type": "relates_to",
+        "note": "Complete sections mediate both comparisons with countable relations."
+      },
+      {
+        "from": "fg_ch4_fo_isomorphism",
+        "to": "fg_ch21_22_structurability",
+        "type": "relates_to",
+        "note": "Isomorphism of models and structures carried by individual classes give two uses of countable theories."
+      },
+      {
+        "from": "fg_ch7_e2_counterexample",
+        "to": "fg_su04_homology_spectral_propagation",
+        "type": "relates_to",
+        "note": "Both constructions use iterated homology covers."
+      },
+      {
+        "from": "ut_universal_amenable_test",
+        "to": "open_amen_finite_width",
+        "type": "relates_to",
+        "note": "Finite width and the universal escape tests give approaches to amenability versus hyperfiniteness."
+      },
+      {
+        "from": "fg_ch20_no_meets_joins",
+        "to": "fg_join_heights",
+        "type": "relates_to",
+        "note": "A Boolean interval below a disjoint sum need not compute least upper bounds in the full degree order."
+      },
+      {
+        "from": "fg_martin_borel",
+        "to": "fg_ch23_compact_realization",
+        "type": "generalizes",
+        "note": "The countable-to-one case of Part I cannot have a cone of constant output degree. The realization question is separate."
       }
     ]
   }
