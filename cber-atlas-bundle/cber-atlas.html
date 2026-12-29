@@ -5908,7 +5908,8 @@ ${duskGLSL}
     }
     for (const cl of animations.clouds) {
       if (cl.isGoalCloud && cl.mat) {
-        cl.mat.color.setHex(p.cloudColor).lerp(cl.accentCol, 0.12);
+        cl.mat.color.setHex(p.cloudColor);
+        if (!isNightish) cl.mat.color.lerp(cl.accentCol, 0.12);
         for (const sp of cl.sprites) {
           sp.material.color.setHex(p.cloudColor);
           sp.material.opacity = Math.min(0.55, p.cloudOpacity * 0.65);
@@ -11980,6 +11981,7 @@ ${duskGLSL}
     mat.onBeforeCompile = shader => {
       shader.uniforms.uCloudNoise = { value: getCloudNoiseTexture() };
       shader.uniforms.uFogColor = terrainUniforms.uFogColor;
+      shader.uniforms.uNightRim = terrainUniforms.uNightRim;
       shader.uniforms.uSunColor = terrainUniforms.uSunColor;
       shader.uniforms.uSunDir = terrainUniforms.uSunDir;
       const varyings = "varying vec2 vPuff;\nvarying vec3 vPuffNorm;\nvarying vec3 vPuffWorld;\nvarying float vPuffLocalY;\nvarying float vPuffSeed;\n";
@@ -11994,7 +11996,7 @@ ${duskGLSL}
         vPuffWorld = cameraPosition + mvPosition.xyz * mat3(viewMatrix);
         vPuffLocalY = vPuffWorld.y - modelMatrix[3].y;`
       );
-      shader.fragmentShader = "uniform sampler2D uCloudNoise;\nuniform vec3 uFogColor;\nuniform vec3 uSunColor;\nuniform vec3 uSunDir;\n" + varyings + shader.fragmentShader.replace(
+      shader.fragmentShader = "uniform sampler2D uCloudNoise;\nuniform vec3 uFogColor;\nuniform float uNightRim;\nuniform vec3 uSunColor;\nuniform vec3 uSunDir;\n" + varyings + shader.fragmentShader.replace(
         "#include <color_fragment>",
         `#include <color_fragment>
         vec2 cUv = vPuff * 0.21 + vec2(vPuffSeed * 3.1, vPuffSeed * 7.7);
@@ -12014,8 +12016,10 @@ ${duskGLSL}
         float topLight = smoothstep(-0.55, 0.85, cNorm.y + vPuffLocalY * 0.07 - 0.1);
         float sunWrap = clamp(dot(cNorm, cSun) * 0.55 + 0.45, 0.0, 1.0);
         float silver = (1.0 - cAlpha) * pow(max(dot(-cView, cSun), 0.0), 3.0);
-        vec3 cLit = diffuseColor.rgb * (0.86 + 0.28 * sunWrap) + uSunColor * topLight * sunWrap * 0.12;
-        vec3 cShade = mix(uFogColor * 0.62, diffuseColor.rgb, 0.42);
+        float nightAmt = smoothstep(0.05, 0.35, uNightRim);
+        vec3 baseCol = mix(diffuseColor.rgb, vec3(dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114))), nightAmt * 0.75);
+        vec3 cLit = baseCol * (0.86 + 0.28 * sunWrap) + uSunColor * topLight * sunWrap * (0.12 * (1.0 - nightAmt * 0.5));
+        vec3 cShade = mix(mix(uFogColor * 0.62, vec3(0.16, 0.21, 0.30), nightAmt), baseCol, 0.42);
         diffuseColor.rgb = mix(cShade, cLit, topLight) + uSunColor * silver * 0.4;`
       );
     };
