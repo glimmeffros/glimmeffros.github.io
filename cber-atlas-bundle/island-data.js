@@ -99,7 +99,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "smooth_returns",
-        "name": "Smooth Covers & Returns",
+        "name": "The von Neumann Dichotomy & Covers",
         "center": [
           -42,
           -47
@@ -347,7 +347,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "dist_covers",
-        "name": "Smooth covers and free actions",
+        "name": "Smooth Covers & Free Actions",
         "pos": [
           -34,
           -42
@@ -383,7 +383,7 @@ window.ISLAND_DATA = {
       },
       {
         "id": "dist_returns",
-        "name": "Relative returns and powers",
+        "name": "Relative Amenability & Returns",
         "pos": [
           -44,
           -35
@@ -1904,7 +1904,7 @@ window.ISLAND_DATA = {
         "id": "von_neumann",
         "kind": "result",
         "importance": 2,
-        "title": "Two von Neumann dichotomies",
+        "title": "The von Neumann Dichotomy & Covers",
         "summary": "For countable classes, a free group action detects failure of amenability. For arbitrary classes, look at returns to each smooth subrelation. Finite returns detect failure of increasing covers and identity-only returns detect failure of arbitrary countable covers.",
         "node_ids": [
           "fg_von_neumann_cber",
@@ -1920,7 +1920,7 @@ window.ISLAND_DATA = {
         ],
         "kind": "result",
         "importance": 2,
-        "title": "Returns to a smaller equivalence relation",
+        "title": "Relative Amenability & Returns",
         "summary": "Ask that distinct points on each orbit land in different classes of a smaller relation. This alone tests hereditary relative amenability. Tracking returns after relabeling distinguishes two further approximation properties, even for uncountable classes.",
         "order": 7
       },
@@ -12749,6 +12749,41 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "probabilistic"
+        ]
+      },
+      {
+        "id": "fg_sigma_omega1_g0_draft",
+        "title": "Sigma-Projective & Beyond-Projective G_0 Dichotomies (Working Notes)",
+        "short_title": "Beyond-projective G_0 notes",
+        "kind": "result",
+        "status": "claimed",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-29",
+        "axioms": "ZF + DC + local determinacy (Det(Delta_{omega_1}) / Det(Delta_{omega_1+2}) / (omega+1)-Det)",
+        "horizon_tier": "frontier",
+        "pos": [
+          -54,
+          43
+        ],
+        "strength_tier": 2,
+        "statement": "Working notes of Dec 29, 2026 extend closure, Souslin representations, and G_0 dichotomies past the projective hierarchy into sigma-projective and type I--IV hierarchies: under Det(Delta_{omega_1}), Sigma_{omega_1+1} and Sigma_{omega_1+2} dichotomies are formulated with club/game bounds; under Det(Delta_{omega_1+2}), homogeneous trees for Pi_{omega_1} are constructed while uncountably many cofinalities obstruct countable-list Pack hypotheses at omega_1+1 and higher levels remain open.",
+        "proofs": [
+          {
+            "manuscript_id": "ms_sigma_omega1_working_notes_2026_12_29",
+            "location": "Working notes (closure-omega1, higher-omega1, past-projective, projective-like-g0, type-two)",
+            "verification": "ai_unverified",
+            "techniques": [
+              "tech_club",
+              "tech_uniform_tree_ops"
+            ],
+            "audits": [],
+            "drops_dependencies": []
+          }
+        ],
+        "aliases": [
+          "sigma-projective G_0",
+          "omega_1+2 dichotomy",
+          "projective-like hierarchies"
         ]
       }
     ],
