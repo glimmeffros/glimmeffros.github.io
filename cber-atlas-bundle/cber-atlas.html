@@ -6705,40 +6705,108 @@ ${duskGLSL}
 
         bridgesData.push({ arch, ax, ay, az, bx, by, bz, halfW, len, ux, uz });
 
-        // Wooden directional signposts at both bridge landings
-        const addBridgeSignpost = (sx, sy, sz, dirX, dirZ, destName) => {
+        // Wooden directional signposts at both bridge landings (two stacked boards pointing to each island)
+        const makeSignFaceTex = (label, arrowSide) => {
+          const sc = document.createElement("canvas");
+          sc.width = 384;
+          sc.height = 96;
+          const sctx = sc.getContext("2d");
+          sctx.fillStyle = "#5c3b20";
+          sctx.fillRect(0, 0, 384, 96);
+          sctx.strokeStyle = "#d4a86a";
+          sctx.lineWidth = 5;
+          sctx.strokeRect(5, 5, 374, 86);
+
+          const clean = formatSubscripts(label);
+          const padL = arrowSide === "left" ? 56 : 18;
+          const padR = arrowSide === "right" ? 56 : 18;
+          const maxW = 384 - padL - padR;
+
+          // Draw directional arrow clearly inside its own margin
+          sctx.fillStyle = "#fcd34d";
+          sctx.font = "bold 30px sans-serif";
+          sctx.textAlign = "center";
+          sctx.textBaseline = "middle";
+          sctx.fillText(arrowSide === "left" ? "←" : "→", arrowSide === "left" ? 30 : 354, 49);
+
+          // Wrap label cleanly onto 1 or 2 lines without overflowing into the pole or border
+          let fontSize = 24;
+          let lines = [clean];
+          for (; fontSize >= 15; fontSize -= 2) {
+            sctx.font = `bold ${fontSize}px sans-serif`;
+            if (sctx.measureText(clean).width <= maxW) {
+              lines = [clean];
+              break;
+            }
+            const words = clean.split(/\s+/);
+            const wrapped = [];
+            let cur = "";
+            for (const w of words) {
+              const test = cur ? cur + " " + w : w;
+              if (sctx.measureText(test).width <= maxW) cur = test;
+              else {
+                if (cur) wrapped.push(cur);
+                cur = w;
+              }
+            }
+            if (cur) wrapped.push(cur);
+            if (wrapped.length <= 2 && wrapped.every(l => sctx.measureText(l).width <= maxW)) {
+              lines = wrapped;
+              break;
+            }
+          }
+          sctx.fillStyle = "#fef3c7";
+          sctx.font = `bold ${fontSize}px sans-serif`;
+          sctx.textAlign = "center";
+          sctx.textBaseline = "middle";
+          const cx = padL + maxW * 0.5;
+          if (lines.length === 1) {
+            sctx.fillText(lines[0], cx, 49, maxW);
+          } else {
+            const lh = fontSize + 5;
+            sctx.fillText(lines[0], cx, 49 - lh * 0.5, maxW);
+            sctx.fillText(lines[1], cx, 49 + lh * 0.5, maxW);
+          }
+          const tex = new THREE.CanvasTexture(sc);
+          tex.colorSpace = THREE.SRGBColorSpace;
+          return tex;
+        };
+
+        const addBridgeSignpost = (sx, sy, sz, dirX, dirZ, hereName, destName) => {
           const signGrp = new THREE.Group();
-          const postMat = new THREE.MeshStandardMaterial({ color: 0x6b472a, map: procTextures.woodTex, roughness: 0.88 });
-          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 2.05, 7), postMat);
-          post.position.y = 1.02;
+          const signPostMat = new THREE.MeshStandardMaterial({ color: 0x6b472a, map: procTextures.woodTex, roughness: 0.88 });
+          const edgeMat = new THREE.MeshStandardMaterial({ color: 0x5c3b20, roughness: 0.84 });
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.085, 2.30, 7), signPostMat);
+          post.position.y = 1.15;
           post.castShadow = true;
           signGrp.add(post);
 
-          const sc = document.createElement("canvas");
-          sc.width = 256;
-          sc.height = 64;
-          const sctx = sc.getContext("2d");
-          sctx.fillStyle = "#5c3b20";
-          sctx.fillRect(0, 0, 256, 64);
-          sctx.strokeStyle = "#d4a86a";
-          sctx.lineWidth = 4;
-          sctx.strokeRect(4, 4, 248, 56);
-          sctx.fillStyle = "#fef3c7";
-          sctx.font = "bold 20px sans-serif";
-          sctx.textAlign = "center";
-          sctx.textBaseline = "middle";
-          const shortName = destName.length > 22 ? destName.slice(0, 20) + "…" : destName;
-          sctx.fillText("→ " + shortName, 128, 33);
-          const signTex = new THREE.CanvasTexture(sc);
-          signTex.colorSpace = THREE.SRGBColorSpace;
+          const boardW = 1.48;
+          const boardH = 0.37;
+          const boardD = 0.06;
+          // Local +X points across the bridge toward destName; local -X points back into hereName.
+          // Local -Z faces the bridge/trail (where u=0 is +X and u=1 is -X), while +Z faces away.
+          const mountBoard = (label, sideSign, yPos) => {
+            const plusZArrow = sideSign > 0 ? "right" : "left";
+            const minusZArrow = sideSign > 0 ? "left" : "right";
+            const mats = [
+              edgeMat,
+              edgeMat,
+              edgeMat,
+              edgeMat,
+              new THREE.MeshStandardMaterial({ map: makeSignFaceTex(label, plusZArrow), roughness: 0.78 }),
+              new THREE.MeshStandardMaterial({ map: makeSignFaceTex(label, minusZArrow), roughness: 0.78 })
+            ];
+            const board = new THREE.Mesh(new THREE.BoxGeometry(boardW, boardH, boardD), mats);
+            // Cantilever cleanly off the side of the pole so the pole never intersects the text
+            board.position.set(sideSign * (0.065 + boardW * 0.5), yPos, 0);
+            board.castShadow = true;
+            signGrp.add(board);
+          };
 
-          const board = new THREE.Mesh(
-            new THREE.BoxGeometry(1.42, 0.36, 0.06),
-            new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.78 })
-          );
-          board.position.set(0.32, 1.72, 0);
-          board.castShadow = true;
-          signGrp.add(board);
+          // Top board points across the bridge to the destination island; lower board points to the current island
+          mountBoard(destName, 1, 1.94);
+          mountBoard(hereName, -1, 1.48);
 
           const px = -dirZ;
           const pz = dirX;
@@ -6749,8 +6817,8 @@ ${duskGLSL}
           signGrp.rotation.y = Math.atan2(-dirZ, dirX);
           grp.add(signGrp);
         };
-        addBridgeSignpost(ax, ay, az, ux, uz, cB.name);
-        addBridgeSignpost(bx, by, bz, -ux, -uz, cA.name);
+        addBridgeSignpost(ax, ay, az, ux, uz, cA.name, cB.name);
+        addBridgeSignpost(bx, by, bz, -ux, -uz, cB.name, cA.name);
 
         // Stone abutments + beveled capstones + warm brass landing lanterns
         const brLanternGlassMat = new THREE.MeshStandardMaterial({ color: 0xfef3c7, emissive: 0xf59e0b, emissiveIntensity: 1.05, roughness: 0.18 });
