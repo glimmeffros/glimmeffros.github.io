@@ -1907,7 +1907,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     daylight: {
       ambientColor: 0xcfe0ff,
       ambientIntensity: 0.26,
-      auroraBoost: 0.46,
       bloomStrength: 0.19,
       gradeContrast: 1.10,
       gradeHighlights: 0xfffdf7,
@@ -1939,7 +1938,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     golden: {
       ambientColor: 0xc9b8f0,
       ambientIntensity: 0.40,
-      auroraBoost: 0.68,
       bloomStrength: 0.27,
       gradeContrast: 1.12,
       gradeHighlights: 0xfff0d8,
@@ -1972,7 +1970,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     sunrise: {
       ambientColor: 0xdcdcff,
       ambientIntensity: 0.44,
-      auroraBoost: 0.60,
       bloomStrength: 0.18,
       gradeContrast: 1.10,
       gradeHighlights: 0xfff8ea,
@@ -2005,7 +2002,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     night: {
       ambientColor: 0x3b5998,
       ambientIntensity: 0.50,
-      auroraBoost: 0.85,
       bloomStrength: 0.28,
       cloudColor: 0x223352,
       cloudOpacity: 0.22,
@@ -2042,7 +2038,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     twilight: {
       ambientColor: 0x93c5fd,
       ambientIntensity: 0.34,
-      auroraBoost: 1.22,
       bloomStrength: 0.34,
       gradeContrast: 1.06,
       gradeHighlights: 0xf0f8ff,
@@ -2107,7 +2102,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   let activeVerFilter = "all";
   let ambientMotes = null;
   let animations = {
-    auroras: [],
     birds: [],
     clouds: [],
     critters: [],
@@ -2118,7 +2112,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     pages: [],
     spyglasses: [],
     swarms: [],
-    tigers: [],
     waterfalls: [],
     windShaders: []
   };
@@ -2247,7 +2240,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     birdTimer: 1.5,
     ctx: null,
     enabled: false,
-    growlCooldown: 0,
     masterGain: null,
     noiseBuf: null,
     oceanFilter: null,
@@ -2300,7 +2292,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       this.oceanGain.connect(this.masterGain);
       oceanSrc.start();
 
-      // 2. Alpine waterfall rushing loop (modulated by proximity!)
+      // 2. Tropical waterfall rushing loop (modulated by proximity!)
       const wfSrc = this.ctx.createBufferSource();
       wfSrc.buffer = buf;
       wfSrc.loop = true;
@@ -2478,42 +2470,9 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       }
     },
 
-    playTigerGrowl() {
-      if (!this.enabled || !this.ctx || this.growlCooldown > 0) return;
-      this.growlCooldown = 2.8;
-      const now = this.ctx.currentTime;
-      const osc = this.ctx.createOscillator();
-      const lfo = this.ctx.createOscillator();
-      const lfoGain = this.ctx.createGain();
-      const filt = this.ctx.createBiquadFilter();
-      const gain = this.ctx.createGain();
-
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(74, now);
-      osc.frequency.linearRampToValueAtTime(52, now + 0.65);
-      lfo.frequency.value = 26;
-      lfoGain.gain.value = 14;
-      lfo.connect(lfoGain);
-      lfoGain.connect(osc.frequency);
-
-      filt.type = "lowpass";
-      filt.frequency.value = 210;
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.18, now + 0.12);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
-
-      osc.connect(filt);
-      filt.connect(gain);
-      gain.connect(this.masterGain);
-      osc.start(now);
-      lfo.start(now);
-      osc.stop(now + 0.75);
-      lfo.stop(now + 0.75);
-    },
 
     update(dt, t, listenerPos) {
       if (!this.enabled || !this.ctx) return;
-      if (this.growlCooldown > 0) this.growlCooldown = Math.max(0, this.growlCooldown - dt);
 
       const now = this.ctx.currentTime;
       const alt = Math.max(0, listenerPos.y);
@@ -3666,7 +3625,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     if (ty < -0.35) {
       return { surface: "water", walkable: false, y: ty };
     }
-    const surface = ty < 1.55 ? "sand" : (ty > 6.0 ? "stone" : "grass");
+    const surface = ty < 1.55 ? "sand" : "grass";
     return { surface, walkable: true, y: ty };
   }
 
@@ -3816,7 +3775,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     rockBump.wrapS = rockBump.wrapT = THREE.RepeatWrapping;
     rockBump.repeat.set(44, 38);
 
-    // 2. Furrowed Coastal Conifer & Oak Bark Texture
+    // 2. Furrowed Tropical Tree Bark Texture
     const barkCanvas = document.createElement("canvas");
     barkCanvas.width = 128;
     barkCanvas.height = 128;
@@ -3994,78 +3953,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     pCtx.stroke();
     const pageTex = new THREE.CanvasTexture(pageCanvas);
 
-    // 9. Organic Bengal Tiger Fur Texture & Directional Hair Bump (256x256)
-    const tigerCanvas = document.createElement("canvas");
-    tigerCanvas.width = 256;
-    tigerCanvas.height = 256;
-    const tCtx = tigerCanvas.getContext("2d");
-    const tBumpCanvas = document.createElement("canvas");
-    tBumpCanvas.width = 256;
-    tBumpCanvas.height = 256;
-    const tbCtx = tBumpCanvas.getContext("2d");
-
-    const tGrad = tCtx.createLinearGradient(0, 0, 0, 256);
-    tGrad.addColorStop(0.0, "#a84a12");
-    tGrad.addColorStop(0.26, "#cf641a");
-    tGrad.addColorStop(0.58, "#e3842b");
-    tGrad.addColorStop(0.80, "#ebd0a7");
-    tGrad.addColorStop(1.0, "#faf1e1");
-    tCtx.fillStyle = tGrad;
-    tCtx.fillRect(0, 0, 256, 256);
-
-    tbCtx.fillStyle = "#808080";
-    tbCtx.fillRect(0, 0, 256, 256);
-
-    // Organic forked & tapered Bengal stripes
-    for (let s = 0; s < 14; s++) {
-      const sx = (s / 14) * 256 + (hash2(s, 1.9) - 0.5) * 9;
-      const len = 148 + hash2(s * 2.1, 4.3) * 58;
-      const wTop = 4.5 + hash2(3.7, s) * 5.0;
-      const bend = (hash2(s, 8.2) - 0.5) * 18;
-      tCtx.fillStyle = "#191310";
-      tCtx.beginPath();
-      tCtx.moveTo(sx - wTop * 0.5, 0);
-      tCtx.bezierCurveTo(sx + bend * 0.4, len * 0.35, sx - bend * 0.6, len * 0.7, sx + bend * 0.2, len);
-      tCtx.bezierCurveTo(sx - bend * 0.4 + wTop * 0.55, len * 0.68, sx + bend * 0.5 + wTop * 0.7, len * 0.35, sx + wTop * 0.65, 0);
-      tCtx.closePath();
-      tCtx.fill();
-
-      // Occasional organic stripe fork
-      if (s % 3 === 0) {
-        tCtx.beginPath();
-        tCtx.moveTo(sx + 2, len * 0.32);
-        tCtx.quadraticCurveTo(sx + 10, len * 0.58, sx + 13, len * 0.86);
-        tCtx.quadraticCurveTo(sx + 6, len * 0.58, sx - 1, len * 0.36);
-        tCtx.closePath();
-        tCtx.fill();
-      }
-    }
-
-    // Fine directional hair strokes over both color & bump maps for realistic velvety coat
-    for (let h = 0; h < 2200; h++) {
-      const hx = hash2(h * 1.31, 2.7) * 256;
-      const hy = hash2(6.1, h * 1.93) * 256;
-      const hLen = 4 + hash2(h, 9.4) * 5;
-      tCtx.strokeStyle = h % 3 === 0 ? "rgba(255, 236, 206, 0.14)" : "rgba(42, 22, 8, 0.14)";
-      tCtx.lineWidth = 1;
-      tCtx.beginPath();
-      tCtx.moveTo(hx, hy);
-      tCtx.lineTo(hx + hLen, hy + 1.2);
-      tCtx.stroke();
-
-      const bVal = h % 2 === 0 ? 170 : 92;
-      tbCtx.strokeStyle = `rgb(${bVal},${bVal},${bVal})`;
-      tbCtx.lineWidth = 1;
-      tbCtx.beginPath();
-      tbCtx.moveTo(hx, hy);
-      tbCtx.lineTo(hx + hLen, hy + 1.2);
-      tbCtx.stroke();
-    }
-    const tigerTex = new THREE.CanvasTexture(tigerCanvas);
-    tigerTex.wrapS = tigerTex.wrapT = THREE.RepeatWrapping;
-    const tigerBump = new THREE.CanvasTexture(tBumpCanvas);
-    tigerBump.wrapS = tigerBump.wrapT = THREE.RepeatWrapping;
-
     // 10. Layered Coastal Seabird Plumage Texture (256x256)
     const fthCanvas = document.createElement("canvas");
     fthCanvas.width = 256;
@@ -4216,28 +4103,6 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     }
     const turtleShellTex = new THREE.CanvasTexture(turtleCanvas);
     turtleShellTex.wrapS = turtleShellTex.wrapT = THREE.RepeatWrapping;
-
-    // 15. Woodland Squirrel Russet-Agouti Fur Texture (128x128)
-    const sqCanvas = document.createElement("canvas");
-    sqCanvas.width = 128;
-    sqCanvas.height = 128;
-    const sqCtx = sqCanvas.getContext("2d");
-    sqCtx.fillStyle = "#9c5526";
-    sqCtx.fillRect(0, 0, 128, 128);
-    for (let i = 0; i < 1600; i++) {
-      const fx = hash2(i * 1.37, 4.1) * 128;
-      const fy = hash2(2.9, i * 2.13) * 128;
-      const len = 3.5 + hash2(i, 6.7) * 4.5;
-      const pick = i % 4;
-      sqCtx.strokeStyle = pick === 0 ? "rgba(225,165,105,0.45)" : (pick === 1 ? "rgba(92,44,18,0.42)" : "rgba(175,98,46,0.48)");
-      sqCtx.lineWidth = 1.1;
-      sqCtx.beginPath();
-      sqCtx.moveTo(fx, fy);
-      sqCtx.lineTo(fx + 1.0, fy + len);
-      sqCtx.stroke();
-    }
-    const squirrelFurTex = new THREE.CanvasTexture(sqCanvas);
-    squirrelFurTex.wrapS = squirrelFurTex.wrapT = THREE.RepeatWrapping;
 
     // 16. Barred Tawny Owl Plumage Texture (128x128)
     const owlCanvas = document.createElement("canvas");
@@ -4433,9 +4298,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     const rockNormal = heightCanvasToNormalTexture(bumpCanvas, 2.2, 2, 2);
     const stoneNormal = heightCanvasToNormalTexture(stoneCanvas, 1.75, 1, 1);
     const terrainNormal = heightCanvasToNormalTexture(bumpCanvas, 2.5, 112, 96);
-    const tigerNormal = heightCanvasToNormalTexture(tBumpCanvas, 1.4, 1, 1);
     const owlFeatherNormal = heightCanvasToNormalTexture(owlCanvas, 1.6, 1, 1);
-    const squirrelFurNormal = heightCanvasToNormalTexture(sqCanvas, 1.5, 1, 1);
     const trailNormal = heightCanvasToNormalTexture(trailCanvas, 2.2, 1, 4);
     const turtleShellNormal = heightCanvasToNormalTexture(turtleCanvas, 2.4, 1, 1);
     const woodNormal = heightCanvasToNormalTexture(woodCanvas, 1.9, 1, 1);
@@ -4611,7 +4474,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     plqCtx.fillRect(74, 98, 108, 3);
     const plaqueTex = new THREE.CanvasTexture(plqCanvas);
 
-    for (const colorTex of [bananaLeafTex, barkTex, birdOfParadiseTex, featherTex, foliageTex, grassBladeTex, mistTex, owlFeatherTex, pageTex, palmFrondTex, squirrelFurTex, stoneTex, tigerTex, trailTex, turtleShellTex, woodTex]) {
+    for (const colorTex of [bananaLeafTex, barkTex, birdOfParadiseTex, featherTex, foliageTex, grassBladeTex, mistTex, owlFeatherTex, pageTex, palmFrondTex, stoneTex, trailTex, turtleShellTex, woodTex]) {
       colorTex.colorSpace = THREE.SRGBColorSpace;
     }
     // 14. Tropical Green Iguana Scaled & Banded Skin Texture + Normal Map
@@ -4724,15 +4587,10 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       palmFrondTex,
       rockBump,
       rockNormal,
-      squirrelFurNormal,
-      squirrelFurTex,
       stoneNormal,
       stoneTex,
       terrainNormal,
       terrainRoughness,
-      tigerBump,
-      tigerNormal,
-      tigerTex,
       trailNormal,
       trailTex,
       turtleShellNormal,
@@ -6012,7 +5870,6 @@ ${duskGLSL}
     return {
       ambientColor: lerpColorHex(baseA.ambientColor, baseB.ambientColor, w),
       ambientIntensity: lerpNum(baseA.ambientIntensity, baseB.ambientIntensity, w),
-      auroraBoost: lerpNum(baseA.auroraBoost, baseB.auroraBoost, w),
       bloomStrength: lerpNum(baseA.bloomStrength, baseB.bloomStrength, w),
       cloudColor: lerpColorHex(baseA.cloudColor, baseB.cloudColor, w),
       cloudOpacity: lerpNum(baseA.cloudOpacity, baseB.cloudOpacity, w),
@@ -6159,9 +6016,6 @@ ${duskGLSL}
     }
 
     starField.material.opacity = p.starOpacity;
-    for (const a of animations.auroras) {
-      if (a.mat && a.mat.uniforms.uBoost) a.mat.uniforms.uBoost.value = p.auroraBoost;
-    }
     for (const cl of animations.clouds) {
       if (cl.isGoalCloud && cl.mat) {
         cl.mat.color.setHex(p.cloudColor);
@@ -7867,7 +7721,7 @@ ${duskGLSL}
           const gx = getTerrainMeshHeight(x + 0.6, z) - getTerrainMeshHeight(x - 0.6, z);
           const gz = getTerrainMeshHeight(x, z + 0.6) - getTerrainMeshHeight(x, z - 0.6);
           const patch = fbm2(x * 0.22 + 5.1, z * 0.22 - 3.4);
-          const grows = y > 1.0 && y < 11.5 && Math.hypot(gx, gz) < 1.15 && !blocked[bi] && hash2(k, x) < 0.35 + patch * 1.1;
+          const grows = y > 1.0 && y < 22.0 && Math.hypot(gx, gz) < 1.15 && !blocked[bi] && hash2(k, x) < 0.35 + patch * 1.1;
           const s = grows ? (0.7 + patch * 0.75) * (y < 1.5 ? 0.6 : 1) * (0.8 + hash2(x, z) * 0.45) : 0;
           _lawnP.set(x, y, z);
           _lawnQ.setFromAxisAngle(_lawnUp, hash2(z, k) * 6.283);
@@ -8340,7 +8194,7 @@ ${duskGLSL}
     const grp = new THREE.Group();
     const bananaPlants = [];
     const broadleafs = [];
-    const conifers = [];
+    const coconutPalms = [];
     const datePalms = [];
     const boulders = [];
     const pebbles = [];
@@ -8353,7 +8207,7 @@ ${duskGLSL}
       const cZ = toWorldZ(c.center[1]);
       const cR = toWorldR(c.radius);
 
-      // 1. Multi-species island trees (Coastal Douglas Firs + Valley Broadleaf Oaks)
+      // 1. Multi-species tropical trees (Coconut Palms, Date Palms, Banana Plants & Broadleafs)
       const treeTries = Math.floor(c.radius * (isMobile ? 11.0 : 26.0));
       for (let i = 0; i < treeTries; i++) {
         const a = hash2(i * 1.7 + c.center[0], c.center[1] * 0.9) * Math.PI * 2;
@@ -8361,7 +8215,7 @@ ${duskGLSL}
         const x = cX + Math.cos(a) * r;
         const z = cZ + Math.sin(a) * r;
         const y = getTerrainHeight(x, z);
-        if (y < 0.85 || y > 14.0) continue;
+        if (y < 0.85 || y > 22.0) continue;
 
         const gx = getTerrainHeight(x + 1.0, z) - getTerrainHeight(x - 1.0, z);
         const gz = getTerrainHeight(x, z + 1.0) - getTerrainHeight(x, z - 1.0);
@@ -8388,14 +8242,14 @@ ${duskGLSL}
         const scale = 0.95 + hash2(x * 3.1, z * 2.7) * 1.05;
         const speciesRoll = hash2(x * 1.13 + 5.2, z * 1.71 - 2.4);
         if (speciesRoll >= 0.48) palmSpots.push({ x, z });
-        if (y < 3.8 && speciesRoll < 0.28) {
+        if (y < 14.0 && speciesRoll < 0.34) {
           broadleafs.push({ scale: scale * 0.95, x, y, z });
-        } else if (y < 5.4 && speciesRoll >= 0.28 && speciesRoll < 0.48) {
+        } else if (y < 10.5 && speciesRoll >= 0.34 && speciesRoll < 0.52) {
           bananaPlants.push({ scale: scale * 0.88, x, y, z });
-        } else if (speciesRoll >= 0.48 && speciesRoll < 0.72) {
+        } else if (speciesRoll >= 0.52 && speciesRoll < 0.74) {
           datePalms.push({ scale: scale * 0.96, x, y, z });
         } else {
-          conifers.push({ scale, x, y, z });
+          coconutPalms.push({ scale, x, y, z });
         }
       }
 
@@ -8407,7 +8261,7 @@ ${duskGLSL}
         const x = cX + Math.cos(a) * r;
         const z = cZ + Math.sin(a) * r;
         const y = getTerrainHeight(x, z);
-        if (y < 0.65 || y > 13.0) continue;
+        if (y < 0.65 || y > 22.0) continue;
         if (getBridgeDeckInfo(x, z).onBridge || isNearTrail(x, z, 1.35)) continue;
 
         let blocked = false;
@@ -8424,9 +8278,9 @@ ${duskGLSL}
         if (!nearProp(x, z, 0.1)) grassTufts.push({ isDune, scale, x, y, z });
 
         const wfRoll = hash2(x * 9.3, z * 7.7);
-        if (!isDune && y < 11.0 && wfRoll < 0.18) {
+        if (!isDune && y < 20.0 && wfRoll < 0.18) {
           if (!nearProp(x, z, 0.35)) wildflowers.push({ colorIdx: Math.floor(hash2(i, x) * 4), scale: 0.85 + wfRoll * 3.4, x, y, z });
-        } else if (y > 1.65 && y < 4.8 && wfRoll > 0.88) {
+        } else if (y > 1.65 && y < 16.0 && wfRoll > 0.88) {
           if (!nearProp(x, z, 0.8)) ferns.push({ scale: 0.8 + hash2(z, x) * 0.85, x, y, z });
         }
       }
@@ -8455,7 +8309,7 @@ ${duskGLSL}
     }
 
     // Stand every trunk on the lowest ground around its foot, so none hangs over a slope
-    for (const t of [...broadleafs, ...bananaPlants, ...datePalms, ...conifers]) {
+    for (const t of [...broadleafs, ...bananaPlants, ...datePalms, ...coconutPalms]) {
       const foot = 0.46 * t.scale;
       for (let k = 0; k < 6; k++) {
         t.y = Math.min(t.y, getTerrainMeshHeight(t.x + Math.cos(k * 1.0472) * foot, t.z + Math.sin(k * 1.0472) * foot));
@@ -8465,17 +8319,17 @@ ${duskGLSL}
     for (const t of broadleafs) sightBlockers.push({ r: 1.5 * t.scale, top: t.y + 2.7 * t.scale, x: t.x, z: t.z });
     for (const t of bananaPlants) sightBlockers.push({ r: 1.4 * t.scale, top: t.y + 2.4 * t.scale, x: t.x, z: t.z });
     for (const t of datePalms) sightBlockers.push({ r: 1.5 * t.scale, top: t.y + 3.2 * t.scale, x: t.x, z: t.z });
-    for (const t of conifers) sightBlockers.push({ r: 1.6 * t.scale, top: t.y + 3.6 * t.scale, x: t.x, z: t.z });
+    for (const t of coconutPalms) sightBlockers.push({ r: 1.6 * t.scale, top: t.y + 3.6 * t.scale, x: t.x, z: t.z });
 
     const dummy = new THREE.Object3D();
     const tmpCol = new THREE.Color();
 
     // --- Shared Textured Root-Flare Buttresses & Soft Dirt Patches Under Every Tree ---
     const allForestTrees = [];
-    for (const t of conifers) allForestTrees.push({ scale: t.scale * 0.92, x: t.x, y: t.y, z: t.z });
+    for (const t of coconutPalms) allForestTrees.push({ scale: t.scale * 0.92, x: t.x, y: t.y, z: t.z });
     for (const t of datePalms) allForestTrees.push({ scale: t.scale * 1.04, x: t.x, y: t.y, z: t.z });
     for (const t of broadleafs) allForestTrees.push({ scale: t.scale * 1.12, x: t.x, y: t.y, z: t.z });
-    const rootedFrom = conifers.length + datePalms.length; // palms have no buttress roots
+    const rootedFrom = coconutPalms.length + datePalms.length; // palms have no buttress roots
     if (allForestTrees.length) {
       const rootParts = [];
       const rootCount = 5;
@@ -8553,7 +8407,7 @@ ${duskGLSL}
       grp.add(rootInst, dirt);
     }
 
-    // --- Species 1: Multi-Tier Textured Douglas Firs / Coastal Pines ---
+    // --- Species 1: Curved Ringed Coconut Palms ---
     const attachTrunkNightRim = mat => {
       mat.onBeforeCompile = shader => {
         shader.uniforms.uNightRim = terrainUniforms.uNightRim;
@@ -8571,7 +8425,7 @@ ${duskGLSL}
       };
     };
 
-    if (conifers.length) {
+    if (coconutPalms.length) {
       // Curved ringed coconut palm trunk geometry
       const palmCurve = new THREE.CatmullRomCurve3([
         new THREE.Vector3(0.0, 0.0, 0.0),
@@ -8634,9 +8488,9 @@ ${duskGLSL}
       cocoGeom.scale(0.94, 1.18, 0.94);
       const cocoMat = new THREE.MeshStandardMaterial({ color: 0x6f7434, roughness: 0.62 });
 
-      const trunks = new THREE.InstancedMesh(pTrunkGeom, pTrunkMat, conifers.length);
-      const fronds = new THREE.InstancedMesh(frondGeom, frondMat, conifers.length * 9);
-      const cocos = new THREE.InstancedMesh(cocoGeom, cocoMat, conifers.length * 3);
+      const trunks = new THREE.InstancedMesh(pTrunkGeom, pTrunkMat, coconutPalms.length);
+      const fronds = new THREE.InstancedMesh(frondGeom, frondMat, coconutPalms.length * 9);
+      const cocos = new THREE.InstancedMesh(cocoGeom, cocoMat, coconutPalms.length * 3);
       trunks.castShadow = fronds.castShadow = true;
       trunks.receiveShadow = fronds.receiveShadow = true;
 
@@ -8645,8 +8499,8 @@ ${duskGLSL}
       const tmpQuat = new THREE.Quaternion();
       const tmpEuler = new THREE.Euler();
 
-      for (let i = 0; i < conifers.length; i++) {
-        const t = conifers[i];
+      for (let i = 0; i < coconutPalms.length; i++) {
+        const t = coconutPalms[i];
         const rotY = hash2(t.x, t.z) * Math.PI * 2;
         const tilt = (hash2(t.x, i) - 0.5) * 0.16;
         const hueShift = (hash2(t.x * 2.1, t.z * 1.9) - 0.5) * 0.05;
@@ -9421,7 +9275,7 @@ ${duskGLSL}
       grp.add(mbInst);
     }
 
-    // 9. Atmospheric Drifting Pollen (Day / Golden Hour) -> Glowing Fireflies (Nordic Twilight)
+    // 9. Atmospheric Drifting Pollen (Day / Sunset) -> Glowing Fireflies (Tropical Dusk / Night)
     const moteCount = 320;
     const motePos = new Float32Array(moteCount * 3);
     const moteBase = [];
@@ -9643,7 +9497,7 @@ ${duskGLSL}
   }
 
   // =========================================================================
-  // NATURALISTIC LANDMARK BUILDERS (Benches, Books, Tigers, Pavilions, Birds)
+  // NATURALISTIC LANDMARK BUILDERS (Benches, Books, Pavilions, Birds)
   // =========================================================================
 
   function createCurvedPageGeom(sideSign, width, length) {
@@ -10140,307 +9994,6 @@ ${duskGLSL}
     mergeStaticGroup(localGrp);
     grp.add(localGrp);
     return { anchorOffset: 1.55, grp, pickMesh, pos: new THREE.Vector3(bx, by, bz) };
-  }
-
-  // Organically Sculpted Bengal Tiger with Curved Muscular Anatomy, 2-Segment Legs,
-  // Articulated Paws, Whiskers, Amber Eyes, & Multi-Segment Sinuous Tail!
-  function createSculptedTiger() {
-    const tigerGrp = new THREE.Group();
-    const furMat = new THREE.MeshStandardMaterial({
-      normalMap: procTextures.tigerNormal,
-      normalScale: new THREE.Vector2(0.48, 0.48),
-      map: procTextures.tigerTex,
-      roughness: 0.78
-    });
-    const creamMat = new THREE.MeshStandardMaterial({
-      normalMap: procTextures.tigerNormal,
-      normalScale: new THREE.Vector2(0.35, 0.35),
-      color: 0xf7ecd8,
-      roughness: 0.84
-    });
-    const darkMat = new THREE.MeshStandardMaterial({ color: 0x181310, roughness: 0.65 });
-    const noseMat = new THREE.MeshStandardMaterial({ color: 0x7c3b36, roughness: 0.36 });
-    const eyeMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.35, roughness: 0.14 });
-    const whiskerMat = new THREE.MeshBasicMaterial({ color: 0xfef9f0 });
-
-    const bodyGrp = new THREE.Group();
-    bodyGrp.position.y = 0.66;
-    tigerGrp.add(bodyGrp);
-
-    // 1. Sculpted Lathe Torso: powerful chest -> supple waist -> muscular hindquarters
-    const torsoProfile = [
-      new THREE.Vector2(0.01, -0.64),
-      new THREE.Vector2(0.14, -0.58),
-      new THREE.Vector2(0.23, -0.42),
-      new THREE.Vector2(0.21, -0.18),
-      new THREE.Vector2(0.20, 0.06),
-      new THREE.Vector2(0.25, 0.32),
-      new THREE.Vector2(0.26, 0.50),
-      new THREE.Vector2(0.18, 0.64),
-      new THREE.Vector2(0.01, 0.68)
-    ];
-    const torsoGeom = new THREE.LatheGeometry(torsoProfile, 16);
-    torsoGeom.rotateX(Math.PI / 2);
-    const torso = new THREE.Mesh(torsoGeom, furMat);
-    torso.scale.set(0.92, 1.04, 1.0);
-    torso.castShadow = true;
-    torso.receiveShadow = true;
-    bodyGrp.add(torso);
-
-    // Muscular shoulder withers, rounded haunches, & pale cream underbelly/chest ruff
-    const withers = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), furMat);
-    withers.position.set(0, 0.05, 0.40);
-    withers.scale.set(0.98, 1.05, 1.15);
-    withers.castShadow = true;
-    const haunches = new THREE.Mesh(new THREE.SphereGeometry(0.23, 14, 12), furMat);
-    haunches.position.set(0, 0.02, -0.40);
-    haunches.scale.set(0.96, 1.0, 1.18);
-    haunches.castShadow = true;
-    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 10), creamMat);
-    belly.position.set(0, -0.13, 0.04);
-    belly.scale.set(0.86, 0.62, 2.35);
-    const chestRuff = new THREE.Mesh(new THREE.SphereGeometry(0.19, 12, 10), creamMat);
-    chestRuff.position.set(0, -0.06, 0.54);
-    chestRuff.scale.set(0.95, 1.02, 0.92);
-    bodyGrp.add(withers, haunches, belly, chestRuff);
-
-    // 2. Sculpted Arched Neck & Feline Head Pivot
-    const neckPivot = new THREE.Group();
-    neckPivot.position.set(0, 0.08, 0.56);
-    bodyGrp.add(neckPivot);
-
-    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.195, 0.34, 12), furMat);
-    neck.rotation.x = 1.02;
-    neck.position.set(0, 0.04, 0.12);
-    neck.castShadow = true;
-    neckPivot.add(neck);
-
-    const headGrp = new THREE.Group();
-    headGrp.position.set(0, 0.14, 0.28);
-    neckPivot.add(headGrp);
-
-    const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.185, 16, 14), furMat);
-    cranium.scale.set(1.06, 0.92, 1.14);
-    cranium.castShadow = true;
-    headGrp.add(cranium);
-
-    // Cheek ruffs (iconic white tiger side-ruffs)
-    for (const side of [-1, 1]) {
-      const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.105, 10, 8), creamMat);
-      cheek.position.set(side * 0.15, -0.045, 0.02);
-      cheek.scale.set(0.85, 0.85, 1.15);
-      headGrp.add(cheek);
-    }
-
-    // Contoured snout, muzzle pads, lower chin, & pink-dark nose leather
-    const bridge = new THREE.Mesh(new THREE.SphereGeometry(0.105, 12, 10), furMat);
-    bridge.position.set(0, -0.015, 0.16);
-    bridge.scale.set(0.95, 0.78, 1.25);
-    const muzzleL = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), creamMat);
-    muzzleL.position.set(-0.052, -0.055, 0.22);
-    const muzzleR = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), creamMat);
-    muzzleR.position.set(0.052, -0.055, 0.22);
-    const chin = new THREE.Mesh(new THREE.SphereGeometry(0.064, 10, 8), creamMat);
-    chin.position.set(0, -0.105, 0.19);
-    chin.scale.set(1.1, 0.7, 1.0);
-    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), noseMat);
-    nose.position.set(0, -0.025, 0.275);
-    nose.scale.set(1.25, 0.82, 0.85);
-    headGrp.add(bridge, muzzleL, muzzleR, chin, nose);
-
-    // Glossy amber eyes with dark slit pupils, rounded ears with white back-spots, & whiskers
-    for (const side of [-1, 1]) {
-      const brow = new THREE.Mesh(new THREE.SphereGeometry(0.042, 8, 8), creamMat);
-      brow.position.set(side * 0.088, 0.072, 0.13);
-      brow.scale.set(1.15, 0.55, 0.85);
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), eyeMat);
-      eye.position.set(side * 0.086, 0.036, 0.168);
-      const pupil = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.032, 0.014), darkMat);
-      pupil.position.set(side * 0.088, 0.036, 0.192);
-      headGrp.add(brow, eye, pupil);
-
-      // Rounded feline ears (black back + white ocellus spot + pale inner hollow)
-      const ear = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 8), darkMat);
-      ear.position.set(side * 0.135, 0.145, -0.03);
-      ear.scale.set(0.95, 1.08, 0.48);
-      ear.rotation.z = -side * 0.25;
-      const earSpot = new THREE.Mesh(new THREE.SphereGeometry(0.030, 8, 6), creamMat);
-      earSpot.position.set(side * 0.14, 0.15, -0.056);
-      const earInner = new THREE.Mesh(new THREE.SphereGeometry(0.040, 8, 6), creamMat);
-      earInner.position.set(side * 0.132, 0.14, -0.008);
-      earInner.scale.set(0.8, 0.9, 0.35);
-      headGrp.add(ear, earSpot, earInner);
-
-      // Three delicate pale whiskers on each side
-      for (let w = 0; w < 3; w++) {
-        const wLen = 0.18 + w * 0.025;
-        const wMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.0015, wLen, 4), whiskerMat);
-        wMesh.rotation.z = side * (1.38 + (w - 1) * 0.14);
-        wMesh.rotation.y = side * 0.25;
-        wMesh.position.set(side * (0.095 + wLen * 0.42), -0.055 - (w - 1) * 0.016, 0.22);
-        headGrp.add(wMesh);
-      }
-    }
-
-    // 3. Articulated 2-Segment Muscular Legs + Rounded White-Socked Feline Paws
-    //    Hip/Shoulder sits at bodyGrp y=0.66 - 0.02 = 0.64; upper(0.32) + lower(0.28) + paw(0.04) = 0.64 -> paws plant flush on y=0!
-    const legs = [];
-    const legSpecs = [
-      { isFront: true, x: -0.155, z: 0.40 },
-      { isFront: true, x: 0.155, z: 0.40 },
-      { isFront: false, x: -0.155, z: -0.40 },
-      { isFront: false, x: 0.155, z: -0.40 }
-    ];
-    for (const sp of legSpecs) {
-      const hipPivot = new THREE.Group();
-      hipPivot.position.set(sp.x, -0.02, sp.z);
-      bodyGrp.add(hipPivot);
-
-      const upperRTop = sp.isFront ? 0.098 : 0.112;
-      const upperRBot = 0.068;
-      const upper = new THREE.Mesh(new THREE.CylinderGeometry(upperRTop, upperRBot, 0.34, 10), furMat);
-      upper.position.y = -0.16;
-      upper.castShadow = true;
-      const jointCap = new THREE.Mesh(new THREE.SphereGeometry(upperRBot * 1.04, 10, 8), furMat);
-      jointCap.position.y = -0.32;
-      hipPivot.add(upper, jointCap);
-
-      const kneePivot = new THREE.Group();
-      kneePivot.position.y = -0.32;
-      hipPivot.add(kneePivot);
-
-      const lower = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.048, 0.29, 10), furMat);
-      lower.position.y = -0.14;
-      lower.castShadow = true;
-      const paw = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 8), creamMat);
-      paw.position.set(0, -0.285, 0.032);
-      paw.scale.set(1.05, 0.60, 1.38);
-      paw.castShadow = true;
-      kneePivot.add(lower, paw);
-
-      legs.push({ hipPivot, isFront: sp.isFront, kneePivot });
-    }
-
-    // 4. Multi-Segment Articulated Striped Tail with Black Tip
-    const tailSegs = [];
-    let tailParent = bodyGrp;
-    for (let s = 0; s < 4; s++) {
-      const segPivot = new THREE.Group();
-      if (s === 0) {
-        segPivot.position.set(0, 0.04, -0.60);
-        segPivot.rotation.x = -0.45;
-      } else {
-        segPivot.position.set(0, 0, -0.24);
-      }
-      tailParent.add(segPivot);
-      const r0 = 0.044 - s * 0.006;
-      const r1 = Math.max(0.020, r0 - 0.006);
-      const segMat = s === 3 ? darkMat : furMat;
-      const segMesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, 0.26, 8), segMat);
-      segMesh.rotation.x = Math.PI / 2;
-      segMesh.position.z = -0.12;
-      segMesh.castShadow = true;
-      segPivot.add(segMesh);
-      tailSegs.push(segPivot);
-      tailParent = segPivot;
-    }
-
-    tigerGrp.scale.setScalar(1.06);
-    return { bodyGrp, legs, neckPivot, tailSegs, tigerGrp };
-  }
-
-  // Guarded Method Barrier: Level Briar-and-Boulder Den with Sculpted Pacing Tiger (Zero Clipping!)
-  function buildTigerBarrier(x, groundY, z, nodeId) {
-    const grp = new THREE.Group();
-    const denGrp = new THREE.Group();
-    denGrp.position.set(x, groundY, z);
-
-    // Natural packed-earth den floor with subtle worn circular prowl track
-    const floor = new THREE.Mesh(
-      new THREE.CircleGeometry(2.90, 26),
-      new THREE.MeshStandardMaterial({ color: 0x62503e, normalMap: procTextures.rockNormal, normalScale: new THREE.Vector2(0.65, 0.65), roughness: 0.96 })
-    );
-    floor.rotation.x = -Math.PI / 2;
-    floor.position.y = 0.035;
-    floor.receiveShadow = true;
-    denGrp.add(floor);
-
-    // Outer mossy granite boulder & gnarled thorny bramble ring placed cleanly OUTSIDE patrol path (r = 3.10..3.35m)
-    const boulderGeom = createMossyBoulderGeom();
-    const rockMat = new THREE.MeshStandardMaterial({
-      normalMap: procTextures.rockNormal,
-      normalScale: new THREE.Vector2(0.95, 0.95),
-      roughness: 0.91,
-      vertexColors: true
-    });
-    const thornMat = new THREE.MeshStandardMaterial({ color: 0x45261b, map: procTextures.barkTex, normalMap: procTextures.barkNormal, normalScale: new THREE.Vector2(0.90, 0.90), roughness: 0.95 });
-
-    for (let i = 0; i < 10; i++) {
-      const a = (i / 10) * Math.PI * 2 + 0.18;
-      const r = 3.10 + (i % 2) * 0.24;
-      const rx = Math.cos(a) * r;
-      const rz = Math.sin(a) * r;
-      const localY = getTerrainHeight(x + rx, z + rz) - groundY;
-      const rockScale = 0.72 + (i % 3) * 0.18;
-      const rock = new THREE.Mesh(boulderGeom, rockMat);
-      rock.position.set(rx, localY + rockScale * 0.34, rz);
-      rock.rotation.set(hash2(i, x) * 0.3, i * 0.85, hash2(z, i) * 0.3);
-      rock.scale.set(rockScale * 1.18, rockScale * 0.88, rockScale);
-      rock.castShadow = true;
-      rock.receiveShadow = true;
-      denGrp.add(rock);
-
-      // Gnarled arching thorny bramble cane bridging toward the next boulder
-      const aNext = ((i + 0.62) / 10) * Math.PI * 2 + 0.18;
-      const bx0 = Math.cos(a + 0.08) * (r - 0.16);
-      const bz0 = Math.sin(a + 0.08) * (r - 0.16);
-      const bx1 = Math.cos(aNext) * (r - 0.06);
-      const bz1 = Math.sin(aNext) * (r - 0.06);
-      const by0 = getTerrainHeight(x + bx0, z + bz0) - groundY;
-      const by1 = getTerrainHeight(x + bx1, z + bz1) - groundY;
-      const brCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(bx0, by0 + 0.08, bz0),
-        new THREE.Vector3((bx0 + bx1) * 0.5, Math.max(by0, by1) + 0.56, (bz0 + bz1) * 0.5),
-        new THREE.Vector3(bx1, by1 + 0.10, bz1)
-      ]);
-      const cane = new THREE.Mesh(new THREE.TubeGeometry(brCurve, 10, 0.042, 5, false), thornMat);
-      cane.castShadow = true;
-      denGrp.add(cane);
-    }
-
-    const sculpted = createSculptedTiger();
-    sculpted.tigerGrp.userData.noMerge = true;
-    denGrp.add(sculpted.tigerGrp);
-
-    // Subtle amber territorial boundary ring just outside the boulders
-    const warnRing = new THREE.Mesh(
-      new THREE.RingGeometry(3.48, 3.66, 36),
-      new THREE.MeshBasicMaterial({ color: 0xf97316, opacity: 0.34, side: THREE.DoubleSide, transparent: true })
-    );
-    warnRing.rotation.x = -Math.PI / 2;
-    warnRing.position.y = 0.055;
-    denGrp.add(warnRing);
-
-    const hit = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 2.2, 12), new THREE.MeshBasicMaterial({ visible: false }));
-    hit.position.y = 1.1;
-    denGrp.add(hit);
-
-    mergeStaticGroup(denGrp);
-    grp.add(denGrp);
-    barrierZones.push({ nodeId, radius: 3.55, x, z });
-    animations.tigers.push({
-      baseX: x,
-      baseY: groundY,
-      baseZ: z,
-      bodyGrp: sculpted.bodyGrp,
-      legs: sculpted.legs,
-      neckPivot: sculpted.neckPivot,
-      patrolR: 1.25,
-      phase: (x + z) * 0.31,
-      tailSegs: sculpted.tailSegs,
-      tigerGrp: sculpted.tigerGrp
-    });
-    return { anchorOffset: 1.9, grp, pickMesh: hit };
   }
 
   // Universal Focal Target: Hilltop Timber-and-Stone Lookout Pavilion with Brass Spyglass
@@ -12113,29 +11666,6 @@ ${duskGLSL}
     return grp;
   }
 
-  // Formidable Result: Peaceful, Non-Blocking Sculpted Bengal Tiger pacing near the bench
-  function buildPeacefulTiger(x, groundY, z) {
-    const grp = new THREE.Group();
-    const tgWrap = new THREE.Group();
-    tgWrap.position.set(x, groundY, z);
-    const sculpted = createSculptedTiger();
-    tgWrap.add(sculpted.tigerGrp);
-    grp.add(tgWrap);
-    animations.tigers.push({
-      baseX: x,
-      baseY: groundY,
-      baseZ: z,
-      bodyGrp: sculpted.bodyGrp,
-      legs: sculpted.legs,
-      neckPivot: sculpted.neckPivot,
-      patrolR: 2.85,
-      phase: (x + z) * 0.23,
-      tailSegs: sculpted.tailSegs,
-      tigerGrp: sculpted.tigerGrp
-    });
-    return grp;
-  }
-
   function attachProofTraits(grp, n, x, groundY, z) {
     const traits = n.proof_traits || [];
     if (!traits.length) return;
@@ -13093,8 +12623,8 @@ ${duskGLSL}
     const labelLayer = document.getElementById("label-layer");
     labelLayer.innerHTML = "";
     labelDivs = [];
-    animations = { auroras: [], birds: [], clouds: [], critters: [], canoes: [],
-      dolphins: [], lanterns: [], mists: [], pages: [], spyglasses: [], swarms: [], tigers: [], waterfalls: [], windShaders: [] };
+    animations = { birds: [], clouds: [], critters: [], canoes: [],
+      dolphins: [], lanterns: [], mists: [], pages: [], spyglasses: [], swarms: [], waterfalls: [], windShaders: [] };
     barrierZones = [];
     bridgesData = [];
     continentMap = {};
@@ -13127,7 +12657,7 @@ ${duskGLSL}
     preparePeakBoosters();
     buildOceanMesh();
 
-    // 1. Sculpted Natural Island Terrain with Broad Terraces, Golden Beaches & Snowcaps
+    // 1. Sculpted Natural Island Terrain with Broad Terraces, Golden Beaches & Lush Highlands
     const terrainGeom = new THREE.PlaneGeometry(460, 390, 250, 212);
     terrainGeom.rotateX(-Math.PI / 2);
     const posAttr = terrainGeom.attributes.position;
@@ -13149,10 +12679,8 @@ ${duskGLSL}
     const colDrySand = new THREE.Color(0xedd9b4);
     const colMeadow = new THREE.Color(0x6f9a45);
     const colForest = new THREE.Color(0x47733a);
-    const colHighland = new THREE.Color(0x7e9158);
-    const colGranite = new THREE.Color(0x9c968b);
-    const colCliff = new THREE.Color(0x6e6a65);
-    const colSnow = new THREE.Color(0xf6f9fc);
+    const colHighland = new THREE.Color(0x356430);
+    const colCliff = new THREE.Color(0x4a4b49);
     const colors = [];
 
     for (let i = 0; i < posAttr.count; i++) {
@@ -13185,16 +12713,13 @@ ${duskGLSL}
       } else if (y < 5.4) {
         const t = (y - 1.68) / 3.72;
         col.copy(colMeadow).lerp(colForest, t * 0.72 + nVar * 0.28);
-      } else if (y < 10.8) {
-        const t = (y - 5.4) / 5.4;
-        col.copy(colForest).lerp(colHighland, 0.25 + nVar * 0.45).lerp(colCliff, Math.pow(t, 2.2) * 0.38);
       } else {
-        const t = Math.min(1, (y - 10.8) / 4.0);
-        col.copy(colHighland).lerp(colCliff, 0.38 + t * 0.45);
+        const t = Math.min(1, (y - 5.4) / 9.0);
+        col.copy(colForest).lerp(colHighland, Math.min(1, 0.25 + t * 0.65 + nVar * 0.15));
       }
 
-      if (y > 0.85 && slope > 0.28) {
-        col.lerp(colCliff, Math.min(0.82, (slope - 0.28) * 2.6));
+      if (y > 0.95 && slope > 0.34) {
+        col.lerp(colCliff, Math.min(0.82, (slope - 0.34) * 2.8));
       }
 
       if (y > 0.6 && bestDist < 1.05) {
@@ -13328,7 +12853,7 @@ ${duskGLSL}
         }
 
         // 2. Lush tropical rainforest turf, sunlit meadow & damp mossy loam
-        float grassMask = smoothstep(0.75, 1.55, tY) * (1.0 - smoothstep(10.8, 14.0, tY)) * (1.0 - smoothstep(0.24, 0.44, tSlope));
+        float grassMask = smoothstep(0.75, 1.55, tY) * (1.0 - smoothstep(0.30, 0.50, tSlope));
         vec3 deepMoss = vec3(0.58, 0.80, 0.50);
         vec3 warmTurf = vec3(1.12, 1.15, 0.76);
         vec3 soilPatch = vec3(0.78, 0.68, 0.52);
@@ -13358,19 +12883,19 @@ ${duskGLSL}
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.76, 0.80, 0.85), uRain * 0.62);
         }
 
-        // 3. Triplanar stratified volcanic/granite cliffs with crevice darkening & mossy shelves
-        float rockMask = max(smoothstep(0.22, 0.40, tSlope) * smoothstep(0.55, 1.25, tY), smoothstep(10.8, 13.8, tY));
+        // 3. Triplanar stratified volcanic basalt cliffs with crevice darkening & mossy shelves
+        float rockMask = smoothstep(0.30, 0.48, tSlope) * smoothstep(0.65, 1.35, tY);
         if (rockMask > 0.005) {
           float triRock = tTriplanarRock(tWP, tWN, 0.36);
           float triFine = tTriplanarRock(tWP, tWN, 1.45);
           float strata = sin(tY * 5.8 + macroN * 4.6 + triRock * 2.4) * 0.5 + 0.5;
           float creviceAO = smoothstep(0.18, 0.62, triRock * 0.65 + strata * 0.35);
-          vec3 darkBasalt = vec3(0.32, 0.34, 0.35);
-          vec3 warmStone = vec3(0.96, 0.92, 0.84);
-          vec3 rockCol = mix(darkBasalt, warmStone, strata * 0.48 + triFine * 0.52);
-          rockCol *= (0.64 + 0.42 * creviceAO);
+          vec3 darkBasalt = vec3(0.24, 0.25, 0.26);
+          vec3 warmStone = vec3(0.54, 0.53, 0.50);
+          vec3 rockCol = mix(darkBasalt, warmStone, strata * 0.45 + triFine * 0.55);
+          rockCol *= (0.66 + 0.40 * creviceAO);
           // Moss draping over upward-facing cliff ledges
-          float ledgeMoss = smoothstep(0.45, 0.78, tWN.y) * smoothstep(0.38, 0.72, macroN) * (1.0 - smoothstep(9.5, 13.0, tY));
+          float ledgeMoss = smoothstep(0.45, 0.78, tWN.y) * smoothstep(0.38, 0.72, macroN);
           rockCol = mix(rockCol, vec3(0.36, 0.56, 0.28), ledgeMoss * 0.72);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * rockCol * 1.25, rockMask * 0.82);
         }`
@@ -14777,7 +14302,6 @@ ${duskGLSL}
       if (++beachCheck % 20 === 0) updateBeachButton();
     }
     if (starField) starField.position.copy(camera.position);
-    for (const a of animations.auroras) a.mat.uniforms.uTime.value = t;
     for (const wMat of animations.waterfalls) wMat.uniforms.uTime.value = t;
     // Occasional automatic passing tropical rain squall (clear most of the time)
     rainSquallTimer -= dt;
@@ -14935,57 +14459,6 @@ ${duskGLSL}
       const ringScale = 0.75 + (1.0 - nearSurface) * 1.45;
       d.splashRing.scale.setScalar(ringScale);
       d.ringMat.opacity = nearSurface * 0.58;
-    }
-
-    // Pacing Sculpted Bengal Tigers: 2-joint anatomical gait, sinuous tail wave & subtle head scan!
-    for (const tg of animations.tigers) {
-      const ang = t * 0.52 + tg.phase;
-      const r = tg.patrolR || 1.25;
-      const lx = Math.cos(ang) * r;
-      const lz = Math.sin(ang) * r;
-      const wx = tg.baseX + lx;
-      const wz = tg.baseZ + lz;
-      const groundAtTiger = getTerrainHeight(wx, wz);
-      const fwdX = -Math.sin(ang);
-      const fwdZ = Math.cos(ang);
-      const hAhead = getTerrainHeight(wx + fwdX * 0.55, wz + fwdZ * 0.55);
-      const hBehind = getTerrainHeight(wx - fwdX * 0.55, wz - fwdZ * 0.55);
-
-      const gait = t * 4.8 + tg.phase;
-      const bodyBounce = Math.abs(Math.sin(gait)) * 0.022;
-      tg.tigerGrp.position.set(lx, Math.max(0.02, groundAtTiger - tg.baseY + 0.02), lz);
-      tg.tigerGrp.rotation.y = Math.atan2(fwdX, fwdZ);
-      tg.tigerGrp.rotation.x = Math.max(-0.22, Math.min(0.22, Math.atan2(hBehind - hAhead, 1.1)));
-
-      if (tg.bodyGrp) {
-        tg.bodyGrp.position.y = 0.66 + bodyBounce;
-        tg.bodyGrp.rotation.z = Math.sin(gait) * 0.035;
-      }
-      if (tg.neckPivot) {
-        tg.neckPivot.rotation.y = Math.sin(t * 0.9 + tg.phase) * 0.18;
-        tg.neckPivot.rotation.x = -0.04 + Math.cos(gait) * 0.03;
-      }
-
-      // Natural feline diagonal walk phase offsets: FL, FR, BL, BR
-      const legPhases = [0, Math.PI, Math.PI * 0.65, Math.PI * 1.65];
-      for (let i = 0; i < tg.legs.length; i++) {
-        const lp = gait + legPhases[i];
-        const swing = Math.sin(lp);
-        const lift = Math.max(0, Math.cos(lp));
-        tg.legs[i].hipPivot.rotation.x = swing * 0.34;
-        // Forearms bend backward when lifting; hind knees flex forward naturally
-        tg.legs[i].kneePivot.rotation.x = tg.legs[i].isFront ? (-lift * 0.48) : (lift * 0.42);
-      }
-
-      // Travelling sine wave down the 4-segment tail
-      if (tg.tailSegs) {
-        for (let s = 0; s < tg.tailSegs.length; s++) {
-          tg.tailSegs[s].rotation.y = Math.sin(t * 2.6 + tg.phase - s * 0.72) * (0.18 + s * 0.05);
-          if (s > 0) {
-            tg.tailSegs[s].rotation.x = 0.16 + Math.cos(t * 2.0 + tg.phase - s * 0.5) * 0.06;
-          }
-        }
-      }
     }
 
     for (const p of animations.pages) {
