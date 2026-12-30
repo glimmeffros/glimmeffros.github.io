@@ -2801,6 +2801,27 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       placeIslands(bg.continents);
       for (const n of [...bg.nodes, ...fg.nodes]) delete n.pos;
       for (const d of bg.districts) delete d.pos;
+    } else if (bg.continents.length > 1) {
+      // Gently separate overlapping island footprints so adjacent shorelines slope naturally into water
+      for (let step = 0; step < 300; step++) {
+        let moved = false;
+        for (let i = 0; i < bg.continents.length; i++) {
+          for (let j = i + 1; j < bg.continents.length; j++) {
+            const a = bg.continents[i], b = bg.continents[j];
+            const dx = b.center[0] - a.center[0], dz = b.center[1] - a.center[1];
+            const d = Math.hypot(dx, dz) || 0.01;
+            const target = (a.radius + b.radius) * 0.94 + 0.5;
+            if (d < target) {
+              const push = (target - d) * 0.25;
+              const ux = dx / d, uz = dz / d;
+              a.center[0] -= ux * push; a.center[1] -= uz * push;
+              b.center[0] += ux * push; b.center[1] += uz * push;
+              moved = true;
+            }
+          }
+        }
+        if (!moved) break;
+      }
     }
     for (const d of bg.districts) if (!isPos(d.pos)) d.pos = islands[d.cluster].center.slice();
 
@@ -2983,70 +3004,269 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     if (problem) setDataStatus(problem, true);
   }
 
+  function computeConvexHull(pts) {
+    if (pts.length <= 2) return pts.slice();
+    const sorted = pts.slice().sort((a, b) => (a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1]));
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lower = [];
+    for (const p of sorted) {
+      while (lower.length >= 2 && cross(lower[lower.length - 2], lower[lower.length - 1], p) <= 0) lower.pop();
+      lower.push(p);
+    }
+    const upper = [];
+    for (let i = sorted.length - 1; i >= 0; i--) {
+      const p = sorted[i];
+      while (upper.length >= 2 && cross(upper[upper.length - 2], upper[upper.length - 1], p) <= 0) upper.pop();
+      upper.push(p);
+    }
+    lower.pop();
+    upper.pop();
+    return lower.concat(upper);
+  }
+
+  function distToConvexPoly(px, pz, poly) {
+    const n = poly.length;
+    if (n === 0) return 1e9;
+    if (n === 1) return Math.hypot(px - poly[0][0], pz - poly[0][1]);
+    let inside = n >= 3;
+    let minD2 = 1e18;
+    for (let i = 0; i < n; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % n];
+      const dx = b[0] - a[0];
+      const dz = b[1] - a[1];
+      if (inside && dx * (pz - a[1]) - dz * (px - a[0]) < 0) inside = false;
+      const l2 = dx * dx + dz * dz;
+      let d2;
+      if (l2 < 1e-12) {
+        d2 = (px - a[0]) * (px - a[0]) + (pz - a[1]) * (pz - a[1]);
+      } else {
+        const t = Math.max(0, Math.min(1, ((px - a[0]) * dx + (pz - a[1]) * dz) / l2));
+        const qx = a[0] + t * dx;
+        const qz = a[1] + t * dz;
+        d2 = (px - qx) * (px - qx) + (pz - qz) * (pz - qz);
+      }
+      if (d2 < minD2) minD2 = d2;
+    }
+    return inside ? 0 : Math.sqrt(minD2);
+  }
+
   function ensurePositions(bg, fg) {
     const cMap = {};
     for (const c of (bg.continents || [])) cMap[c.id] = c;
-    const perCluster = {};
-    const grounded = [];
-    for (const list of [bg.nodes || [], fg.nodes || []]) {
-      for (const n of list) {
-        if (!Array.isArray(n.pos) || n.pos.length < 2) {
-          const cid = n.cluster || (bg.continents && bg.continents[0]?.id) || "default";
-          const c = cMap[cid] || { center: [0, 0], radius: 18 };
-          const k = perCluster[cid] || 0;
-          perCluster[cid] = k + 1;
-          const angle = k * 2.3999632;
-          const r = Math.min(c.radius * 0.72, 2.8 * Math.sqrt(k + 1));
-          n.pos = [c.center[0] + Math.cos(angle) * r, c.center[1] + Math.sin(angle) * r];
+    const allNodes = [...(bg.nodes || []), ...(fg.nodes || [])];
+    const nodeById = {};
+    for (const n of allNodes) nodeById[n.id] = n;
+
+    // Cross-island preferred bearing per district so districts face their bridged neighbors
+    const distBearings = {};
+    for (const e of [...(bg.edges || []), ...(fg.edges || [])]) {
+      const a = nodeById[e.from];
+      const b = nodeById[e.to];
+      if (!a || !b || a.cluster === b.cluster) continue;
+      const ca = cMap[a.cluster];
+      const cb = cMap[b.cluster];
+      if (!ca || !cb) continue;
+      const angAB = Math.atan2(cb.center[1] - ca.center[1], cb.center[0] - ca.center[0]);
+      const angBA = Math.atan2(ca.center[1] - cb.center[1], ca.center[0] - cb.center[0]);
+      if (a.district) (distBearings[a.district] ||= []).push(angAB);
+      if (b.district) (distBearings[b.district] ||= []).push(angBA);
+    }
+
+    // Optional explicit affinity overrides (node.affinity or bg/fg.affinities)
+    const explicitAff = new Map();
+    const addExplicitAff = (a, b, w) => {
+      if (!a || !b || a === b || !Number.isFinite(w) || w <= 0) return;
+      const key = a < b ? `${a}|${b}` : `${b}|${a}`;
+      explicitAff.set(key, (explicitAff.get(key) || 0) + w);
+    };
+    for (const n of allNodes) {
+      if (Array.isArray(n.affinity)) {
+        for (const other of n.affinity) addExplicitAff(n.id, String(other), 1.0);
+      } else if (n.affinity && typeof n.affinity === "object") {
+        for (const [other, w] of Object.entries(n.affinity)) addExplicitAff(n.id, other, Number(w) > 0 ? Number(w) : 1.0);
+      }
+    }
+    for (const list of [bg.affinities || [], fg.affinities || []]) {
+      for (const item of list) {
+        if (Array.isArray(item) && item.length >= 2) {
+          addExplicitAff(String(item[0]), String(item[1]), Number(item[2]) > 0 ? Number(item[2]) : 1.0);
+        } else if (item && typeof item === "object") {
+          addExplicitAff(String(item.a || item.from || ""), String(item.b || item.to || ""), Number(item.weight) > 0 ? Number(item.weight) : 1.0);
         }
-        if (!isSkyTier(n.horizon_tier)) grounded.push(n);
       }
     }
 
-    // Deterministic repulsion relaxation so clustered benches & landmarks have generous breathing room
-    const minSep = 4.35; // ~11.3 world units apart
-    for (let iter = 0; iter < 32; iter++) {
-      let moved = false;
-      for (let i = 0; i < grounded.length; i++) {
-        const a = grounded[i];
-        for (let j = i + 1; j < grounded.length; j++) {
-          const b = grounded[j];
-          let dx = b.pos[0] - a.pos[0];
-          let dz = b.pos[1] - a.pos[1];
-          let d = Math.hypot(dx, dz);
-          if (d < minSep) {
-            if (d < 0.001) {
-              const ang = (i * 1.618 + j * 2.399) % (Math.PI * 2);
-              dx = Math.cos(ang);
-              dz = Math.sin(ang);
-              d = 1.0;
+    // Helper: directional safe inland radius (accounts for neighboring-island strait cuts)
+    const allContinents = bg.continents || [];
+    const getSafeLandRadius = (c, ang) => {
+      const cx = c.center[0];
+      const cz = c.center[1];
+      const R = c.radius;
+      const cosA = Math.cos(ang);
+      const sinA = Math.sin(ang);
+      let lo = R * 0.15;
+      let hi = R * 0.85;
+      for (let it = 0; it < 8; it++) {
+        const mid = 0.5 * (lo + hi);
+        const px = cx + mid * cosA;
+        const pz = cz + mid * sinA;
+        let m1 = 0, m2 = 0;
+        for (const oc of allContinents) {
+          const d = Math.hypot(px - oc.center[0], pz - oc.center[1]);
+          const t = Math.max(0, 1.0 - d / (oc.radius * 1.14));
+          if (t > m1) { m2 = m1; m1 = t; } else if (t > m2) { m2 = t; }
+        }
+        const mask = Math.max(0, m1 - m2);
+        if (mask >= 0.28) lo = mid; else hi = mid;
+      }
+      return lo;
+    };
+
+    // Proportional district wedges around the full 360-degree circle + even radial/angular fill + 2D min-spacing
+    for (const c of allContinents) {
+      const cx = c.center[0];
+      const cz = c.center[1];
+      const R = c.radius;
+      const nodes = allNodes.filter(n => n.cluster === c.id && !isSkyTier(n.horizon_tier));
+      if (!nodes.length) continue;
+
+      const byD = {};
+      for (const n of nodes) {
+        const did = n.district || "_default";
+        (byD[did] ||= []).push(n);
+      }
+      const dIds = Object.keys(byD).sort();
+      const prefAng = (did) => {
+        const bs = distBearings[did];
+        if (!bs || !bs.length) return 0;
+        let sx = 0, sy = 0;
+        for (const a of bs) { sx += Math.cos(a); sy += Math.sin(a); }
+        return Math.atan2(sy, sx);
+      };
+      dIds.sort((a, b) => prefAng(a) - prefAng(b));
+
+      const totalN = nodes.length;
+      const wedges = {};
+      let curAng = 0;
+      for (const did of dIds) {
+        const span = (byD[did].length / totalN) * (Math.PI * 2);
+        wedges[did] = [curAng, curAng + span];
+        curAng += span;
+      }
+
+      let wMax = -1e9, wMin = 1e9;
+      for (const n of nodes) {
+        const w = getElevationWeight(n);
+        if (w > wMax) wMax = w;
+        if (w < wMin) wMin = w;
+      }
+
+      const posMap = {};
+      const rTarget = {};
+      for (const did of dIds) {
+        const dNodes = byD[did];
+        dNodes.sort((a, b) => {
+          const dw = getElevationWeight(b) - getElevationWeight(a);
+          return Math.abs(dw) > 1e-6 ? dw : a.id.localeCompare(b.id);
+        });
+        const [a0, a1] = wedges[did];
+        const span = a1 - a0;
+        const pad = Math.min(0.08, span * 0.08);
+        const innerA0 = a0 + pad;
+        const innerSpan = Math.max(0.01, (a1 - pad) - innerA0);
+        const M = dNodes.length;
+
+        for (let idx = 0; idx < M; idx++) {
+          const n = dNodes[idx];
+          const w = getElevationWeight(n);
+          const rankF = M > 1 ? idx / (M - 1) : 0;
+          const wF = wMax > wMin ? (wMax - w) / Math.max(0.5, wMax - wMin) : rankF;
+          const f = 0.65 * rankF + 0.35 * wF;
+          // Golden-ratio sweep across the wedge keeps nearby-elevation benches spread cleanly across the sector
+          const u = ((idx * 0.61803398875) + 0.25) % 1.0;
+          const ang = innerA0 + u * innerSpan;
+          const safeR = getSafeLandRadius(c, ang);
+          const r = safeR * (0.12 + 0.76 * Math.sqrt(f));
+          posMap[n.id] = [cx + r * Math.cos(ang), cz + r * Math.sin(ang)];
+          rTarget[n.id] = r;
+        }
+      }
+
+      // Gentle 2D spacing relaxation (plus optional explicit affinity nudges) while preserving elevation shells
+      const minSep = Math.min(3.8, (R * 1.45) / Math.sqrt(totalN));
+      for (let iter = 0; iter < 30; iter++) {
+        for (let i = 0; i < totalN; i++) {
+          const ni = nodes[i].id;
+          const pi = posMap[ni];
+          for (let j = i + 1; j < totalN; j++) {
+            const nj = nodes[j].id;
+            const pj = posMap[nj];
+            let dx = pj[0] - pi[0];
+            let dz = pj[1] - pi[1];
+            let d = Math.hypot(dx, dz);
+            if (d < minSep) {
+              if (d < 1e-4) { dx = 1; dz = 0; d = 1; }
+              const push = (minSep - d) * 0.45;
+              const nx = (dx / d) * push;
+              const nz = (dz / d) * push;
+              pi[0] -= nx; pi[1] -= nz;
+              pj[0] += nx; pj[1] += nz;
+            } else {
+              const key = ni < nj ? `${ni}|${nj}` : `${nj}|${ni}`;
+              const wAff = explicitAff.get(key) || 0;
+              if (wAff > 0 && d > minSep * 1.35) {
+                const pull = Math.min(0.25, 0.04 * wAff * (d - minSep * 1.35));
+                const nx = (dx / d) * pull;
+                const nz = (dz / d) * pull;
+                pi[0] += nx; pi[1] += nz;
+                pj[0] -= nx; pj[1] -= nz;
+              }
             }
-            const push = (minSep - d) * 0.42;
-            const nx = (dx / d) * push;
-            const nz = (dz / d) * push;
-            a.pos[0] -= nx;
-            a.pos[1] -= nz;
-            b.pos[0] += nx;
-            b.pos[1] += nz;
-            moved = true;
+          }
+        }
+        for (const n of nodes) {
+          const p = posMap[n.id];
+          const dx = p[0] - cx;
+          const dz = p[1] - cz;
+          const curR = Math.hypot(dx, dz);
+          if (curR > 1e-4) {
+            const ang = Math.atan2(dz, dx);
+            const maxR = getSafeLandRadius(c, ang) * 0.90;
+            let newR = curR * 0.75 + rTarget[n.id] * 0.25;
+            newR = Math.min(maxR, Math.max(R * 0.05, newR));
+            p[0] = cx + (dx / curR) * newR;
+            p[1] = cz + (dz / curR) * newR;
           }
         }
       }
-      // Keep each node safely inside its home island
-      for (let i = 0; i < grounded.length; i++) {
-        const n = grounded[i];
-        const c = cMap[n.cluster];
-        if (!c) continue;
-        const dx = n.pos[0] - c.center[0];
-        const dz = n.pos[1] - c.center[1];
-        const d = Math.hypot(dx, dz);
-        const maxR = c.radius * 0.86;
-        if (d > maxR) {
-          n.pos[0] = c.center[0] + (dx / d) * maxR;
-          n.pos[1] = c.center[1] + (dz / d) * maxR;
+
+      for (const n of nodes) {
+        n.pos = posMap[n.id];
+      }
+
+      // Place sky nodes cleanly above their island if they have no pos
+      const skyNodes = allNodes.filter(n => n.cluster === c.id && isSkyTier(n.horizon_tier));
+      for (let k = 0; k < skyNodes.length; k++) {
+        const sn = skyNodes[k];
+        if (!Array.isArray(sn.pos) || sn.pos.length < 2) {
+          const a = k * 2.3999632;
+          const r = R * 0.45;
+          sn.pos = [cx + Math.cos(a) * r, cz + Math.sin(a) * r];
         }
       }
-      if (!moved) break;
+    }
+
+    // Compute each district's label position from the centroid of its member nodes
+    for (const d of (bg.districts || [])) {
+      const members = allNodes.filter(n => n.district === d.id && !isSkyTier(n.horizon_tier) && Array.isArray(n.pos));
+      if (members.length) {
+        const mx = members.reduce((s, n) => s + n.pos[0], 0) / members.length;
+        const mz = members.reduce((s, n) => s + n.pos[1], 0) / members.length;
+        d.pos = [mx, mz];
+      } else if (cMap[d.cluster]) {
+        d.pos = cMap[d.cluster].center.slice();
+      }
     }
   }
 
@@ -3188,27 +3408,39 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
         groundedNodes.push(n);
       }
     }
-    for (const n of (foregroundData.nodes || [])) {
-      if (n.kind === "result" || n.kind === "universal_target" || n.kind === "barrier") {
-        const w = getElevationWeight(n);
-        const amp = Math.max(0.25, (w - 1.0) * 2.05) * WORLD_Y_SCALE;
-        const spread = (2.0 + w * 0.16) * WORLD_SCALE;
-        peakBoosters.push({
-          amp,
-          r2: spread * spread,
-          x: toWorldX(n.pos[0]),
-          z: toWorldZ(n.pos[1])
-        });
+
+    // Build nested convex-hull superlevel sets per island so terrain is quasiconcave (no dips between benches)
+    for (const c of (backgroundData.continents || [])) {
+      const nodes = groundedNodes.filter(n => n.cluster === c.id);
+      if (!nodes.length) continue;
+      const levels = Array.from(new Set(nodes.map(n => Math.round(getElevationWeight(n) * 1000) / 1000))).sort((a, b) => b - a);
+      const hulls = [];
+      for (const lv of levels) {
+        const pts = [];
+        for (const n of nodes) {
+          if (Math.round(getElevationWeight(n) * 1000) / 1000 >= lv) {
+            pts.push([toWorldX(n.pos[0]), toWorldZ(n.pos[1])]);
+          }
+        }
+        const amp = Math.max(0.25, (lv - 1.0) * 1.95) * WORLD_Y_SCALE;
+        hulls.push({ amp, poly: computeConvexHull(pts) });
       }
+      peakBoosters.push({
+        cx: toWorldX(c.center[0]),
+        cz: toWorldZ(c.center[1]),
+        hulls,
+        maxR2: Math.pow(toWorldR(c.radius) * 1.35, 2),
+        sigma: 9.5 * WORLD_SCALE
+      });
     }
 
     for (const n of groundedNodes) {
       const x = toWorldX(n.pos[0]);
       const z = toWorldZ(n.pos[1]);
-      const h = Math.max(1.35, getRawTerrainHeight(x, z));
-      const flatR = n.kind === "universal_target" ? 3.2 : 2.3;
+      const h = Math.max(1.10, getRawTerrainHeight(x, z));
+      const flatR = n.kind === "universal_target" ? 3.2 : 2.2;
       landmarkTerraces.push({
-        blendR: flatR + 12.0,
+        blendR: flatR + 3.5,
         flatR,
         h,
         x,
@@ -3236,41 +3468,35 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       }
     }
 
-    // Carve a clean water strait along the seam between neighboring islands so bridges always span water
-    let islandMask = m1;
-    if (m2 > 0.001) {
-      const strait = Math.max(0, Math.min(1, (m1 - m2) / 0.24));
-      islandMask = m1 * strait * strait * (3.0 - 2.0 * strait);
-    }
+    // Smoothly carve a water strait along the seam between neighboring islands (continuous, no cliff jump)
+    const islandMask = Math.max(0, m1 - m2);
 
-    if (islandMask <= 0.001) return -3.6;
+    if (islandMask <= 0.001) return -2.4;
 
-    // Gentle sandy beach apron around the rim, then rising cleanly into the green interior
-    const shoreT = Math.max(0, Math.min(1, (islandMask - 0.02) / 0.14));
+    // Broad, gently-sloped sandy beach apron and coastal dunes leading into the green interior
+    const shoreT = Math.max(0, Math.min(1, (islandMask - 0.02) / 0.28));
     const beachShelf = shoreT * shoreT * (3.0 - 2.0 * shoreT);
-    const duneT = Math.max(0, Math.min(1, (islandMask - 0.16) / 0.16));
+    const duneT = Math.max(0, Math.min(1, (islandMask - 0.22) / 0.30));
     const duneSmooth = duneT * duneT * (3.0 - 2.0 * duneT);
-    const inlandT = Math.max(0, Math.min(1, (islandMask - 0.24) / 0.58));
+    const inlandT = Math.max(0, Math.min(1, (islandMask - 0.28) / 0.56));
     const inlandSmooth = inlandT * inlandT * (3.0 - 2.0 * inlandT);
-    const baseLift = -3.6 + beachShelf * 4.25 + duneSmooth * 1.05 + inlandSmooth * (1.20 * WORLD_Y_SCALE);
-    const rollingHills = ridgedNoise2(sx * 0.036 + 11.4, sz * 0.036 + 7.2) * (1.30 * WORLD_Y_SCALE) * inlandSmooth;
-    const micro = (fbm2(sx * 0.15, sz * 0.15) - 0.5) * (0.32 * WORLD_Y_SCALE) * beachShelf;
-    let wSum = 0;
-    let ampSum = 0;
-    let maxW = 0;
-    for (const b of peakBoosters) {
-      const dx = x - b.x;
-      const dz = z - b.z;
-      const d2 = dx * dx + dz * dz;
-      if (d2 < b.r2 * 6.0) {
-        const w = Math.exp(-d2 / b.r2);
-        wSum += w;
-        ampSum += w * b.amp;
-        if (w > maxW) maxW = w;
+    const baseLift = -2.4 + beachShelf * 3.15 + duneSmooth * 0.95 + inlandSmooth * (1.20 * WORLD_Y_SCALE);
+    const ridgeN = ridgedNoise2(sx * 0.036 + 11.4, sz * 0.036 + 7.2);
+    const rollingHills = ridgeN * (0.55 * WORLD_Y_SCALE) * inlandSmooth;
+    const micro = (fbm2(sx * 0.15, sz * 0.15) - 0.5) * (0.18 * WORLD_Y_SCALE) * beachShelf;
+    let peakBoost = 0;
+    for (const isl of peakBoosters) {
+      const dx = x - isl.cx;
+      const dz = z - isl.cz;
+      if (dx * dx + dz * dz > isl.maxR2) continue;
+      for (const h of isl.hulls) {
+        if (h.amp <= peakBoost) break;
+        const d = distToConvexPoly(x, z, h.poly);
+        const val = d === 0 ? h.amp : h.amp * Math.exp(-(d * d) / (isl.sigma * isl.sigma));
+        if (val > peakBoost) peakBoost = val;
       }
     }
-    const peakBoost = wSum > 0.001 ? (ampSum / wSum) * maxW : 0;
-    return baseLift + rollingHills + micro + peakBoost * Math.pow(duneSmooth, 0.85);
+    return baseLift + rollingHills + micro + peakBoost * (duneSmooth * duneSmooth);
   }
 
   function getTerrainMeshHeight(x, z) {
@@ -6123,10 +6349,19 @@ ${duskGLSL}
       surf = getWalkableSurface(wx, wz);
     }
     if (walkOnTrails && !isOnWalkableTrail(wx, wz)) {
-      const snapped = snapToNearestTrail(wx, wz);
-      wx = snapped.x;
-      wz = snapped.z;
-      surf = getWalkableSurface(wx, wz);
+      if (surf.surface === "sand") {
+        walkOnTrails = false;
+        const tBtn = document.getElementById("btn-trail-lock");
+        if (tBtn) {
+          tBtn.textContent = "🌿 Free Roam";
+          tBtn.classList.remove("active");
+        }
+      } else {
+        const snapped = snapToNearestTrail(wx, wz);
+        wx = snapped.x;
+        wz = snapped.z;
+        surf = getWalkableSurface(wx, wz);
+      }
     }
     walkState.pos.set(wx, surf.y, wz);
     if (lookAtX !== undefined && lookAtZ !== undefined) {
@@ -6509,9 +6744,28 @@ ${duskGLSL}
       roughness: 0.85
     });
 
-    // 1. Build barrier-free, walkable arched wooden footbridges across every inter-island water channel
-    const barriers = (foregroundData.nodes || []).filter(n => n.kind === "barrier");
-    const offsets = [0.0, 10.0, -10.0, 19.0, -19.0, 28.0, -28.0];
+    // 1. Build cleanly separated, non-crossing arched wooden footbridges across every inter-island water channel
+    const offsets = [0.0, 4.0, -4.0, 8.0, -8.0, 12.0, -12.0];
+    const segsCross2D = (ax, az, bx, bz, cx, cz, dx, dz) => {
+      const ccw = (p1x, p1z, p2x, p2z, p3x, p3z) => (p3z - p1z) * (p2x - p1x) > (p2z - p1z) * (p3x - p1x);
+      return (ccw(ax, az, cx, cz, dx, dz) !== ccw(bx, bz, cx, cz, dx, dz)) &&
+             (ccw(ax, az, bx, bz, cx, cz) !== ccw(ax, az, bx, bz, dx, dz));
+    };
+    const segDist2D = (ax, az, bx, bz, cx, cz, dx, dz) => {
+      if (segsCross2D(ax, az, bx, bz, cx, cz, dx, dz)) return 0.0;
+      const ptSeg = (px, pz, x1, z1, x2, z2) => {
+        const vx = x2 - x1, vz = z2 - z1;
+        const l2 = vx * vx + vz * vz;
+        const t = l2 < 1e-8 ? 0 : Math.max(0, Math.min(1, ((px - x1) * vx + (pz - z1) * vz) / l2));
+        return Math.hypot(px - (x1 + t * vx), pz - (z1 + t * vz));
+      };
+      return Math.min(
+        ptSeg(ax, az, cx, cz, dx, dz),
+        ptSeg(bx, bz, cx, cz, dx, dz),
+        ptSeg(cx, cz, ax, az, bx, bz),
+        ptSeg(dx, dz, ax, az, bx, bz)
+      );
+    };
 
     for (const [idA, idB] of getBridgePairs()) {
       const cA = continentMap[idA];
@@ -6531,7 +6785,7 @@ ${duskGLSL}
       const px = -uz;
       const pz = ux;
 
-      // Pick the lateral corridor offset that steers widest around any barrier while landing on dry shore
+      // Prefer the direct center-to-center line; nudge laterally only if needed to stay well clear of other bridges
       let bestOff = 0.0;
       let bestScore = -1e9;
       let bestSegs = [];
@@ -6539,16 +6793,6 @@ ${duskGLSL}
         const sx = cAx + px * off;
         const sz = cAz + pz * off;
         if (getTerrainHeight(sx, sz) < 0.3 || getTerrainHeight(sx + ux * totalD, sz + uz * totalD) < 0.3) continue;
-        let minB = 999.0;
-        for (const b of barriers) {
-          const bwx = toWorldX(b.pos[0]);
-          const bwz = toWorldZ(b.pos[1]);
-          const proj = (bwx - sx) * ux + (bwz - sz) * uz;
-          if (proj >= -5.0 && proj <= totalD + 5.0) {
-            const perp = Math.abs((bwx - sx) * px + (bwz - sz) * pz);
-            if (perp < minB) minB = perp;
-          }
-        }
         const segs = [];
         let inW = false;
         let ws = 0;
@@ -6563,7 +6807,22 @@ ${duskGLSL}
           }
         }
         if (inW) segs.push([ws, totalD]);
-        const score = Math.min(minB, 14.0) * 10.0 - Math.abs(off) * 0.30;
+        if (!segs.length) continue;
+
+        let minClear = 999.0;
+        let crosses = false;
+        for (const [ws0, we0] of segs) {
+          const d0 = Math.max(0, ws0 - 2.6);
+          const d1 = Math.min(totalD, we0 + 2.6);
+          const x0 = sx + ux * d0, z0 = sz + uz * d0;
+          const x1 = sx + ux * d1, z1 = sz + uz * d1;
+          for (const br of bridgesData) {
+            const cd = segDist2D(x0, z0, x1, z1, br.ax, br.az, br.bx, br.bz);
+            if (cd < 0.01) crosses = true;
+            if (cd < minClear) minClear = cd;
+          }
+        }
+        const score = (crosses ? -10000 : 0) + Math.min(minClear, 12.0) * 15.0 - Math.abs(off) * 1.5;
         if (score > bestScore) {
           bestScore = score;
           bestOff = off;
