@@ -3153,6 +3153,30 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     return tier === "skyline" || tier === "distant_open" || tier === "near_open";
   }
 
+  const HIERARCHY_RANK = {
+    borel: 0,
+    analytic: 1,
+    sigma12: 2,
+    projective: 3,
+    sigma_projective: 4,
+    type_i_ii_iii: 5,
+    omega1_plus: 6
+  };
+
+  function getElevationWeight(node) {
+    const r = node.ratings || {};
+    const sig = Number.isFinite(Number(r.significance_tier))
+      ? Math.max(1, Math.min(5, Number(r.significance_tier)))
+      : (node.kind === "universal_target" ? 4 : Math.max(1, Math.min(5, Number(node.importance || 2) + 1)));
+    const hRank = HIERARCHY_RANK[r.hierarchy_level] ?? 0;
+    const strTier = Number.isFinite(Number(r.strength_tier))
+      ? Math.max(1, Math.min(3, Number(r.strength_tier)))
+      : Math.max(1, Math.min(3, Number(node.strength_tier || 1)));
+    // Strictly excludes maturity_tier; secondary hierarchy nudge keeps higher levels above lower counterparts
+    const raw = sig + 0.32 * hRank + 0.08 * (strTier - 1);
+    return raw / (1.0 + 0.045 * raw);
+  }
+
   function preparePeakBoosters() {
     groundedNodes = [];
     landmarkTerraces = [];
@@ -3166,26 +3190,25 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     }
     for (const n of (foregroundData.nodes || [])) {
       if (n.kind === "result" || n.kind === "universal_target" || n.kind === "barrier") {
-        const isBeautiful = (n.proof_traits || []).includes("beautiful");
-        const tier = n.kind === "universal_target" ? 3.4 : (n.strength_tier || 2);
-        const tierAmp = tier <= 1.2 ? 0.45 : (tier <= 2.2 ? 1.95 : (tier <= 3.1 ? 3.85 : 4.55));
+        const w = getElevationWeight(n);
+        const amp = Math.max(0.25, (w - 1.0) * 2.05) * WORLD_Y_SCALE;
+        const spread = (2.0 + w * 0.16) * WORLD_SCALE;
         peakBoosters.push({
-          amp: tierAmp * WORLD_Y_SCALE,
-          r2: (isBeautiful ? 52.0 : (tier >= 3 ? 72.0 : 88.0)) * WORLD_SCALE * WORLD_SCALE,
+          amp,
+          r2: spread * spread,
           x: toWorldX(n.pos[0]),
           z: toWorldZ(n.pos[1])
         });
       }
     }
 
-    // Build flat, dry natural clearings under every grounded landmark so benches, alcoves & tigers never sink or clip!
     for (const n of groundedNodes) {
       const x = toWorldX(n.pos[0]);
       const z = toWorldZ(n.pos[1]);
       const h = Math.max(1.35, getRawTerrainHeight(x, z));
-      const flatR = n.kind === "universal_target" ? 3.1 : 2.2;
+      const flatR = n.kind === "universal_target" ? 3.2 : 2.3;
       landmarkTerraces.push({
-        blendR: flatR + 8.5,
+        blendR: flatR + 12.0,
         flatR,
         h,
         x,
@@ -3197,52 +3220,57 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   function getRawTerrainHeight(x, z) {
     const sx = x / WORLD_SCALE;
     const sz = z / WORLD_SCALE;
-    let islandMask = 0;
+    let m1 = 0;
+    let m2 = 0;
     for (const c of backgroundData.continents) {
       const dx = x - toWorldX(c.center[0]);
       const dz = z - toWorldZ(c.center[1]);
-      const coastWarp = (fbm2(sx * 0.075 + 3.1, sz * 0.075 - 1.7) - 0.5) * 4.8 * WORLD_SCALE;
+      const coastWarp = (fbm2(sx * 0.065 + 3.1, sz * 0.065 - 1.7) - 0.5) * 2.6 * WORLD_SCALE;
       const dist = Math.sqrt(dx * dx + dz * dz) + coastWarp;
-      const t = Math.max(0, 1.0 - dist / (toWorldR(c.radius) * 1.08));
-      const smooth = t * t * (3.0 - 2.0 * t);
-      if (smooth > islandMask) islandMask = smooth;
+      const t = Math.max(0, 1.0 - dist / (toWorldR(c.radius) * 1.14));
+      if (t > m1) {
+        m2 = m1;
+        m1 = t;
+      } else if (t > m2) {
+        m2 = t;
+      }
     }
 
-    // Natural coastal promontories under shoreline landmarks so no site sits underwater
-    for (const n of groundedNodes) {
-      const dx = x - toWorldX(n.pos[0]);
-      const dz = z - toWorldZ(n.pos[1]);
-      const sr = 6.4 * WORLD_SCALE;
-      const d2 = dx * dx + dz * dz;
-      if (d2 < sr * sr) {
-        const t = 1.0 - Math.sqrt(d2) / sr;
-        const s = t * t * (3.0 - 2.0 * t) * 0.52;
-        if (s > islandMask) islandMask = s;
-      }
+    // Carve a clean water strait along the seam between neighboring islands so bridges always span water
+    let islandMask = m1;
+    if (m2 > 0.001) {
+      const strait = Math.max(0, Math.min(1, (m1 - m2) / 0.24));
+      islandMask = m1 * strait * strait * (3.0 - 2.0 * strait);
     }
 
     if (islandMask <= 0.001) return -3.6;
 
-    const baseLift = -3.6 + Math.pow(islandMask, 0.72) * (5.85 * WORLD_Y_SCALE * 0.85);
-    const rollingHills = ridgedNoise2(sx * 0.042 + 11.4, sz * 0.042 + 7.2) * (2.15 * WORLD_Y_SCALE) * Math.pow(Math.max(0, islandMask - 0.16) / 0.84, 1.35);
-    const micro = (fbm2(sx * 0.18, sz * 0.18) - 0.5) * (0.55 * WORLD_Y_SCALE) * islandMask;
-    let peakNum = 0;
-    let peakDen = 0;
-    let peakMax = 0;
+    // Gentle sandy beach apron around the rim, then rising cleanly into the green interior
+    const shoreT = Math.max(0, Math.min(1, (islandMask - 0.02) / 0.14));
+    const beachShelf = shoreT * shoreT * (3.0 - 2.0 * shoreT);
+    const duneT = Math.max(0, Math.min(1, (islandMask - 0.16) / 0.16));
+    const duneSmooth = duneT * duneT * (3.0 - 2.0 * duneT);
+    const inlandT = Math.max(0, Math.min(1, (islandMask - 0.24) / 0.58));
+    const inlandSmooth = inlandT * inlandT * (3.0 - 2.0 * inlandT);
+    const baseLift = -3.6 + beachShelf * 4.25 + duneSmooth * 1.05 + inlandSmooth * (1.20 * WORLD_Y_SCALE);
+    const rollingHills = ridgedNoise2(sx * 0.036 + 11.4, sz * 0.036 + 7.2) * (1.30 * WORLD_Y_SCALE) * inlandSmooth;
+    const micro = (fbm2(sx * 0.15, sz * 0.15) - 0.5) * (0.32 * WORLD_Y_SCALE) * beachShelf;
+    let wSum = 0;
+    let ampSum = 0;
+    let maxW = 0;
     for (const b of peakBoosters) {
       const dx = x - b.x;
       const dz = z - b.z;
       const d2 = dx * dx + dz * dz;
-      if (d2 < b.r2 * 5.0) {
+      if (d2 < b.r2 * 6.0) {
         const w = Math.exp(-d2 / b.r2);
-        const val = b.amp * w;
-        peakNum += val * val;
-        peakDen += val;
-        if (val > peakMax) peakMax = val;
+        wSum += w;
+        ampSum += w * b.amp;
+        if (w > maxW) maxW = w;
       }
     }
-    const peakBoost = peakDen > 0.001 ? (0.65 * peakMax + 0.35 * (peakNum / peakDen)) : 0;
-    return baseLift + rollingHills + micro + peakBoost * Math.min(1.0, islandMask * 1.85);
+    const peakBoost = wSum > 0.001 ? (ampSum / wSum) * maxW : 0;
+    return baseLift + rollingHills + micro + peakBoost * Math.pow(duneSmooth, 0.85);
   }
 
   function getTerrainMeshHeight(x, z) {
@@ -3412,7 +3440,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     if (ty < -0.35) {
       return { surface: "water", walkable: false, y: ty };
     }
-    const surface = ty < 1.05 ? "sand" : (ty > 6.0 ? "stone" : "grass");
+    const surface = ty < 1.55 ? "sand" : (ty > 6.0 ? "stone" : "grass");
     return { surface, walkable: true, y: ty };
   }
 
@@ -12888,13 +12916,13 @@ ${duskGLSL}
 
       if (y < -0.15) {
         col.copy(colSeabed).lerp(colWetSand, Math.max(0, Math.min(1, (y + 1.5) / 1.35)));
-      } else if (y < 0.36) {
-        col.copy(colWetSand).lerp(colDrySand, (y + 0.15) / 0.51);
-      } else if (y < 1.05) {
-        const t = (y - 0.36) / 0.69;
-        col.copy(colDrySand).lerp(colMeadow, Math.pow(t, 1.35));
+      } else if (y < 0.92) {
+        col.copy(colWetSand).lerp(colDrySand, (y + 0.15) / 1.07);
+      } else if (y < 1.68) {
+        const t = (y - 0.92) / 0.76;
+        col.copy(colDrySand).lerp(colMeadow, Math.pow(t, 1.45));
       } else if (y < 5.4) {
-        const t = (y - 1.05) / 4.35;
+        const t = (y - 1.68) / 3.72;
         col.copy(colMeadow).lerp(colForest, t * 0.72 + nVar * 0.28);
       } else if (y < 10.8) {
         const t = (y - 5.4) / 5.4;

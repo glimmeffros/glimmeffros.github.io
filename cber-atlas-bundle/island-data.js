@@ -547,7 +547,13 @@ window.ISLAND_DATA = {
           -46,
           2
         ],
-        "reference": "Bordenave-Collins (2019); Chen-Garza-Vargas-Tropp-van Handel (2026)"
+        "reference": "Bordenave-Collins (2019); Chen-Garza-Vargas-Tropp-van Handel (2026)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_bgh19",
@@ -564,7 +570,13 @@ window.ISLAND_DATA = {
           -42,
           -10
         ],
-        "reference": "Backhausz-Gerencser-Harangi (2019)"
+        "reference": "Backhausz-Gerencser-Harangi (2019)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_bj07",
@@ -581,7 +593,13 @@ window.ISLAND_DATA = {
           4,
           -10
         ],
-        "reference": "Boykin-Jackson (2007)"
+        "reference": "Boykin-Jackson (2007)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_cjmstd23",
@@ -598,7 +616,13 @@ window.ISLAND_DATA = {
           -22,
           -12
         ],
-        "reference": "Conley-Jackson-Marks-Seward-Tucker-Drob (2023)"
+        "reference": "Conley-Jackson-Marks-Seward-Tucker-Drob (2023)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_cm17",
@@ -615,7 +639,13 @@ window.ISLAND_DATA = {
           -36,
           8
         ],
-        "reference": "C. Conley and B. Miller (Ann. of Math. 2017; Israel J. Math. 2017)"
+        "reference": "C. Conley and B. Miller (Ann. of Math. 2017; Israel J. Math. 2017)",
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_cs17",
@@ -632,7 +662,13 @@ window.ISLAND_DATA = {
           10,
           -14
         ],
-        "reference": "Coskey-Schneider (2017)"
+        "reference": "Coskey-Schneider (2017)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_djk94_hkl90",
@@ -650,7 +686,13 @@ window.ISLAND_DATA = {
           -28,
           -14
         ],
-        "reference": "Harrington-Kechris-Louveau (1990); Dougherty-Jackson-Kechris (1994)"
+        "reference": "Harrington-Kechris-Louveau (1990); Dougherty-Jackson-Kechris (1994)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_et24",
@@ -667,7 +709,13 @@ window.ISLAND_DATA = {
           -10,
           -24
         ],
-        "reference": "Elek-Timar (arXiv:2408.12565v5, 2024/2026)"
+        "reference": "Elek-Timar (arXiv:2408.12565v5, 2024/2026)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_fsv24_hhf_complexity",
@@ -685,7 +733,13 @@ window.ISLAND_DATA = {
           10,
           -32
         ],
-        "reference": "J. Frisch, F. Shinko, and Z. Vidnyanszky (arXiv:2409.16445, 2024)"
+        "reference": "J. Frisch, F. Shinko, and Z. Vidnyanszky (arXiv:2409.16445, 2024)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_gab00_km04",
@@ -703,7 +757,13 @@ window.ISLAND_DATA = {
           22,
           -8
         ],
-        "reference": "Gaboriau (2000); A. Kechris and B. Miller (2004)"
+        "reference": "Gaboriau (2000); A. Kechris and B. Miller (2004)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_hjorth_kechris_ulm",
@@ -720,7 +780,13 @@ window.ISLAND_DATA = {
           -56,
           22
         ],
-        "reference": "Hjorth-Kechris (1995/2001)"
+        "reference": "Hjorth-Kechris (1995/2001)",
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_kl97_hypersmooth",
@@ -738,7 +804,13 @@ window.ISLAND_DATA = {
           12,
           -28
         ],
-        "reference": "A. S. Kechris and A. Louveau (J. Amer. Math. Soc. 1997)"
+        "reference": "A. S. Kechris and A. Louveau (J. Amer. Math. Soc. 1997)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_kst99_g0",
@@ -756,7 +828,13 @@ window.ISLAND_DATA = {
           -58,
           32
         ],
-        "reference": "Kechris-Solecki-Todorcevic (1999)"
+        "reference": "Kechris-Solecki-Todorcevic (1999)",
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_martin_det",
@@ -773,7 +851,13 @@ window.ISLAND_DATA = {
           -60,
           22
         ],
-        "reference": "D. A. Martin (1970/1975)"
+        "reference": "D. A. Martin (1970/1975)",
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_nv26",
@@ -790,7 +874,13 @@ window.ISLAND_DATA = {
           -12,
           -16
         ],
-        "reference": "Naryshkin-Vaccaro (Forum Math. Sigma 2026)"
+        "reference": "Naryshkin-Vaccaro (Forum Math. Sigma 2026)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_s26",
@@ -807,7 +897,13 @@ window.ISLAND_DATA = {
           -2,
           -26
         ],
-        "reference": "K. Slutsky (organizer, hexagon:2612.00062v1, Dec 1, 2026)"
+        "reference": "K. Slutsky (organizer, hexagon:2612.00062v1, Dec 1, 2026)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_silver_hkl",
@@ -825,7 +921,13 @@ window.ISLAND_DATA = {
           -52,
           28
         ],
-        "reference": "Silver (1980); Harrington-Kechris-Louveau (1990)"
+        "reference": "Silver (1980); Harrington-Kechris-Louveau (1990)",
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_ttd26_antitree",
@@ -843,7 +945,13 @@ window.ISLAND_DATA = {
           27,
           -14
         ],
-        "reference": "A. Tserunyan and R. Tucker-Drob (arXiv:2610.32038v2, Oct/Nov 2026)"
+        "reference": "A. Tserunyan and R. Tucker-Drob (arXiv:2610.32038v2, Oct/Nov 2026)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_zhu17_higher_sharps",
@@ -861,7 +969,13 @@ window.ISLAND_DATA = {
           -64,
           28
         ],
-        "reference": "Y. Zhu (arXiv:1706.00661, arXiv:1706.00660, 2017)"
+        "reference": "Y. Zhu (arXiv:1706.00661, arXiv:1706.00660, 2017)",
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_cber_union",
@@ -880,7 +994,13 @@ window.ISLAND_DATA = {
         "pos": [
           30,
           -37
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_cm17_successor",
@@ -897,7 +1017,13 @@ window.ISLAND_DATA = {
           -34,
           -8
         ],
-        "reference": "C. Conley and B. Miller (2017)"
+        "reference": "C. Conley and B. Miller (2017)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_et24_q72_1",
@@ -914,7 +1040,13 @@ window.ISLAND_DATA = {
           -14,
           -20
         ],
-        "reference": "Elek-Timar (2024/2026, Q7.2 part 1)"
+        "reference": "Elek-Timar (2024/2026, Q7.2 part 1)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_et24_q72_2",
@@ -931,7 +1063,13 @@ window.ISLAND_DATA = {
           -6,
           -20
         ],
-        "reference": "Elek-Timar (2024/2026, Q7.2 part 2)"
+        "reference": "Elek-Timar (2024/2026, Q7.2 part 2)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_gao_min_subshift",
@@ -948,7 +1086,13 @@ window.ISLAND_DATA = {
           18,
           -20
         ],
-        "reference": "S. Gao (conjugacy complexity of minimal subshifts)"
+        "reference": "S. Gao (conjugacy complexity of minimal subshifts)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_hdrt",
@@ -965,7 +1109,13 @@ window.ISLAND_DATA = {
           41,
           9
         ],
-        "reference": "Kechris-Sokic-Todorcevic (Problem 7.3; Problem 5.24 of Bodirsky-Bodor; external benchmark)"
+        "reference": "Kechris-Sokic-Todorcevic (Problem 7.3; Problem 5.24 of Bodirsky-Bodor; external benchmark)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_hyp_vs_amen",
@@ -987,7 +1137,13 @@ window.ISLAND_DATA = {
         ],
         "reference": "Classical / Kechris CBER Book",
         "goal": true,
-        "importance": 1
+        "importance": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_10_31",
@@ -1005,7 +1161,13 @@ window.ISLAND_DATA = {
           36,
           -4
         ],
-        "reference": "Kechris CBER Book, Problem 10.31 (Ch. 15, p. 430)"
+        "reference": "Kechris CBER Book, Problem 10.31 (Ch. 15, p. 430)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_10_7",
@@ -1023,7 +1185,13 @@ window.ISLAND_DATA = {
           24,
           -12
         ],
-        "reference": "Kechris CBER Book, Problem 10.7 (Ch. 13, p. 350)"
+        "reference": "Kechris CBER Book, Problem 10.7 (Ch. 13, p. 350)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_10_9",
@@ -1041,7 +1209,13 @@ window.ISLAND_DATA = {
           30,
           -10
         ],
-        "reference": "Kechris CBER Book, Problem 10.9 (Ch. 14, p. 376)"
+        "reference": "Kechris CBER Book, Problem 10.9 (Ch. 14, p. 376)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_11_4",
@@ -1059,7 +1233,13 @@ window.ISLAND_DATA = {
           24,
           2
         ],
-        "reference": "Kechris CBER Book, Problem 11.4 (Ch. 16, p. 440)"
+        "reference": "Kechris CBER Book, Problem 11.4 (Ch. 16, p. 440)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_12_22",
@@ -1077,7 +1257,13 @@ window.ISLAND_DATA = {
           22,
           26
         ],
-        "reference": "Kechris CBER Book, Problem 12.22 (Ch. 18, p. 459)"
+        "reference": "Kechris CBER Book, Problem 12.22 (Ch. 18, p. 459)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_12_25",
@@ -1095,7 +1281,13 @@ window.ISLAND_DATA = {
           12,
           38
         ],
-        "reference": "Kechris CBER Book, Problem 12.25 (Ch. 19, p. 469)"
+        "reference": "Kechris CBER Book, Problem 12.25 (Ch. 19, p. 469)",
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_12_7",
@@ -1113,7 +1305,13 @@ window.ISLAND_DATA = {
           26,
           36
         ],
-        "reference": "Kechris CBER Book, Problem 12.7 (Ch. 17, p. 444)"
+        "reference": "Kechris CBER Book, Problem 12.7 (Ch. 17, p. 444)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_13_3",
@@ -1131,7 +1329,13 @@ window.ISLAND_DATA = {
           4,
           30
         ],
-        "reference": "Kechris CBER Book, Problem 13.3 (Ch. 20, p. 487)"
+        "reference": "Kechris CBER Book, Problem 13.3 (Ch. 20, p. 487)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_14_12",
@@ -1149,7 +1353,13 @@ window.ISLAND_DATA = {
           34,
           6
         ],
-        "reference": "Kechris CBER Book, Problem 14.12 (Ch. 21, p. 493)"
+        "reference": "Kechris CBER Book, Problem 14.12 (Ch. 21, p. 493)",
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_14_13",
@@ -1167,7 +1377,13 @@ window.ISLAND_DATA = {
           40,
           2
         ],
-        "reference": "Kechris CBER Book, Problem 14.13 (Ch. 22, p. 500)"
+        "reference": "Kechris CBER Book, Problem 14.13 (Ch. 22, p. 500)",
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_15_5",
@@ -1186,7 +1402,13 @@ window.ISLAND_DATA = {
           32,
           28
         ],
-        "reference": "Kechris CBER Book, Problem 15.5 (Ch. 23, p. 507)"
+        "reference": "Kechris CBER Book, Problem 15.5 (Ch. 23, p. 507)",
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_16_2",
@@ -1204,7 +1426,13 @@ window.ISLAND_DATA = {
           16,
           -16
         ],
-        "reference": "Kechris CBER Book, Problem 16.2 (Ch. 24, p. 525)"
+        "reference": "Kechris CBER Book, Problem 16.2 (Ch. 24, p. 525)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_3_34",
@@ -1222,7 +1450,13 @@ window.ISLAND_DATA = {
           -28,
           22
         ],
-        "reference": "Kechris CBER Book, Problem 3.34 (Ch. 1, p. 4)"
+        "reference": "Kechris CBER Book, Problem 3.34 (Ch. 1, p. 4)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_4_16",
@@ -1240,7 +1474,13 @@ window.ISLAND_DATA = {
           -34,
           30
         ],
-        "reference": "Kechris CBER Book, Problem 4.16 (Ch. 2, p. 25)"
+        "reference": "Kechris CBER Book, Problem 4.16 (Ch. 2, p. 25)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_4_18",
@@ -1258,7 +1498,13 @@ window.ISLAND_DATA = {
           -22,
           34
         ],
-        "reference": "Kechris CBER Book, Problem 4.18 (Ch. 3, p. 71)"
+        "reference": "Kechris CBER Book, Problem 4.18 (Ch. 3, p. 71)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_4_27",
@@ -1276,7 +1522,13 @@ window.ISLAND_DATA = {
           -14,
           30
         ],
-        "reference": "Kechris CBER Book, Problem 4.27 (Ch. 4, p. 76)"
+        "reference": "Kechris CBER Book, Problem 4.27 (Ch. 4, p. 76)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_8_25",
@@ -1294,7 +1546,13 @@ window.ISLAND_DATA = {
           6,
           18
         ],
-        "reference": "Kechris CBER Book, Problem 8.25 (Ch. 5, p. 83)"
+        "reference": "Kechris CBER Book, Problem 8.25 (Ch. 5, p. 83)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_8_32",
@@ -1314,7 +1572,13 @@ window.ISLAND_DATA = {
         ],
         "reference": "Kechris CBER Book, Problem 8.32 (Ch. 6, p. 126)",
         "short_title": "Actions of amenable groups",
-        "summary": "Every action of a countable amenable group gives an amenable equivalence relation. Does it always give a hyperfinite one?"
+        "summary": "Every action of a countable amenable group gives an amenable equivalence relation. Does it always give a hyperfinite one?",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_8_42",
@@ -1332,7 +1596,13 @@ window.ISLAND_DATA = {
           -42,
           16
         ],
-        "reference": "Kechris CBER Book, Problem 8.42 (Ch. 7, p. 133)"
+        "reference": "Kechris CBER Book, Problem 8.42 (Ch. 7, p. 133)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_8_48",
@@ -1350,7 +1620,13 @@ window.ISLAND_DATA = {
           -30,
           4
         ],
-        "reference": "Kechris CBER Book, Problem 8.48 (Ch. 8, p. 159)"
+        "reference": "Kechris CBER Book, Problem 8.48 (Ch. 8, p. 159)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_8_50",
@@ -1368,7 +1644,13 @@ window.ISLAND_DATA = {
           -22,
           10
         ],
-        "reference": "Kechris CBER Book, Problem 8.50 (Ch. 9, p. 241)"
+        "reference": "Kechris CBER Book, Problem 8.50 (Ch. 9, p. 241)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_8_51",
@@ -1386,7 +1668,13 @@ window.ISLAND_DATA = {
           -16,
           12
         ],
-        "reference": "Kechris CBER Book, Problem 8.51 (Ch. 10, p. 273)"
+        "reference": "Kechris CBER Book, Problem 8.51 (Ch. 10, p. 273)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_9_12",
@@ -1404,7 +1692,13 @@ window.ISLAND_DATA = {
           -4,
           -22
         ],
-        "reference": "Kechris CBER Book, Problem 9.12 (Ch. 11, p. 305)"
+        "reference": "Kechris CBER Book, Problem 9.12 (Ch. 11, p. 305)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kechris_9_13",
@@ -1422,7 +1716,13 @@ window.ISLAND_DATA = {
           2,
           -24
         ],
-        "reference": "Kechris CBER Book, Problem 9.13 (Ch. 12, p. 329)"
+        "reference": "Kechris CBER Book, Problem 9.13 (Ch. 12, p. 329)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_kl97_hypersmooth_union",
@@ -1441,7 +1741,13 @@ window.ISLAND_DATA = {
           14,
           -32
         ],
-        "reference": "Kechris-Louveau (1997, Problem 1.2); Kechris CBER Book (Problem 7.39, hypersmooth part)"
+        "reference": "Kechris-Louveau (1997, Problem 1.2); Kechris CBER Book (Problem 7.39, hypersmooth part)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_l1_dichotomy",
@@ -1458,7 +1764,13 @@ window.ISLAND_DATA = {
         "pos": [
           -40,
           -1
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_mil18_se",
@@ -1475,7 +1787,13 @@ window.ISLAND_DATA = {
           -40,
           12
         ],
-        "reference": "B. Miller (2018, Question 14.3 & Remark 18.2)"
+        "reference": "B. Miller (2018, Question 14.3 & Remark 18.2)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_miller_imh",
@@ -1492,7 +1810,13 @@ window.ISLAND_DATA = {
           -27,
           17
         ],
-        "reference": "B. Miller (posed earlier; revisited in Dec 22, 2026 email)"
+        "reference": "B. Miller (posed earlier; revisited in Dec 22, 2026 email)",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "goal_g0_dichotomies",
@@ -1513,7 +1837,13 @@ window.ISLAND_DATA = {
         ],
         "reference": "Research goal",
         "goal": true,
-        "importance": 2
+        "importance": 2,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "prob_hf_over_hf",
@@ -1532,7 +1862,13 @@ window.ISLAND_DATA = {
         "pos": [
           36,
           -38
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bg_ccm16_smooth_ideal",
@@ -1550,7 +1886,13 @@ window.ISLAND_DATA = {
           -27,
           3
         ],
-        "reference": "J. Clemens, C. Conley & B. Miller, The smooth ideal, Proc. Lond. Math. Soc. 112 (2016), 57-80"
+        "reference": "J. Clemens, C. Conley & B. Miller, The smooth ideal, Proc. Lond. Math. Soc. 112 (2016), 57-80",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       }
     ],
     "edges": [
@@ -2005,6 +2347,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -2031,7 +2379,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bar_invariant_thinning",
@@ -2057,7 +2411,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bar_kurtz_forces_measure",
@@ -2083,7 +2443,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bar_local_rules_d",
@@ -2124,6 +2490,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -2166,7 +2538,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ad02_compact_defect_identity",
@@ -2194,7 +2572,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad03_defect_zero_one",
@@ -2222,7 +2606,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad04_robust_invariant_obstruction",
@@ -2250,7 +2640,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad05_robust_hom_obstruction",
@@ -2278,7 +2674,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad06_intrinsic_union_obstruction",
@@ -2306,7 +2708,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad07_exponential_amplification",
@@ -2337,7 +2745,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad08_hyperfinite_defect_example",
@@ -2365,7 +2779,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad09_compact_relaxation_loss",
@@ -2393,7 +2813,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad10_purely_finitely_additive",
@@ -2421,7 +2847,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad11_shrinking_forests",
@@ -2449,7 +2881,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad12_kernel_factorization",
@@ -2487,7 +2925,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad13_hom_closure",
@@ -2515,7 +2959,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad14_coordinate_order_threshold",
@@ -2544,7 +2994,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad15_sharp_covering_example",
@@ -2572,7 +3028,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad16_finite_lotteries_subexp",
@@ -2600,7 +3062,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad17_limit_partitions",
@@ -2629,7 +3097,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad18_deterministic_selection_barrier",
@@ -2658,7 +3132,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad19_cyclic_coboundary_width",
@@ -2686,7 +3166,13 @@ window.ISLAND_DATA = {
         "pos": [
           28,
           -31
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad20_irrational_character_approx",
@@ -2712,7 +3198,13 @@ window.ISLAND_DATA = {
         "pos": [
           32,
           -26
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad21_row_pasting_lemma",
@@ -2740,7 +3232,13 @@ window.ISLAND_DATA = {
         "pos": [
           38,
           -27
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad22_fixed_translation_unions",
@@ -2769,7 +3267,13 @@ window.ISLAND_DATA = {
         "pos": [
           31,
           -43
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ad23_smooth_kernel_unions",
@@ -2797,7 +3301,13 @@ window.ISLAND_DATA = {
         "pos": [
           19,
           -41
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad24_strong_width_conversion",
@@ -2839,7 +3349,13 @@ window.ISLAND_DATA = {
         "pos": [
           27,
           -41
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad25_unindexed_label_conversion",
@@ -2881,7 +3397,13 @@ window.ISLAND_DATA = {
         "pos": [
           39,
           -33
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad26_structured_cartesian_covers",
@@ -2922,7 +3444,13 @@ window.ISLAND_DATA = {
         "pos": [
           35,
           -42
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ad27_stabilizer_reversal",
@@ -2967,6 +3495,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -3011,6 +3545,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -3050,6 +3590,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -3076,7 +3622,13 @@ window.ISLAND_DATA = {
             "verification": "email_claim"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_amenable_successor_necessary",
@@ -3121,6 +3673,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V3",
           "verdict": "correct_with_minor_repairs"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -3176,6 +3734,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V3",
           "verdict": "correct_subject_to_explicit_conventions"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -3219,6 +3783,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "audit_assignment_only_completed_verdict_not_recovered"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -3248,7 +3818,13 @@ window.ISLAND_DATA = {
             "verification": "human_checked"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_biased_coin_successors",
@@ -3301,6 +3877,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V3",
           "verdict": "correct_with_minor_clarifications"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -3366,7 +3948,13 @@ window.ISLAND_DATA = {
           "Martin-Löf randomness",
           "Kurtz randomness",
           "Computable randomness"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_boolean_faithful_complete",
@@ -3392,7 +3980,13 @@ window.ISLAND_DATA = {
             "verification": "lean_formalized"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 4,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_borel_cardinal_hf",
@@ -3420,7 +4014,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_cartesian_covers",
@@ -3469,6 +4069,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V3",
           "verdict": "correct_subject_to_explicit_conventions"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -3500,7 +4106,13 @@ window.ISLAND_DATA = {
             "verification": "ai_audited"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch13_finite_index_treeable",
@@ -3532,7 +4144,13 @@ window.ISLAND_DATA = {
             "verification": "human_checked"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch14_measure_treeable",
@@ -3563,7 +4181,13 @@ window.ISLAND_DATA = {
             "verification": "ai_audited"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch15_cn_structurable",
@@ -3592,7 +4216,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch16_finite_index_free",
@@ -3618,7 +4248,13 @@ window.ISLAND_DATA = {
             "verification": "human_checked"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch17_rec_iso_partial",
@@ -3649,7 +4285,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch18_steifer_nonuniv",
@@ -3686,7 +4328,13 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 3,
         "headline": "turing",
-        "importance": 3
+        "importance": 3,
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 3,
+          "significance_tier": 4,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_ch19_cone_constancy_partial",
@@ -3714,7 +4362,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch1_qbi_independence",
@@ -3746,7 +4400,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch20_no_meets_joins",
@@ -3775,7 +4435,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch21_22_structurability",
@@ -3806,7 +4472,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch23_compact_realization",
@@ -3834,7 +4506,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch24_generic_hf",
@@ -3863,7 +4541,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch2_kalton_ec",
@@ -3894,7 +4578,13 @@ window.ISLAND_DATA = {
             "verification": "ai_audited"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch3_countable_sections",
@@ -3925,7 +4615,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch4_fo_isomorphism",
@@ -3951,7 +4647,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch5_bb_not_hf",
@@ -3980,7 +4682,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch6_solvable_lean",
@@ -4011,7 +4719,13 @@ window.ISLAND_DATA = {
             "verification": "lean_formalized"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 4,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ch7_e2_counterexample",
@@ -4042,7 +4756,13 @@ window.ISLAND_DATA = {
             "verification": "human_checked"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_compact_real_prop_a",
@@ -4070,7 +4790,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_continuum_borel_successors",
@@ -4150,6 +4876,12 @@ window.ISLAND_DATA = {
         "human_check": {
           "state": "in_progress",
           "note": "A group has started checking this result, for which there are many AI-written proofs. No one yet claims a full verification."
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 4,
+          "strength_tier": 3
         }
       },
       {
@@ -4194,7 +4926,13 @@ window.ISLAND_DATA = {
         "pos": [
           44,
           -30
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_cu02_asdim_smooth_kernels",
@@ -4237,7 +4975,13 @@ window.ISLAND_DATA = {
         "pos": [
           44,
           -24
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_cu03_universal_pair_recovery",
@@ -4276,7 +5020,13 @@ window.ISLAND_DATA = {
         "pos": [
           50,
           -28
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_cu04_single_test_cone_fibres",
@@ -4317,6 +5067,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "author_only_unchecked"
+        },
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -4359,7 +5115,13 @@ window.ISLAND_DATA = {
         "pos": [
           36,
           -49
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_cu06_single_test_width_stages",
@@ -4410,7 +5172,13 @@ window.ISLAND_DATA = {
         "pos": [
           40,
           -44
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_cu07_quotient_fibres_compressible",
@@ -4455,7 +5223,13 @@ window.ISLAND_DATA = {
         "pos": [
           42,
           -50
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_cu08_sigma_centered_laver_ideals",
@@ -4496,6 +5270,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "author_only_unchecked"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -4535,7 +5315,13 @@ window.ISLAND_DATA = {
         "pos": [
           38,
           -21
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_diag_nbb_antibasis",
@@ -4578,6 +5364,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "audit_prompt_only_completed_verdict_pending"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -4658,6 +5450,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V3",
           "verdict": "correct_subject_to_explicit_conventions"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -4684,7 +5482,13 @@ window.ISLAND_DATA = {
             "verification": "human_checked"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_free_group_overlap",
@@ -4713,7 +5517,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_g0_even_levels",
@@ -4769,7 +5579,13 @@ window.ISLAND_DATA = {
         "headline": "g0",
         "importance": 2,
         "short_title": "Even projective levels",
-        "summary": "At even levels, a coloring can be defined by looking at countable pieces of a tree. Stronger determinacy assumptions ensure that a graph with such a coloring cannot also receive the canonical obstruction."
+        "summary": "At even levels, a coloring can be defined by looking at countable pieces of a tree. Stronger determinacy assumptions ensure that a graph with such a coloring cannot also receive the canonical obstruction.",
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 2,
+          "significance_tier": 4,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_g0_inductive_like",
@@ -4798,7 +5614,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_g0_odd_levels",
@@ -4852,7 +5674,13 @@ window.ISLAND_DATA = {
         "headline": "g0",
         "importance": 2,
         "short_title": "Odd projective levels",
-        "summary": "At odd levels, the color comparison stays at the same projective level as the graph. Determinacy for games one level below suffices to make the alternatives exclusive."
+        "summary": "At odd levels, the color comparison stays at the same projective level as the graph. Determinacy for games one level below suffices to make the alternatives exclusive.",
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 2,
+          "significance_tier": 4,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_hdrt_resolved",
@@ -4892,7 +5720,13 @@ window.ISLAND_DATA = {
         "pos": [
           30,
           1
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 4,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_hf01_fiber_closure_equiv",
@@ -4933,6 +5767,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -4970,6 +5810,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5007,6 +5853,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5044,6 +5896,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5085,6 +5943,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -5122,6 +5986,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5159,6 +6029,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5196,6 +6072,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5233,6 +6115,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5272,6 +6160,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5311,6 +6205,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5350,6 +6250,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5389,6 +6295,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5428,6 +6340,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5467,6 +6385,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5502,7 +6426,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_intermediate_antibasis",
@@ -5531,7 +6461,13 @@ window.ISLAND_DATA = {
             "verification": "email_claim"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_inv_measure_hf_vs_vn",
@@ -5565,7 +6501,13 @@ window.ISLAND_DATA = {
             "verification": "email_claim"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_jiang_wu_thompson",
@@ -5596,7 +6538,13 @@ window.ISLAND_DATA = {
             "verification": "human_checked"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_lipschitz_obstruction",
@@ -5644,6 +6592,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V2",
           "verdict": "substantial_review_with_scope_qualifications"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5707,6 +6661,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V3",
           "verdict": "correct_with_minor_repairs_conditional_on_external_existence"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -5735,7 +6695,13 @@ window.ISLAND_DATA = {
             "verification": "human_checked"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_lupini_hypersmooth_unions",
@@ -5776,7 +6742,13 @@ window.ISLAND_DATA = {
           "Lupini",
           "Hyperhypersmoothness",
           "Equal iterates"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 4,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_no_borel_basis_uncond",
@@ -5818,6 +6790,12 @@ window.ISLAND_DATA = {
         "human_check": {
           "state": "in_progress",
           "note": "A group has started checking this result. No one yet claims a full verification."
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 4,
+          "strength_tier": 3
         }
       },
       {
@@ -5894,7 +6872,13 @@ window.ISLAND_DATA = {
         "aliases": [
           "Measure anti-basis",
           "Measure successors"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 2,
+          "significance_tier": 4,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_non_smc_treeable",
@@ -5922,7 +6906,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_nontreeable_smc",
@@ -5950,7 +6940,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_null_self_reproduction",
@@ -5978,7 +6974,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ordered_lotteries",
@@ -6006,7 +7008,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_ph01_local_coloring",
@@ -6058,6 +7066,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "audited_revision_located"
+        },
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -6110,6 +7124,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "audited_revision_located"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6150,6 +7170,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6189,6 +7215,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6226,6 +7258,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6265,6 +7303,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6328,6 +7372,12 @@ window.ISLAND_DATA = {
         "human_check": {
           "state": "planned",
           "note": "B. Miller plans to check this proof next."
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 4,
+          "strength_tier": 3
         }
       },
       {
@@ -6382,6 +7432,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "audited_revision_located"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -6426,6 +7482,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "audited_revision_located"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -6465,6 +7527,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "audited_revision_located"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6506,6 +7574,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "audited_revision_located"
+        },
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -6547,6 +7621,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "audited_revision_located"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6586,6 +7666,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "audited_revision_located"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6627,6 +7713,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6667,6 +7759,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -6707,6 +7805,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6744,6 +7848,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6795,6 +7905,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6845,6 +7961,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6885,6 +8007,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6925,6 +8053,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -6965,6 +8099,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7002,6 +8142,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -7039,6 +8185,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7065,7 +8217,13 @@ window.ISLAND_DATA = {
             "verification": "human_checked"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_pr01_successor_forcing",
@@ -7106,6 +8264,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -7147,6 +8311,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -7186,7 +8356,13 @@ window.ISLAND_DATA = {
         "pos": [
           42,
           -4
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_pr08_cyclic_density_one",
@@ -7232,7 +8408,13 @@ window.ISLAND_DATA = {
         },
         "aliases": [
           "Cyclic density-one subgroup model"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 4,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_pr09_cyclic_observations",
@@ -7275,6 +8457,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7318,6 +8506,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -7359,6 +8553,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -7400,6 +8600,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -7452,6 +8658,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V3",
           "verdict": "correct_subject_to_explicit_conventions"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7492,7 +8704,13 @@ window.ISLAND_DATA = {
             "verification": "ai_audited"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 3,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_sd01_splitting_turing_degrees",
@@ -7531,6 +8749,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7571,6 +8795,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7608,6 +8838,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7645,6 +8881,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7684,6 +8926,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7725,6 +8973,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7764,6 +9018,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7803,6 +9063,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7840,6 +9106,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -7903,7 +9175,13 @@ window.ISLAND_DATA = {
           "Sigma 1 2",
           "G0",
           "Club coloring"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 3,
+          "significance_tier": 5,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_smooth_mixing_bases",
@@ -7951,6 +9229,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V2",
           "verdict": "substantial_review_with_scope_qualifications"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -7982,7 +9266,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_su01_exact_measure_rigidity",
@@ -8024,6 +9314,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -8068,6 +9364,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -8113,6 +9415,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -8158,6 +9466,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -8201,6 +9515,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V1",
           "verdict": "proved_inside_audit_report"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
         }
       },
       {
@@ -8230,7 +9550,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_treeable_nonbounded",
@@ -8273,6 +9599,12 @@ window.ISLAND_DATA = {
           ],
           "status": "V0",
           "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
         }
       },
       {
@@ -8307,7 +9639,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_vf01_nonstandard_isometric_counterexample",
@@ -8349,6 +9687,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V2",
           "verdict": "boundary_counterexample_establishing_hypothesis_necessity"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
         }
       },
       {
@@ -8410,6 +9754,12 @@ window.ISLAND_DATA = {
         "human_check": {
           "state": "in_progress",
           "note": "B. Miller is checking this proof now."
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 5,
+          "strength_tier": 3
         }
       },
       {
@@ -8463,7 +9813,13 @@ window.ISLAND_DATA = {
         "pos": [
           34,
           -32
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_width_bilinear_audit",
@@ -8493,7 +9849,13 @@ window.ISLAND_DATA = {
         "pos": [
           27,
           -23
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq01_quantifier_interchange",
@@ -8510,7 +9872,13 @@ window.ISLAND_DATA = {
           -26
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq02_compact_intrinsic",
@@ -8527,7 +9895,13 @@ window.ISLAND_DATA = {
           -31
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq03_uniform_shrinking",
@@ -8544,7 +9918,13 @@ window.ISLAND_DATA = {
           -28
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq04_closure_amenability",
@@ -8561,7 +9941,13 @@ window.ISLAND_DATA = {
           -32
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq05_width_defect",
@@ -8578,7 +9964,13 @@ window.ISLAND_DATA = {
         "pos": [
           27,
           -35
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq06_derandomize_partitions",
@@ -8595,7 +9987,13 @@ window.ISLAND_DATA = {
           -30
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq07_wellfounded_to_finite_height",
@@ -8612,7 +10010,13 @@ window.ISLAND_DATA = {
           -28
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq08_det_poly_covers",
@@ -8629,7 +10033,13 @@ window.ISLAND_DATA = {
           -8
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq09_cocycle_preserves_width",
@@ -8646,7 +10056,13 @@ window.ISLAND_DATA = {
         "pos": [
           19,
           -36
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_adq10_hhf_z_star_z",
@@ -8663,7 +10079,13 @@ window.ISLAND_DATA = {
         "pos": [
           43,
           -36
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_adq11_cyclic_vs_strong_width",
@@ -8680,7 +10102,13 @@ window.ISLAND_DATA = {
         "pos": [
           33,
           -36
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_amen_finite_width",
@@ -8697,7 +10125,13 @@ window.ISLAND_DATA = {
         "pos": [
           30,
           -49
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_bb_amen_hf",
@@ -8714,7 +10148,13 @@ window.ISLAND_DATA = {
           -13
         ],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_ctbl_nbb_basis",
@@ -8731,7 +10171,13 @@ window.ISLAND_DATA = {
           15
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_cuq01_parity_coboundary",
@@ -8748,7 +10194,13 @@ window.ISLAND_DATA = {
         "pos": [
           55,
           -32
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_cuq02_c1_equals_c2",
@@ -8765,7 +10217,13 @@ window.ISLAND_DATA = {
         "pos": [
           33,
           -60
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_cuq03_hhf_h2_vanishing",
@@ -8782,7 +10240,13 @@ window.ISLAND_DATA = {
         "pos": [
           49,
           -22
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_explicit_2lift",
@@ -8799,7 +10263,13 @@ window.ISLAND_DATA = {
           -8
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_grigorchuk_gh",
@@ -8816,7 +10286,13 @@ window.ISLAND_DATA = {
           -14
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_hfq01_amenable_satisfies_p",
@@ -8833,7 +10309,13 @@ window.ISLAND_DATA = {
           -22
         ],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_hfq02_amenable_treeable_q",
@@ -8850,7 +10332,13 @@ window.ISLAND_DATA = {
           -31
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_hfq03_compact_reflection_p",
@@ -8867,7 +10355,13 @@ window.ISLAND_DATA = {
           -27
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_hfq04_q_sigma12_characterization",
@@ -8884,7 +10378,13 @@ window.ISLAND_DATA = {
           -36
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_hfq05_diffuse_hom_to_e0",
@@ -8901,7 +10401,13 @@ window.ISLAND_DATA = {
           -15
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_hfq06_forcing_absolute_successor",
@@ -8918,7 +10424,13 @@ window.ISLAND_DATA = {
           -13
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_hfq07_strengthen_constructibility_bounds",
@@ -8935,7 +10447,13 @@ window.ISLAND_DATA = {
           -16
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_hhf_from_lupini_obstruction",
@@ -8952,7 +10470,13 @@ window.ISLAND_DATA = {
           -30
         ],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_non_ap_rn_cocycles",
@@ -8973,7 +10497,13 @@ window.ISLAND_DATA = {
         "aliases": [
           "Non-almost-periodic Radon–Nikodym cocycles",
           "Maharam extension"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_nonbounded_successor",
@@ -8990,7 +10520,13 @@ window.ISLAND_DATA = {
           11
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_q10a_dual_first_limit",
@@ -9007,7 +10543,13 @@ window.ISLAND_DATA = {
           46
         ],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_q10b_admissible_presentations",
@@ -9024,7 +10566,13 @@ window.ISLAND_DATA = {
           52
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_q10c_cofinal_reflection",
@@ -9041,7 +10589,13 @@ window.ISLAND_DATA = {
           47
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_q10d_intrinsic_obstructions",
@@ -9058,7 +10612,13 @@ window.ISLAND_DATA = {
           50
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_q10e_higher_difference_levels",
@@ -9075,7 +10635,13 @@ window.ISLAND_DATA = {
           20
         ],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_qbi_large_cardinals",
@@ -9092,7 +10658,13 @@ window.ISLAND_DATA = {
           24
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_relative_vn",
@@ -9128,7 +10700,13 @@ window.ISLAND_DATA = {
         "strength_tier": 2,
         "aliases": [
           "Open Problem: Relative von Neumann Dichotomy?"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_sdq01_canonical_root_test",
@@ -9145,7 +10723,13 @@ window.ISLAND_DATA = {
           21
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_sdq02_binary_thompson_bb",
@@ -9162,7 +10746,13 @@ window.ISLAND_DATA = {
           17
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_sdq03_canonical_test_thompson",
@@ -9179,7 +10769,13 @@ window.ISLAND_DATA = {
           17
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_sdq04_limit_baire_accessibility",
@@ -9196,7 +10792,13 @@ window.ISLAND_DATA = {
           21
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_sdq05_transfer_nonboundedness_fibers",
@@ -9213,7 +10815,13 @@ window.ISLAND_DATA = {
           14
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_smooth_no_basis",
@@ -9230,7 +10838,13 @@ window.ISLAND_DATA = {
           12
         ],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_spanning_subtreeings",
@@ -9247,7 +10861,13 @@ window.ISLAND_DATA = {
           -4
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_successors_of_successors",
@@ -9268,7 +10888,13 @@ window.ISLAND_DATA = {
         "aliases": [
           "Successors of successors",
           "Higher successors"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_u_implies_s",
@@ -9285,7 +10911,13 @@ window.ISLAND_DATA = {
           -12
         ],
         "proofs": [],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_ulm_dichotomies",
@@ -9302,7 +10934,13 @@ window.ISLAND_DATA = {
           44
         ],
         "proofs": [],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_w2_implies_h",
@@ -9319,7 +10957,13 @@ window.ISLAND_DATA = {
         "pos": [
           24,
           -37
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "ut_universal_amenable_test",
@@ -9360,6 +11004,12 @@ window.ISLAND_DATA = {
           "required_clarifications": [],
           "status": "V0",
           "verdict": "manuscript_available_no_completed_audit_identified"
+        },
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 4,
+          "strength_tier": 2
         }
       },
       {
@@ -9386,7 +11036,13 @@ window.ISLAND_DATA = {
             "verification": "ai_unverified"
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 4,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_relative_vn",
@@ -9426,7 +11082,13 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 3,
         "headline": "relative",
-        "importance": 2
+        "importance": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 4,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_relative_vn_normal",
@@ -9459,7 +11121,13 @@ window.ISLAND_DATA = {
             "drops_dependencies": []
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bar_relative_restrictions",
@@ -9492,7 +11160,13 @@ window.ISLAND_DATA = {
             "drops_dependencies": []
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_relative_property_t",
@@ -9525,7 +11199,13 @@ window.ISLAND_DATA = {
             "drops_dependencies": []
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_relative_coset_spaces",
@@ -9566,7 +11246,13 @@ window.ISLAND_DATA = {
             "drops_dependencies": []
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_relative_extensive_amenability",
@@ -9599,7 +11285,13 @@ window.ISLAND_DATA = {
             "drops_dependencies": []
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_relative_subrelations",
@@ -9636,7 +11328,13 @@ window.ISLAND_DATA = {
         "aliases": [
           "Open Problem: Do Subrelations of $E$ Itself Detect the Relative Dichotomy?",
           "Internal versus hereditary relative amenability"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_relative_subgroups",
@@ -9684,7 +11382,13 @@ window.ISLAND_DATA = {
           "Open Problem: Do Subgroups Detect Amenability on Subsets of $\\Gamma/\\Lambda$?",
           "Question 7.3",
           "Amenability on subsets"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_odd_level_closure",
@@ -9717,7 +11421,13 @@ window.ISLAND_DATA = {
             "drops_dependencies": []
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_odd_level_souslin",
@@ -9750,7 +11460,13 @@ window.ISLAND_DATA = {
             "drops_dependencies": []
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_odd_level_cofinalities",
@@ -9783,7 +11499,13 @@ window.ISLAND_DATA = {
             "drops_dependencies": []
           }
         ],
-        "strength_tier": 1
+        "strength_tier": 1,
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_g0_souslin_club",
@@ -9831,7 +11553,13 @@ window.ISLAND_DATA = {
             "drops_dependencies": []
           }
         ],
-        "strength_tier": 2
+        "strength_tier": 2,
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_relative_chain",
@@ -9864,7 +11592,13 @@ window.ISLAND_DATA = {
         "pos": [
           -27,
           8
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_diffuse_witness",
@@ -9897,7 +11631,13 @@ window.ISLAND_DATA = {
         "pos": [
           -11,
           -2
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_line_stabilizers",
@@ -9940,7 +11680,13 @@ window.ISLAND_DATA = {
         "pos": [
           19,
           -2
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_width_atoms",
@@ -9971,7 +11717,13 @@ window.ISLAND_DATA = {
         "pos": [
           36,
           -55
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_width_arrays",
@@ -9999,7 +11751,13 @@ window.ISLAND_DATA = {
         "pos": [
           30,
           -55
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_width_escape",
@@ -10037,7 +11795,13 @@ window.ISLAND_DATA = {
         "pos": [
           42,
           -56
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_width_hardness",
@@ -10063,7 +11827,13 @@ window.ISLAND_DATA = {
         "pos": [
           46,
           -45
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_width_union",
@@ -10080,7 +11850,13 @@ window.ISLAND_DATA = {
         "pos": [
           25,
           -45
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_width_linear",
@@ -10106,7 +11882,13 @@ window.ISLAND_DATA = {
         "pos": [
           48,
           -51
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_width_cohom",
@@ -10132,7 +11914,13 @@ window.ISLAND_DATA = {
         "pos": [
           49,
           -34
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_width_lift",
@@ -10158,7 +11946,13 @@ window.ISLAND_DATA = {
         "pos": [
           24,
           -51
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_matching_rank",
@@ -10191,7 +11985,13 @@ window.ISLAND_DATA = {
           "Matching hierarchy",
           "B_alpha",
           "integer-ordered extensions"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_matching_fixed",
@@ -10229,7 +12029,13 @@ window.ISLAND_DATA = {
         "pos": [
           48,
           -40
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_matching_exhaustion",
@@ -10246,7 +12052,13 @@ window.ISLAND_DATA = {
         "pos": [
           54,
           -38
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_rounding",
@@ -10275,7 +12087,13 @@ window.ISLAND_DATA = {
         "pos": [
           54,
           -50
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "bar_rounding",
@@ -10303,7 +12121,13 @@ window.ISLAND_DATA = {
         "pos": [
           58,
           -44
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_order_normal",
@@ -10329,7 +12153,13 @@ window.ISLAND_DATA = {
         "pos": [
           -6,
           -14
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_mixed_large",
@@ -10355,7 +12185,13 @@ window.ISLAND_DATA = {
         "pos": [
           0,
           -21
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_uniform_sections",
@@ -10403,7 +12239,13 @@ window.ISLAND_DATA = {
         "pos": [
           -68,
           20
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_even_codes",
@@ -10431,7 +12273,13 @@ window.ISLAND_DATA = {
         "pos": [
           -59,
           17
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_sharp_lengths",
@@ -10459,7 +12307,13 @@ window.ISLAND_DATA = {
         "pos": [
           -51,
           17
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_lupini_cup",
@@ -10491,7 +12345,13 @@ window.ISLAND_DATA = {
         "pos": [
           1,
           -18
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_shift_obstruction",
@@ -10517,7 +12377,13 @@ window.ISLAND_DATA = {
         "pos": [
           35,
           -14
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_shift_product",
@@ -10545,7 +12411,13 @@ window.ISLAND_DATA = {
         "pos": [
           40,
           -10
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_shift_product",
@@ -10562,7 +12434,13 @@ window.ISLAND_DATA = {
         "pos": [
           31,
           -18
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_equal_conull",
@@ -10590,7 +12468,13 @@ window.ISLAND_DATA = {
         "pos": [
           -24,
           29
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_mass_embedding",
@@ -10616,7 +12500,13 @@ window.ISLAND_DATA = {
         "pos": [
           -31,
           -19
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_product_cancel",
@@ -10642,7 +12532,13 @@ window.ISLAND_DATA = {
         "pos": [
           -31,
           -5
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_martin_borel",
@@ -10673,7 +12569,13 @@ window.ISLAND_DATA = {
         "pos": [
           7,
           35
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 4,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_cone_constant",
@@ -10699,7 +12601,13 @@ window.ISLAND_DATA = {
         "pos": [
           6,
           41
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "bar_thompson_countable",
@@ -10732,7 +12640,13 @@ window.ISLAND_DATA = {
         "pos": [
           -20,
           5
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_amenable_ideal",
@@ -10758,7 +12672,13 @@ window.ISLAND_DATA = {
         "pos": [
           6,
           -17
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_amenable_spectrum",
@@ -10784,7 +12704,13 @@ window.ISLAND_DATA = {
         "pos": [
           -49,
           -4
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_common_cantor",
@@ -10817,7 +12743,13 @@ window.ISLAND_DATA = {
         "pos": [
           -31,
           8
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_weak_successors",
@@ -10843,7 +12775,13 @@ window.ISLAND_DATA = {
         "pos": [
           -34,
           12
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_pmp_common",
@@ -10871,7 +12809,13 @@ window.ISLAND_DATA = {
         "pos": [
           -43,
           -16
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "bar_successor_thinning",
@@ -10897,7 +12841,13 @@ window.ISLAND_DATA = {
         "pos": [
           -38,
           18
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_continuous_bias",
@@ -10923,7 +12873,13 @@ window.ISLAND_DATA = {
         "pos": [
           -32,
           19
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_join_heights",
@@ -10949,7 +12905,13 @@ window.ISLAND_DATA = {
         "pos": [
           -49,
           -12
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_spanning_hf",
@@ -10975,7 +12937,13 @@ window.ISLAND_DATA = {
         "pos": [
           35,
           -9
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_finite_returns",
@@ -11031,7 +12999,13 @@ window.ISLAND_DATA = {
         "summary": "Sample a related pair of points. Either smooth subrelations can capture as much of any such distribution as desired, or a free group action maps into the relation with only finitely many returns to each fixed smooth test almost surely. This works even for uncountable classes.",
         "proof_traits": [
           "probabilistic"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_identity_returns",
@@ -11086,7 +13060,13 @@ window.ISLAND_DATA = {
         "summary": "Allow a countable cover whose pieces need not increase. If even this fails, a single distribution gives every smooth subrelation probability zero. In the free group witness only the identity returns to each fixed test almost surely.",
         "proof_traits": [
           "probabilistic"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_edge_rounding",
@@ -11129,7 +13109,13 @@ window.ISLAND_DATA = {
             ],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_edge_walk",
@@ -11160,7 +13146,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "probabilistic"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_countable_walk",
@@ -11191,7 +13183,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "probabilistic"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_edge_products",
@@ -11234,7 +13232,13 @@ window.ISLAND_DATA = {
             ],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_edge_extension",
@@ -11262,7 +13266,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_overlap_extension",
@@ -11290,7 +13300,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_vertex_square",
@@ -11321,7 +13337,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "unifying"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_vertex_products",
@@ -11347,7 +13369,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_tail_selectors",
@@ -11375,7 +13403,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_essential_measure",
@@ -11401,7 +13435,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_polish_pmp",
@@ -11429,7 +13469,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_pointwise_selector",
@@ -11457,7 +13503,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_kernel_coupling",
@@ -11500,7 +13552,13 @@ window.ISLAND_DATA = {
             ],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_hypersmooth_generator",
@@ -11517,7 +13575,13 @@ window.ISLAND_DATA = {
           -31,
           -53
         ],
-        "proofs": []
+        "proofs": [],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_relative_e2",
@@ -11564,7 +13628,13 @@ window.ISLAND_DATA = {
         "aliases": [
           "von Neumann IV",
           "summable ideal"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ideal_smooth",
@@ -11610,7 +13680,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "probabilistic"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_signed_test",
@@ -11638,7 +13714,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "bar_no_least_edge",
@@ -11669,7 +13751,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "surprising"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_wolman_gap",
@@ -11697,7 +13785,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_compact_gap",
@@ -11729,7 +13823,13 @@ window.ISLAND_DATA = {
         "aliases": [
           "von Neumann V",
           "compact witnesses"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_compact_separation",
@@ -11772,7 +13872,13 @@ window.ISLAND_DATA = {
             ],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 2,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_jump_gap",
@@ -11800,7 +13906,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_permutation_gap",
@@ -11828,7 +13940,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_compact_gap",
@@ -11845,7 +13963,13 @@ window.ISLAND_DATA = {
           -48,
           -45
         ],
-        "proofs": []
+        "proofs": [],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_jump_countable",
@@ -11873,7 +13997,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_relative_returns",
@@ -11914,7 +14044,13 @@ window.ISLAND_DATA = {
         "summary": "Track the smaller classes visited by a free group orbit after each allowed relabeling. Finitely many returns detect failure of approximation by probability lists. Only the identity returns when even countable covers by labels fail.",
         "proof_traits": [
           "unifying"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_bare_transverse",
@@ -11942,7 +14078,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_single_label_power",
@@ -11973,7 +14115,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "unifying"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "bar_index_two_defect",
@@ -12004,7 +14152,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "surprising"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_open_subgroup",
@@ -12032,7 +14186,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_hyper_u_rate",
@@ -12060,7 +14220,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_commuting_tree",
@@ -12100,7 +14266,13 @@ window.ISLAND_DATA = {
         "short_title": "Commuting maps and treeability",
         "summary": "Suppose a countable family of commuting Borel maps has countable fibers. Every treeable Borel subrelation of the relation they generate is hyperfinite. With arbitrary fibers, the whole relation is essentially hyperfinite exactly when it is treeable and essentially countable.",
         "importance": 2,
-        "headline": "commuting"
+        "headline": "commuting",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_commuting_section",
@@ -12128,7 +14300,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_commuting_essential",
@@ -12163,7 +14341,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "unifying"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "bar_shift_tree_e1",
@@ -12192,7 +14376,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "surprising"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_commuting_phases",
@@ -12220,7 +14410,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_relative_width_escape",
@@ -12248,7 +14444,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_flat_matching",
@@ -12276,7 +14478,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_matching_labels",
@@ -12304,7 +14512,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_matching_uniform",
@@ -12332,7 +14546,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "open_matching_nondomination",
@@ -12349,7 +14569,13 @@ window.ISLAND_DATA = {
           44,
           -41
         ],
-        "proofs": []
+        "proofs": [],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_label_rate_tree",
@@ -12377,7 +14603,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_support_width",
@@ -12418,7 +14650,13 @@ window.ISLAND_DATA = {
         "short_title": "Width and bounded supports",
         "summary": "Width counts how many partitions into finite pieces are needed at each stage to capture related pairs eventually. Finite width is equivalent to approximating amenability with a uniform bound on the number of points receiving mass. Requiring each point to receive mass from only finitely many others costs at most one extra point of support.",
         "importance": 2,
-        "headline": "support"
+        "headline": "support",
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 3
+        }
       },
       {
         "id": "fg_width_four",
@@ -12454,7 +14692,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "delicate"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_persistent_atom",
@@ -12482,7 +14726,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_recurrent_atom",
@@ -12510,7 +14760,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "ut_universal_support",
@@ -12538,7 +14794,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 4,
+          "strength_tier": 2
+        }
       },
       {
         "id": "open_width_equality",
@@ -12555,7 +14817,13 @@ window.ISLAND_DATA = {
           28,
           -52
         ],
-        "proofs": []
+        "proofs": [],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 0,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_finite_hypersmooth",
@@ -12586,7 +14854,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "delicate"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_exact_hypersmooth",
@@ -12627,7 +14901,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "delicate"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_compact_turing_cone",
@@ -12660,7 +14940,13 @@ window.ISLAND_DATA = {
           "compact realization",
           "Problem 4.46",
           "Problem 15.5"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "analytic",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "bar_ulm_two_points",
@@ -12690,7 +14976,13 @@ window.ISLAND_DATA = {
         "aliases": [
           "Hjorth’s question",
           "definability of Ulm invariants"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "fg_ulm_long",
@@ -12718,7 +15010,13 @@ window.ISLAND_DATA = {
             "audits": [],
             "drops_dependencies": []
           }
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "sigma_projective",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        }
       },
       {
         "id": "bar_dense_permutations",
@@ -12749,7 +15047,13 @@ window.ISLAND_DATA = {
         ],
         "proof_traits": [
           "probabilistic"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 2,
+          "strength_tier": 1
+        }
       },
       {
         "id": "fg_sigma_omega1_g0_draft",
@@ -12784,7 +15088,13 @@ window.ISLAND_DATA = {
           "sigma-projective G_0",
           "omega_1+2 dichotomy",
           "projective-like hierarchies"
-        ]
+        ],
+        "ratings": {
+          "hierarchy_level": "omega1_plus",
+          "maturity_tier": 1,
+          "significance_tier": 5,
+          "strength_tier": 3
+        }
       }
     ],
     "manuscripts": [
