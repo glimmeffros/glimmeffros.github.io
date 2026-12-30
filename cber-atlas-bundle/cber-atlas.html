@@ -1149,7 +1149,7 @@ html.no-keys .key-hint, html.no-keys .nav-hints { display: none; }
     </div>
     <p>Every natural feature maps directly to a field in the data file, <code>island-data.js</code>:</p>
     <div class="legend-grid">
-      <div class="legend-item"><strong>Overlook Benches &amp; Proof Verification</strong>Marble + laurel = Proof checked by computer (Lean); Oak + brass lantern = Proof checked by a person; Cedar + teal marker = Proof written, reviewed by AI only; Driftwood + fluttering pages = Proof written, not yet independently checked; Trail signpost = Announced, no proof available here. Barrier/obstruction results appear as standard theorems with crimson arcs pointing to the strategies they rule out.</div>
+      <div class="legend-item"><strong>Overlook Benches &amp; Proof Verification</strong>Marble + laurel = Proof checked by computer (Lean); Oak + brass lantern = Proof checked by a person; Cedar + teal marker = Proof written, reviewed by AI only; Driftwood + fluttering pages = Proof written, not yet independently checked; Sealed letter post = Announced, no proof available here. Barrier/obstruction results appear as standard theorems with crimson arcs pointing to the strategies they rule out.</div>
       <div class="legend-item"><strong>Three-Tier Tropical Sky for Open Questions</strong>Scarlet Macaws circle low above localized open problems; Magnificent Frigatebirds glide high above distant difficult problems; sculpted cumulus clouds mark overarching horizon goals.</div>
       <div class="legend-item"><strong>Live Astronomical Sun &amp; Phased Moon</strong>Defaults to Local Time, tracking the Sun, Moon, and lunar phase in real time (auto-updating every minute). Cycle the atmosphere button for Sunrise, Sunlit Day, Sunset, or Moonlit Night. When the sun is low, a button offers a view from the beach.</div>
       <div class="legend-item"><strong>Stone Lecterns &amp; Opened Black Boxes</strong>Limestone lecterns hold bound Problem Books: Amber clasp = Open; Sky half-open = Partial progress; Violet partially open = Resolution claimed; Emerald wide-open with wildflowers = Resolved (proved). Proofs eliminating heavy dependencies (<code>drops_dependencies</code>) display an opened matte-black box beside the bench.</div>
@@ -4562,14 +4562,80 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
     const treeDirtTex = new THREE.CanvasTexture(tdCanvas);
     treeDirtTex.colorSpace = THREE.SRGBColorSpace;
 
+    // 20. Folded Parchment Envelope Texture (256x180, ISO C5 1.42:1 ratio) for announced-only posts
+    const envCanvas = document.createElement("canvas");
+    envCanvas.width = 256;
+    envCanvas.height = 180;
+    const eCtx = envCanvas.getContext("2d");
+    const eGrad = eCtx.createLinearGradient(0, 0, 256, 180);
+    eGrad.addColorStop(0.0, "#fbf3df");
+    eGrad.addColorStop(0.5, "#f5e8cc");
+    eGrad.addColorStop(1.0, "#e9d8b6");
+    eCtx.fillStyle = eGrad;
+    eCtx.fillRect(0, 0, 256, 180);
+    for (let i = 0; i < 420; i++) {
+      const ex = hash2(i * 1.9, 6.7) * 256;
+      const ey = hash2(4.3, i * 2.7) * 180;
+      eCtx.fillStyle = i % 2 === 0 ? "rgba(128, 102, 70, 0.05)" : "rgba(255, 252, 245, 0.07)";
+      eCtx.fillRect(ex, ey, 3, 2);
+    }
+    // Outer parchment border
+    eCtx.strokeStyle = "rgba(116, 90, 58, 0.60)";
+    eCtx.lineWidth = 4;
+    eCtx.strokeRect(3, 3, 250, 174);
+    // Side & bottom folded flaps
+    eCtx.fillStyle = "rgba(196, 172, 134, 0.25)";
+    eCtx.beginPath();
+    eCtx.moveTo(4, 176);
+    eCtx.lineTo(128, 86);
+    eCtx.lineTo(252, 176);
+    eCtx.closePath();
+    eCtx.fill();
+    eCtx.strokeStyle = "rgba(116, 90, 58, 0.48)";
+    eCtx.lineWidth = 3;
+    eCtx.beginPath();
+    eCtx.moveTo(4, 176);
+    eCtx.lineTo(106, 98);
+    eCtx.moveTo(252, 176);
+    eCtx.lineTo(150, 98);
+    eCtx.stroke();
+    // Soft shadow under the top triangular flap
+    eCtx.fillStyle = "rgba(72, 52, 28, 0.18)";
+    eCtx.beginPath();
+    eCtx.moveTo(4, 8);
+    eCtx.lineTo(128, 114);
+    eCtx.lineTo(252, 8);
+    eCtx.closePath();
+    eCtx.fill();
+    // Top triangular envelope flap
+    const flapGrad = eCtx.createLinearGradient(128, 4, 128, 106);
+    flapGrad.addColorStop(0.0, "#fdf7e7");
+    flapGrad.addColorStop(1.0, "#efe0be");
+    eCtx.fillStyle = flapGrad;
+    eCtx.beginPath();
+    eCtx.moveTo(4, 4);
+    eCtx.lineTo(128, 105);
+    eCtx.lineTo(252, 4);
+    eCtx.closePath();
+    eCtx.fill();
+    eCtx.strokeStyle = "rgba(110, 84, 52, 0.68)";
+    eCtx.lineWidth = 3.5;
+    eCtx.beginPath();
+    eCtx.moveTo(4, 4);
+    eCtx.lineTo(128, 105);
+    eCtx.lineTo(252, 4);
+    eCtx.stroke();
+    const envelopeTex = new THREE.CanvasTexture(envCanvas);
+    envelopeTex.colorSpace = THREE.SRGBColorSpace;
+
     procTextures = {
       bananaLeafTex,
-      treeDirtTex,
       barkNormal,
+      barkTex,
       birdOfParadiseTex,
       butterflyWingTex,
       contactShadowTex,
-      barkTex,
+      envelopeTex,
       featherTex,
       foliageNormal,
       foliageTex,
@@ -4593,6 +4659,7 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
       terrainRoughness,
       trailNormal,
       trailTex,
+      treeDirtTex,
       turtleShellNormal,
       turtleShellTex,
       woodNormal,
@@ -6120,25 +6187,6 @@ ${duskGLSL}
     updateModeUI();
   }
 
-  function getWalkLookTarget(wx, wz) {
-    let bestX = wx;
-    let bestZ = wz - 10;
-    let bestD = 1e9;
-    for (const n of groundedNodes) {
-      const obj = nodeObjects[n.id];
-      if (!obj || !obj.visible) continue;
-      const nx = toWorldX(n.pos[0]);
-      const nz = toWorldZ(n.pos[1]);
-      const d = Math.hypot(nx - wx, nz - wz);
-      if (d > 2.2 && d < bestD) {
-        bestD = d;
-        bestX = nx;
-        bestZ = nz;
-      }
-    }
-    return { x: bestX, z: bestZ };
-  }
-
   function updateDropPinAt(cx, cy) {
     if (!dropMode || !dropPinGroup) return;
     const rect = renderer.domElement.getBoundingClientRect();
@@ -6226,9 +6274,9 @@ ${duskGLSL}
       walkState.targetYaw = Math.atan2(-dx, -dz);
       walkState.yaw = walkState.targetYaw;
     } else {
-      const tgt = getWalkLookTarget(wx, wz);
-      walkState.targetYaw = Math.atan2(-(tgt.x - wx), -(tgt.z - wz));
-      walkState.yaw = walkState.targetYaw;
+      // Preserve the current aerial camera's horizontal facing direction
+      walkState.targetYaw = camState.theta;
+      walkState.yaw = camState.theta;
     }
     walkState.targetPitch = -0.04;
     walkState.pitch = -0.04;
@@ -6396,7 +6444,10 @@ ${duskGLSL}
       if (dragging) {
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
-        if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+        if (Math.abs(dx) + Math.abs(dy) > 3) {
+          moved = true;
+          clearHover();
+        }
         lastX = e.clientX;
         lastY = e.clientY;
         if (camMode === "walk") {
@@ -6413,9 +6464,12 @@ ${duskGLSL}
           camState.targetPhi = Math.max(0.24, Math.min(1.92, camState.targetPhi - dy * 0.0048));
         }
       } else if (dropMode) {
+        clearHover();
         updateDropPinAt(e.clientX, e.clientY);
-      } else {
+      } else if (e.target === dom) {
         handleHover(e.clientX, e.clientY);
+      } else {
+        clearHover();
       }
     });
     window.addEventListener("pointercancel", e => {
@@ -6439,8 +6493,12 @@ ${duskGLSL}
       dragging = false;
       walkState.isLooking = false;
     });
+    dom.addEventListener("pointerleave", () => {
+      clearHover();
+    });
     dom.addEventListener("wheel", e => {
       e.preventDefault();
+      clearHover();
       if (camMode === "walk") {
         const step = e.deltaY > 0 ? -1.4 : 1.4;
         attemptWalkStep(-Math.sin(walkState.yaw) * step, -Math.cos(walkState.yaw) * step);
@@ -9761,7 +9819,7 @@ ${duskGLSL}
 
     const bx = bestX;
     const bz = bestZ;
-    placedBenches.push([bx, bz]);
+    placedBenches.push([bx, bz, ver === "email_claim" ? 0.95 : 1.95]);
 
     // Orient bench directly toward the adjacent path
     const facing = Math.atan2(faceTargetX - bx, faceTargetZ - bz);
@@ -9774,36 +9832,46 @@ ${duskGLSL}
     let pickMesh = null;
 
     if (ver === "email_claim") {
-      // Hand-hewn timber trailhead signpost with twine-bound wax-sealed letter
+      // Compact timber notice post with small pitched weather cap and wax-sealed folded envelope
       const postMat = new THREE.MeshStandardMaterial({ color: 0x876240, map: procTextures.woodTex, normalMap: procTextures.barkNormal, normalScale: new THREE.Vector2(0.75, 0.75), roughness: 0.88 });
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.095, 0.135, 2.25, 8), postMat);
-      post.position.y = 0.81;
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0x5f4228, map: procTextures.woodTex, roughness: 0.90 });
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.115, 2.05, 8), postMat);
+      post.position.y = 0.72;
       post.castShadow = true;
       localGrp.add(post);
 
-      const cap = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.16, 8), postMat);
-      cap.position.y = 2.01;
-      localGrp.add(cap);
+      // Symmetrical wooden notice board mounted onto the front face of the post (post radius <= 0.093 at board height)
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.62, 0.08), postMat);
+      board.position.set(0, 1.50, 0.115);
+      board.castShadow = true;
+      board.receiveShadow = true;
+      localGrp.add(board);
 
-      const arm = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.30, 0.09), postMat);
-      arm.position.set(0.32, 1.60, 0);
-      arm.castShadow = true;
-      localGrp.add(arm);
+      // Small pitched roof hood sheltering the posted envelope and post top
+      for (const side of [-1, 1]) {
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.045, 0.24), trimMat);
+        roof.position.set(0, 1.87, 0.115 + side * 0.095);
+        roof.rotation.x = side * 0.36;
+        roof.castShadow = true;
+        localGrp.add(roof);
+      }
 
-      const letter = new THREE.Mesh(
-        new THREE.BoxGeometry(0.58, 0.38, 0.065),
-        new THREE.MeshStandardMaterial({ color: 0xfdf4dc, map: procTextures.pageTex, roughness: 0.72 })
+      // Standard ISO C5 letter envelope (22.9 cm x 16.2 cm) mounted 1 mm proud of the board front face (z = 0.155)
+      const envelope = new THREE.Mesh(
+        new THREE.BoxGeometry(0.229, 0.162, 0.012),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, map: procTextures.envelopeTex, roughness: 0.72 })
       );
-      letter.position.set(0.36, 1.59, 0.078);
-      letter.rotation.z = -0.05;
-      localGrp.add(letter);
+      envelope.position.set(0, 1.50, 0.162);
+      envelope.rotation.z = -0.025;
+      localGrp.add(envelope);
 
+      // Purple wax seal (~3.8 cm diameter) centered at the point of the envelope flap
       const seal = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.058, 0.062, 0.03, 12),
+        new THREE.CylinderGeometry(0.019, 0.021, 0.010, 12),
         new THREE.MeshStandardMaterial({ color: 0x9333ea, emissive: 0x7e22ce, emissiveIntensity: 0.35, roughness: 0.35 })
       );
       seal.rotation.x = Math.PI / 2;
-      seal.position.set(0.36, 1.59, 0.12);
+      seal.position.set(0, 1.486, 0.172);
       localGrp.add(seal);
 
       const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 2.2, 8), new THREE.MeshBasicMaterial({ visible: false }));
@@ -10278,7 +10346,7 @@ ${duskGLSL}
     }
     const ground = groundUnder(bestX, bestZ, 1.56, 1.56);
     const ay = ground.hi;
-    placedBenches.push([bestX, bestZ]);
+    placedBenches.push([bestX, bestZ, 1.75]);
     alc.position.set(bestX, ay, bestZ);
     if (bestTrailX !== null) {
       alc.rotation.y = Math.atan2(bestTrailX - bestX, bestTrailZ - bestZ);
@@ -10900,16 +10968,18 @@ ${duskGLSL}
     return worst;
   }
 
-  function findOffTrailSpot(x, z, seed, radii = [1.95, 2.65, 3.35], size = 0.75) {
-    let bestX = x + 1.85, bestZ = z + 0.65, bestScore = -1e9;
+  function findOffTrailSpot(x, z, seed, radii = [2.45, 3.05, 3.75, 4.5], size = 0.75) {
+    let bestX = x + 2.6, bestZ = z + 0.8, bestScore = -1e9;
     const baseAng = hash2(seed, z * 0.31 + x * 0.19) * Math.PI * 2;
-    for (const r of radii) {
-      for (let k = 0; k < 14; k++) {
-        const ang = baseAng + (k / 14) * Math.PI * 2;
+    const searchRadii = radii.some(rv => rv >= 5.0) ? radii : [...radii, 5.2];
+    for (const r of searchRadii) {
+      for (let k = 0; k < 16; k++) {
+        const ang = baseAng + (k / 16) * Math.PI * 2;
         const tx = x + Math.cos(ang) * r;
         const tz = z + Math.sin(ang) * r;
         const th = getTerrainHeight(tx, tz);
         if (th < 0.75) continue;
+        if (getBridgeDeckInfo(tx, tz).onBridge) continue;
         let minTd2 = 1e9;
         for (let ti = 0; ti < trailSamples.length; ti++) {
           const dx = tx - trailSamples[ti][0];
@@ -10918,13 +10988,27 @@ ${duskGLSL}
           if (d2 < minTd2) minTd2 = d2;
         }
         const minTd = Math.sqrt(minTd2);
-        let minBd = 99.0;
+        let benchPen = 0.0;
         for (let bi = 0; bi < placedBenches.length; bi++) {
-          const bd = Math.hypot(tx - placedBenches[bi][0], tz - placedBenches[bi][1]);
-          if (bd < minBd) minBd = bd;
+          const pb = placedBenches[bi];
+          const padR = (pb[2] || 1.95) + size;
+          const bd = Math.hypot(tx - pb[0], tz - pb[1]);
+          if (bd < padR) benchPen = Math.max(benchPen, (padR - bd) * 140.0 + 45.0);
+          else if (bd < padR + 0.75) benchPen = Math.max(benchPen, (padR + 0.75 - bd) * 12.0);
         }
-        const benchPen = minBd < 3.4 ? (3.4 - minBd) * 24.0 : 0.0;
-        const score = Math.min(minTd, 2.6) * 4.2 - (minTd < 2.0 ? (2.0 - minTd) * 20.0 : 0.0) - benchPen - propOverlap(tx, tz, size) * 60.0 - r * 0.35;
+        for (let li = 0; li < groundedNodes.length; li++) {
+          const gn = groundedNodes[li];
+          if (gn.kind !== "universal_target" && !(gn._source === "background" && gn.kind !== "book_problem" && gn.kind !== "open_problem")) continue;
+          const obsR = (gn.kind === "universal_target" ? 2.95 : 1.25) + size;
+          const od = Math.hypot(tx - toWorldX(gn.pos[0]), tz - toWorldZ(gn.pos[1]));
+          if (od < obsR) benchPen = Math.max(benchPen, (obsR - od) * 140.0 + 45.0);
+        }
+        const score = Math.min(minTd, 2.4) * 4.2
+          - (minTd < 1.65 ? (1.65 - minTd) * 26.0 : 0.0)
+          - benchPen
+          - propOverlap(tx, tz, size) * 80.0
+          - unevenness(tx, tz, size) * 6.0
+          - r * 0.45;
         if (score > bestScore) {
           bestScore = score;
           bestX = tx;
@@ -10933,12 +11017,12 @@ ${duskGLSL}
       }
     }
     placedProps.push([bestX, bestZ, size]);
-    return { x: bestX, y: getTerrainHeight(bestX, bestZ), z: bestZ };
+    return { x: bestX, y: getTerrainMeshHeight(bestX, bestZ), z: bestZ };
   }
 
   function buildOpenedBlackBox(x, groundY, z) {
     const grp = new THREE.Group();
-    const spot = findOffTrailSpot(x, z, x * 0.37 - z * 0.23 + 11.7, [1.85, 2.45, 3.1]);
+    const spot = findOffTrailSpot(x, z, x * 0.37 - z * 0.23 + 11.7, [2.6, 3.25, 3.95, 4.65], 0.78);
     const localGrp = new THREE.Group();
     localGrp.position.set(spot.x, spot.y, spot.z);
     localGrp.rotation.y = Math.atan2(x - spot.x, z - spot.z) + 0.25;
@@ -11036,40 +11120,17 @@ ${duskGLSL}
 
   // --- Functional Proof-Trait Companions & Scenery (Patch C) ---
 
-  // Playful Trick: Sculpted Curious Companion Dog or Cat sitting peacefully beside the bench
-  function buildPlayfulCompanion(x, groundY, z, seed) {
+  // Playful Trick: Sculpted Island Turtle or Green Iguana resting beside the bench
+  function buildPlayfulCompanion(x, groundY, z, seed, speciesSeed = x) {
     const grp = new THREE.Group();
-    const isTurtle = hash2(seed, x * 0.7) > 0.5;
+    const isTurtle = hash2(seed, speciesSeed * 0.7) > 0.5;
     const darkMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.35 });
 
-    // Pick a clean off-trail spot beside the landmark so no footpath ever slices through the critter
-    let cx = x + 1.55, cz = z + 0.55, bestScore = -1e9;
-    const baseAng = hash2(seed, z * 0.31) * Math.PI * 2;
-    for (const r of [1.85, 2.55, 3.25]) {
-      for (let k = 0; k < 12; k++) {
-        const ang = baseAng + (k / 12) * Math.PI * 2;
-        const tx = x + Math.cos(ang) * r;
-        const tz = z + Math.sin(ang) * r;
-        const th = getTerrainHeight(tx, tz);
-        if (th < 0.75) continue;
-        let minTd2 = 1e9;
-        for (let ti = 0; ti < trailSamples.length; ti++) {
-          const dx = tx - trailSamples[ti][0];
-          const dz = tz - trailSamples[ti][1];
-          const d2 = dx * dx + dz * dz;
-          if (d2 < minTd2) minTd2 = d2;
-        }
-        const minTd = Math.sqrt(minTd2);
-        const score = Math.min(minTd, 2.4) * 4.0 - (minTd < 1.85 ? (1.85 - minTd) * 18.0 : 0.0) - propOverlap(tx, tz, 0.6) * 60.0 - r * 0.35;
-        if (score > bestScore) {
-          bestScore = score;
-          cx = tx;
-          cz = tz;
-        }
-      }
-    }
-    placedProps.push([cx, cz, 0.6]);
-    const cy = getTerrainHeight(cx, cz);
+    // Pick a clean off-trail spot clear of every bench footing, alcove, bridge, and other prop
+    const spot = findOffTrailSpot(x, z, seed, [2.6, 3.25, 3.95, 4.65], isTurtle ? 0.68 : 0.95);
+    const cx = spot.x;
+    const cy = spot.y;
+    const cz = spot.z;
 
     const critter = new THREE.Group();
     critter.position.set(cx, cy, cz);
@@ -11297,7 +11358,7 @@ ${duskGLSL}
   // Surprising Spin-Off: Opened Wooden & Brass-Banded Treasure Chest glowing softly with gold
   function buildTreasureChest(x, groundY, z) {
     const grp = new THREE.Group();
-    const spot = findOffTrailSpot(x, z, x * 0.53 + z * 0.41 + 29.3, [1.95, 2.65, 3.35]);
+    const spot = findOffTrailSpot(x, z, x * 0.53 + z * 0.41 + 29.3, [2.6, 3.25, 3.95, 4.65], 0.78);
     const chest = new THREE.Group();
     chest.position.set(spot.x, spot.y + 0.04, spot.z);
     chest.rotation.y = Math.atan2(x - spot.x, z - spot.z) + 0.35;
@@ -11427,9 +11488,10 @@ ${duskGLSL}
   // Unifying Synthesis: Sculpted Perched Owl atop a Carved Timber Post
   function buildPerchedOwl(x, groundY, z, seed) {
     const grp = new THREE.Group();
+    const spot = findOffTrailSpot(x, z, seed + 19.3, [2.5, 3.15, 3.85, 4.55], 0.55);
     const postGrp = new THREE.Group();
-    postGrp.position.set(x + 1.50, groundY, z - 0.85);
-    postGrp.rotation.y = Math.atan2(-x * 0.15, 58 - z * 0.15) - 0.3;
+    postGrp.position.set(spot.x, spot.y, spot.z);
+    postGrp.rotation.y = Math.atan2(x - spot.x, z - spot.z) - 0.25;
 
     const postMat = new THREE.MeshStandardMaterial({
       color: 0x7c5838,
@@ -11703,10 +11765,11 @@ ${duskGLSL}
   }
 
   // Delicate Construction: Stacked Balanced River-Stone Cairn
-  function buildDelicateBalanceStones(x, groundY, z) {
+  function buildDelicateBalanceStones(x, groundY, z, seed = x * 0.13 + z * 0.17) {
     const grp = new THREE.Group();
+    const spot = findOffTrailSpot(x, z, seed + 41.7, [2.45, 3.05, 3.75, 4.45], 0.62);
     const stack = new THREE.Group();
-    stack.position.set(x + 1.58, groundY, z + 0.18);
+    stack.position.set(spot.x, spot.y, spot.z);
     const mat = new THREE.MeshStandardMaterial({
       color: 0x9ca3af,
       map: procTextures.graniteTex,
@@ -11734,15 +11797,11 @@ ${duskGLSL}
     return grp;
   }
 
-  function attachProofTraits(grp, n, x, groundY, z) {
+  function attachProofTraits(grp, n, x, groundY, z, seedX = x, seedZ = z) {
     const traits = n.proof_traits || [];
     if (!traits.length) return;
     const traitGrp = new THREE.Group();
-    const seed = x * 0.13 + z * 0.17;
-
-    // These two always stand in the same place, so reserve it before the others choose theirs
-    if (traits.includes("delicate")) placedProps.push([x + 1.58, z + 0.18, 0.6]);
-    if (traits.includes("unifying")) placedProps.push([x + 1.50, z - 0.85, 0.45]);
+    const seed = seedX * 0.13 + seedZ * 0.17;
 
     for (const tr of traits) {
       if (tr === "beautiful") {
@@ -11750,12 +11809,12 @@ ${duskGLSL}
       } else if (tr === "deep_machinery") {
         traitGrp.add(buildAncientOak(x, groundY, z, seed));
       } else if (tr === "delicate") {
-        const p = buildDelicateBalanceStones(x, groundY, z);
+        const p = buildDelicateBalanceStones(x, groundY, z, seed);
         p.userData.isSmallDetail = true;
         p.traverse(o => { if (o.isMesh) o.castShadow = false; });
         traitGrp.add(p);
       } else if (tr === "playful") {
-        const p = buildPlayfulCompanion(x, groundY, z, seed);
+        const p = buildPlayfulCompanion(x, groundY, z, seed, seedX);
         p.userData.isSmallDetail = true;
         p.traverse(o => { if (o.isMesh) o.castShadow = false; });
         traitGrp.add(p);
@@ -11987,10 +12046,10 @@ ${duskGLSL}
   }
 
   const _sharedHitMat = new THREE.MeshBasicMaterial({ visible: false });
-  const _hitBoxBench = new THREE.BoxGeometry(3.4, 2.8, 3.0);
-  const _hitBoxPavilion = new THREE.CylinderGeometry(2.8, 2.8, 4.6, 8);
-  const _hitBoxAlcove = new THREE.BoxGeometry(2.6, 3.0, 2.6);
-  const _hitBoxCairn = new THREE.CylinderGeometry(1.5, 1.8, 3.0, 8);
+  const _hitBoxBench = new THREE.BoxGeometry(2.1, 1.5, 1.6);
+  const _hitBoxPavilion = new THREE.CylinderGeometry(2.5, 2.5, 4.4, 8);
+  const _hitBoxAlcove = new THREE.BoxGeometry(1.9, 1.9, 1.9);
+  const _hitBoxCairn = new THREE.CylinderGeometry(1.05, 1.25, 1.8, 8);
 
   const statsHudEnabled = new URLSearchParams(window.location.search).has("stats");
   const statsHudEl = document.getElementById("stats-hud");
@@ -12077,9 +12136,9 @@ ${duskGLSL}
       grp = res.grp;
       anchorPos.set(res.pos.x, res.pos.y + res.anchorOffset, res.pos.z);
       pickMesh = new THREE.Mesh(_hitBoxBench, _sharedHitMat);
-      pickMesh.position.set(res.pos.x, res.pos.y + 1.4, res.pos.z);
+      pickMesh.position.set(res.pos.x, res.pos.y + 0.85, res.pos.z);
       grp.add(pickMesh);
-      attachProofTraits(grp, n, x, groundY, z);
+      grp.userData.pendingTraits = { groundY: res.pos.y, seedX: x, seedZ: z, withBlackBox: false, x: res.pos.x, z: res.pos.z };
     } else if (n.kind === "universal_target") {
       const res = buildLookoutPavilion(x, groundY, z);
       grp = res.grp;
@@ -12095,14 +12154,14 @@ ${duskGLSL}
         const ap = res.pos || new THREE.Vector3(x, groundY, z);
         anchorPos.set(ap.x, ap.y + res.anchorOffset, ap.z);
         pickMesh = new THREE.Mesh(_hitBoxAlcove, _sharedHitMat);
-        pickMesh.position.set(ap.x, ap.y + 1.5, ap.z);
+        pickMesh.position.set(ap.x, ap.y + 1.0, ap.z);
         grp.add(pickMesh);
       } else {
         const res = buildStoneCairn(x, groundY, z);
         grp = res.grp;
         anchorPos.set(x, groundY + res.anchorOffset, z);
         pickMesh = new THREE.Mesh(_hitBoxCairn, _sharedHitMat);
-        pickMesh.position.set(x, groundY + 1.5, z);
+        pickMesh.position.set(x, groundY + 0.95, z);
         grp.add(pickMesh);
       }
     } else {
@@ -12112,17 +12171,9 @@ ${duskGLSL}
       grp = res.grp;
       anchorPos.set(res.pos.x, res.pos.y + res.anchorOffset, res.pos.z);
       pickMesh = new THREE.Mesh(_hitBoxBench, _sharedHitMat);
-      pickMesh.position.set(res.pos.x, res.pos.y + 1.4, res.pos.z);
+      pickMesh.position.set(res.pos.x, res.pos.y + 0.85, res.pos.z);
       grp.add(pickMesh);
-
-      const dropped = getDroppedDeps(n);
-      if (dropped.length > 0) {
-        const boxGrp = buildOpenedBlackBox(x, groundY, z);
-        boxGrp.traverse(o => { if (o.isMesh) o.castShadow = false; });
-        grp.add(boxGrp);
-        grp.userData.blackBoxGroup = boxGrp;
-      }
-      attachProofTraits(grp, n, x, groundY, z);
+      grp.userData.pendingTraits = { groundY: res.pos.y, seedX: x, seedZ: z, withBlackBox: getDroppedDeps(n).length > 0, x: res.pos.x, z: res.pos.z };
     }
 
     pickMesh.userData.nodeId = n.id;
@@ -13092,6 +13143,20 @@ ${duskGLSL}
       worldGroup.add(grp);
       nodeObjects[n.id] = grp;
     }
+    // Second pass: place black boxes and proof-trait props after every bench/alcove platform is registered
+    for (const n of allNodes) {
+      const grp = nodeObjects[n.id];
+      const pt = grp && grp.userData.pendingTraits;
+      if (!pt) continue;
+      if (pt.withBlackBox) {
+        const boxGrp = buildOpenedBlackBox(pt.x, pt.groundY, pt.z);
+        boxGrp.traverse(o => { if (o.isMesh) o.castShadow = false; });
+        grp.add(boxGrp);
+        grp.userData.blackBoxGroup = boxGrp;
+      }
+      attachProofTraits(grp, n, pt.x, pt.groundY, pt.z, pt.seedX, pt.seedZ);
+      delete grp.userData.pendingTraits;
+    }
 
     natureGroup = buildNatureDetails(allNodes);
     bakeShade(allNodes);
@@ -13306,6 +13371,24 @@ ${duskGLSL}
     }
   }
 
+  function clearHover() {
+    if (hoveredNodeId) {
+      hoveredNodeId = null;
+      updateHighlights();
+    }
+    const tooltip = document.getElementById("tooltip");
+    if (tooltip) tooltip.style.display = "none";
+    if (!dropMode && renderer && renderer.domElement) {
+      renderer.domElement.style.cursor = "grab";
+    }
+  }
+
+  function isOccludedByTerrain(hitDist) {
+    if (!terrainMeshRef) return false;
+    const tHits = raycaster.intersectObject(terrainMeshRef, false);
+    return tHits.length > 0 && tHits[0].distance < hitDist - 0.15;
+  }
+
   function handleHover(cx, cy) {
     const rect = renderer.domElement.getBoundingClientRect();
     const rawX = ((cx - rect.left) / rect.width) * 2 - 1;
@@ -13317,7 +13400,7 @@ ${duskGLSL}
     const hits = raycaster.intersectObjects(visiblePickables, false);
     const tooltip = document.getElementById("tooltip");
 
-    if (hits.length > 0) {
+    if (hits.length > 0 && !isOccludedByTerrain(hits[0].distance)) {
       const id = hits[0].object.userData.nodeId;
       const n = nodeMap[id];
       if (hoveredNodeId !== id) {
@@ -13373,7 +13456,7 @@ ${duskGLSL}
     raycaster.setFromCamera(mouse, camera);
     const visiblePickables = nodeMeshes.filter(m => nodeObjects[m.userData.nodeId] && nodeObjects[m.userData.nodeId].visible && (!m.userData.isDolphin || (natureGroup && natureGroup.visible)));
     const hits = raycaster.intersectObjects(visiblePickables, false);
-    if (hits.length > 0) selectNode(hits[0].object.userData.nodeId, camMode !== "walk");
+    if (hits.length > 0 && !isOccludedByTerrain(hits[0].distance)) selectNode(hits[0].object.userData.nodeId, camMode !== "walk");
   }
 
   function selectNode(id, shouldFly = true) {
