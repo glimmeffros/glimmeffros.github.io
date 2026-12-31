@@ -332,7 +332,8 @@ window.ISLAND_DATA = {
         "subproblems": [
           "open_ulm_dichotomies",
           "open_q10a_dual_first_limit",
-          "open_q10e_higher_difference_levels"
+          "open_q10e_higher_difference_levels",
+          "open_g0_beyond_delta12"
         ]
       }
     ],
@@ -1764,7 +1765,7 @@ window.ISLAND_DATA = {
       "baseline_ref": "background.json",
       "role": "foreground",
       "schema_version": "0.3",
-      "window": "2026-09-10 to 2026-12-29",
+      "window": "2026-09-10 to 2026-12-31",
       "timeline": [
         {
           "date": "2026-12-13",
@@ -1833,6 +1834,10 @@ window.ISLAND_DATA = {
         {
           "date": "2026-12-29",
           "label": "Dec 29 (Relative returns and width)"
+        },
+        {
+          "date": "2026-12-31",
+          "label": "Dec 31 (G_0 to delta^1_2 & inductive limits)"
         }
       ],
       "featured": {
@@ -1847,130 +1852,123 @@ window.ISLAND_DATA = {
         "fg_support_width": "A uniform bound on supports is equivalent to finite width. Requiring finite columns costs at most one additional atom.",
         "fg_width_four": "Ordinary widths three and four coincide with strong widths four and eight respectively.",
         "fg_exact_hypersmooth": "The proposed hierarchy separates each finite stage and calculates the complexity of exact layers.",
-        "fg_compact_turing_cone": "The compact-action draft rules out even Borel bireducibility with Turing equivalence."
+        "fg_compact_turing_cone": "The compact-action draft rules out even Borel bireducibility with Turing equivalence.",
+        "fg_g0_below_delta12": "Elementary games, boundedness, and Baire category establish quantifier closure, tree representations, and the G_0 dichotomy at every level below delta^1_2.",
+        "fg_g0_delta12_limits": "One complete inductive set, one canonical coloring formula, and Martin's cone filter push the G_0 dichotomy to delta^1_2 and all higher uncountable-cofinality inductive limits."
       }
     },
     "tour": [
       {
-        "order": 1,
-        "id": "goal_hyperfinite_amenable",
-        "kind": "goal",
+        "id": "tour_g0_local_det",
         "importance": 1,
-        "title": "Is hyperfinite the same as amenable?",
-        "summary": "A hyperfinite relation is built from increasing finite pieces. Amenability asks for increasingly consistent probability distributions on each class. Does every relation admitting these distributions have a finite exhaustion?",
+        "kind": "result",
         "node_ids": [
-          "prob_hyp_vs_amen",
-          "prob_cber_union",
-          "prob_hf_over_hf"
-        ]
-      },
-      {
-        "id": "support",
-        "node_ids": [
-          "fg_support_width"
+          "fg_g0_delta12_limits",
+          "fg_g0_below_delta12",
+          "fg_g0_delta12_plus_1",
+          "fg_sigma12_g0_dichotomy",
+          "fg_g0_odd_levels",
+          "fg_g0_even_levels"
         ],
-        "title": "Width and bounded supports",
-        "summary": "Width counts how many partitions into finite pieces are needed at each stage to capture related pairs eventually. Finite width is equivalent to approximating amenability with a uniform bound on the number of points receiving mass. Requiring each point to receive mass from only finitely many others costs at most one extra point of support.",
-        "kind": "result",
-        "importance": 2,
-        "order": 2
+        "order": 1,
+        "summary": "The classical $G_0$ graph-coloring dichotomy now extends from local determinacy through the projective and $\\sigma$-projective hierarchies, to all levels below $\\delta^1_2$ via elementary integer games, and on to $\\delta^1_2$ and higher uncountable-cofinality inductive limits via one complete inductive set and Martin's cone filter, with a new draft reaching $\\delta^1_2 + 1$.",
+        "title": "Generalizations of the $G_0$ dichotomy from local determinacy"
       },
       {
-        "id": "commuting",
+        "id": "tour_von_neumann",
+        "importance": 1,
+        "kind": "result",
         "node_ids": [
-          "fg_commuting_tree"
+          "fg_von_neumann_cber",
+          "fg_finite_returns",
+          "fg_identity_returns",
+          "fg_relative_vn",
+          "fg_relative_returns"
         ],
-        "title": "Commuting maps and treeability",
-        "summary": "Suppose a countable family of commuting Borel maps has countable fibers. Every treeable Borel subrelation of the relation they generate is hyperfinite. With arbitrary fibers, the whole relation is essentially hyperfinite exactly when it is treeable and essentially countable.",
-        "kind": "result",
-        "importance": 2,
-        "order": 3
+        "order": 2,
+        "summary": "For countable classes, a continuous orbit-injective map from a free $\\mathbb{F}_2$ action detects failure of amenability. For arbitrary Borel equivalence relations and relative pairs, finite-return and identity-only return tests distinguish increasing smooth covers from arbitrary countable smooth covers.",
+        "title": "The von Neumann dichotomies"
       },
       {
-        "order": 4,
-        "id": "hypersmooth",
+        "id": "tour_e0_successors",
+        "importance": 1,
         "kind": "result",
-        "importance": 3,
-        "title": "Successive limits beyond smoothness",
-        "summary": "A smooth relation is classified by real numbers. Increasing unions give hypersmooth relations, and a further union can leave that class. A new draft separates every finite stage of this process.",
-        "node_ids": [
-          "fg_lupini_hypersmooth_unions"
-        ]
-      },
-      {
-        "order": 5,
-        "id": "successors",
-        "kind": "result",
-        "importance": 2,
-        "title": "Successors do not form a basis",
-        "summary": "There are continuum many incomparable relations immediately above eventual equality on binary sequences. Yet some relations strictly above eventual equality have no such successor below them.",
         "node_ids": [
           "fg_continuum_borel_successors",
           "fg_no_borel_basis_uncond",
           "fg_no_successor_basis"
-        ]
-      },
-      {
-        "order": 6,
-        "id": "von_neumann",
-        "kind": "result",
-        "importance": 2,
-        "title": "The von Neumann Dichotomy & Covers",
-        "summary": "For countable classes, a free group action detects failure of amenability. For arbitrary classes, look at returns to each smooth subrelation. Finite returns detect failure of increasing covers and identity-only returns detect failure of arbitrary countable covers.",
-        "node_ids": [
-          "fg_von_neumann_cber",
-          "fg_finite_returns",
-          "fg_identity_returns"
-        ]
-      },
-      {
-        "id": "relative",
-        "node_ids": [
-          "fg_relative_vn",
-          "fg_relative_returns"
         ],
-        "kind": "result",
+        "order": 3,
+        "summary": "There are continuum many pairwise incomparable immediate successors of $E_0$ at every cost in $[2, \\infty]$, even among treeable relations. Yet some non-hyperfinite relations have no immediate successor below them, so the successors do not form a basis under either Borel or measure reducibility.",
+        "title": "Successors of $E_0$ and failure of a basis"
+      },
+      {
+        "id": "tour_turing_nonuniv",
         "importance": 2,
-        "title": "Relative Amenability & Returns",
-        "summary": "Ask that distinct points on each orbit land in different classes of a smaller relation. This alone tests hereditary relative amenability. Tracking returns after relabeling distinguishes two further approximation properties, even for uncountable classes.",
-        "order": 7
-      },
-      {
-        "order": 8,
-        "id": "turing",
         "kind": "result",
-        "importance": 3,
-        "title": "Restrictions on Turing equivalence",
-        "summary": "Two reals are Turing equivalent if each computes the other. Even two disjoint copies of this relation cannot be reduced to one. A separate argument rules out a realization by a continuous countable group action on a compact space.",
         "node_ids": [
-          "fg_ch18_steifer_nonuniv"
-        ]
+          "fg_ch18_steifer_nonuniv",
+          "fg_compact_turing_cone",
+          "fg_turing_not_bb"
+        ],
+        "order": 4,
+        "summary": "Two reals are Turing equivalent if each computes the other. Even two disjoint copies of Turing equivalence cannot Borel reduce to a single copy, refuting universality without Martin's Conjecture, while companion drafts rule out Borel boundedness and compact-action realizations.",
+        "title": "Non-universality of Turing equivalence"
       },
       {
-        "order": 9,
-        "id": "goal_dichotomies",
+        "id": "tour_ulm_e0",
+        "importance": 2,
+        "kind": "result",
+        "node_ids": [
+          "fg_ph07_first_limit_ulm",
+          "fg_ulm_long",
+          "bar_ulm_two_points"
+        ],
+        "order": 5,
+        "summary": "Under analytic determinacy, Ulm-type $E_0$ dichotomies extend to the first limit of the difference hierarchy and to transfinite Borel-section limits: either classes are classified by marked countable wellorders, or $E_0$ embeds continuously. Companion results analyze length-$\\omega_1$ invariants and obstructions to definable Ulm assignments.",
+        "title": "Ulm-type $E_0$ dichotomies"
+      },
+      {
+        "id": "tour_hyp_amen_fibers",
+        "importance": 2,
         "kind": "goal",
-        "importance": 2,
-        "title": "How far does the G₀ dichotomy reach?",
-        "summary": "Many classification theorems give either a well-behaved solution or a single canonical obstruction. How far can the graph coloring method extend this pattern beyond analytic graphs?",
         "node_ids": [
-          "goal_g0_dichotomies",
-          "open_ulm_dichotomies"
-        ]
+          "prob_hyp_vs_amen",
+          "fg_elem_measure_hyp_amen",
+          "fg_lupini_hypersmooth_unions",
+          "fg_hf01_fiber_closure_equiv"
+        ],
+        "order": 6,
+        "summary": "Does every Borel amenable relation admit an exhaustion by finite Borel subrelations? On this island, elementary equivalences link amenability to measure hyperfiniteness and density-1 approximation, while uniform defects, hyperfinite fibers, and hypersmooth union hierarchies probe the remaining gap.",
+        "title": "The gap between hyperfiniteness and amenability: fibers & unions"
       },
       {
-        "order": 10,
-        "id": "g0",
-        "kind": "result",
+        "id": "tour_hyp_amen_width",
         "importance": 2,
-        "title": "Coloring and classification dichotomies",
-        "summary": "The graph dichotomies compare definable colorings with the presence of a canonical graph. The related classification results ask whether ordinal data can distinguish classes or whether eventual equality embeds continuously. The length of the invariant depends on the complexity of the relation.",
+        "kind": "result",
         "node_ids": [
-          "fg_sigma12_g0_dichotomy",
-          "fg_g0_odd_levels",
-          "fg_g0_even_levels",
-          "fg_ph07_first_limit_ulm"
-        ]
+          "fg_support_width",
+          "fg_matching_rank",
+          "fg_width_and_unions",
+          "fg_cu06_single_test_width_stages"
+        ],
+        "order": 7,
+        "summary": "Across the bridge on the Width, Matchings & Increasing Unions island, finite width turns out to be equivalent to uniformly bounded supports in Reiter approximations, while strong width, matching rank, and iterated union stages sharpen the tests separating amenability from hyperfiniteness.",
+        "title": "The gap between hyperfiniteness and amenability: width & matchings"
+      },
+      {
+        "id": "tour_polish_quotients",
+        "importance": 2,
+        "kind": "result",
+        "node_ids": [
+          "fg_ch1_qbi_independence",
+          "fg_ch2_kalton_ec",
+          "fg_ch3_countable_sections",
+          "fg_ch4_fo_isomorphism"
+        ],
+        "order": 8,
+        "summary": "Work on Polish groups, quotients, and model theory: independence of quotient Borel isomorphism (Problem 3.34), a non-locally compact Kalton-space quotient with essentially countable actions (Problem 4.16), countable Borel sections from equivalent measures (Problem 4.18), and realizing every CBER via a complete small first-order theory (Problem 4.27).",
+        "title": "Polish groups, quotients & model theory"
       }
     ],
     "nodes": [
@@ -5014,7 +5012,7 @@ window.ISLAND_DATA = {
         "ratings": {
           "hierarchy_level": "projective",
           "maturity_tier": 2,
-          "significance_tier": 4,
+          "significance_tier": 5,
           "strength_tier": 3
         },
         "district": "dist_ph_local"
@@ -5044,9 +5042,9 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 2,
         "ratings": {
-          "hierarchy_level": "projective",
+          "hierarchy_level": "omega1_plus",
           "maturity_tier": 1,
-          "significance_tier": 3,
+          "significance_tier": 5,
           "strength_tier": 2
         },
         "district": "dist_ph_local"
@@ -5103,7 +5101,7 @@ window.ISLAND_DATA = {
         "ratings": {
           "hierarchy_level": "projective",
           "maturity_tier": 2,
-          "significance_tier": 4,
+          "significance_tier": 5,
           "strength_tier": 3
         },
         "district": "dist_ph_local"
@@ -8377,7 +8375,7 @@ window.ISLAND_DATA = {
           "Club coloring"
         ],
         "ratings": {
-          "hierarchy_level": "sigma_projective",
+          "hierarchy_level": "sigma12",
           "maturity_tier": 3,
           "significance_tier": 5,
           "strength_tier": 3
@@ -10530,7 +10528,7 @@ window.ISLAND_DATA = {
         ],
         "strength_tier": 2,
         "ratings": {
-          "hierarchy_level": "borel",
+          "hierarchy_level": "omega1_plus",
           "maturity_tier": 2,
           "significance_tier": 2,
           "strength_tier": 1
@@ -13880,6 +13878,235 @@ window.ISLAND_DATA = {
         "status": "claimed",
         "strength_tier": 2,
         "title": "Four label families characterize the first four relative amenability levels"
+      },
+      {
+        "aliases": [
+          "all levels below delta^1_2",
+          "elementary games below delta^1_2",
+          "full-proof-v9",
+          "G_0 below delta^1_2"
+        ],
+        "axioms": "ZF + DC + local determinacy (Det(Delta_alpha), or Det(Pi_alpha) when cof(alpha) = omega; Det((omega+1)-Pi_{alpha+1}) for Sigma_{alpha+2})",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-31",
+        "district": "dist_ph_local",
+        "headline": "g0",
+        "horizon_tier": "frontier",
+        "id": "fg_g0_below_delta12",
+        "importance": 1,
+        "kind": "result",
+        "proof_traits": [
+          "beautiful",
+          "deep_machinery",
+          "unifying"
+        ],
+        "proofs": [
+          {
+            "audits": [
+              {
+                "auditor": "Separate Claude sessions",
+                "verdict": "Separate sessions found and repaired gaps (including a false lemma and a wrong definition), then read the 192-page draft whole without finding a false theorem. No person has checked it."
+              }
+            ],
+            "drops_dependencies": [
+              "Inner models, indiscernibles, fine structure, and forcing (replaced by elementary games, boundedness, Baire category, and functorial ordinal names)"
+            ],
+            "location": "Main Theorem (Sections 4, 5-9, 10-12, 13-19; Theorem 19.6)",
+            "manuscript_id": "ms_g0_below_delta12_v9",
+            "techniques": [
+              "tech_club",
+              "tech_first_failure_games",
+              "tech_uniform_tree_ops"
+            ],
+            "verification": "ai_audited"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "delta12",
+          "maturity_tier": 2,
+          "significance_tier": 6,
+          "strength_tier": 3
+        },
+        "short_title": "G_0 at all levels below delta^1_2",
+        "statement": "In $\\mathrm{ZF}+\\mathrm{DC}$, let $\\alpha$ be even with $4 \\le \\alpha < \\delta^1_2$ and assume $\\mathrm{Hy}_\\alpha$ ($\\mathrm{Det}(\\Pi_\\alpha)$ if $\\mathrm{cof}(\\alpha)=\\omega$, and $\\mathrm{Det}(\\Delta_\\alpha)$ otherwise). Then there is a wellordered set $\\mathcal{D}'$ of objects coded by reals (given at $\\alpha+1$) such that $\\Sigma_{\\alpha+1}$ and $\\Pi_{\\alpha+1}$ are closed under both quantifiers over $\\mathcal{D}'$, every $\\Sigma_{\\alpha+1}$ set is the projection of a tree on $\\mathbb{N} \\times \\mathcal{D}'$ given at $\\alpha+1$, and every $\\Sigma_{\\alpha+1}$ digraph on a Polish space (and every $\\Sigma_\\alpha$ digraph when $\\mathrm{cof}(\\alpha)=\\omega_1$) has either a $\\Delta_{\\alpha+1}$ prewellordering coloring or a continuous homomorphism from $G_0$, and not both. Under $\\mathrm{Det}((\\omega+1)\\text{-}\\Pi_{\\alpha+1})$, the dichotomy also holds for $\\Sigma_{\\alpha+2}$ digraphs with $\\Delta_{\\text{⅁}((\\omega+1)\\text{-}\\Pi_{\\alpha+1})}$ colorings. The proof uses only integer games of Martin and Solovay, boundedness, Baire category, and functorial ordinal names.",
+        "status": "claimed",
+        "strength_tier": 3,
+        "summary": "Extends quantifier closure, Souslin tree representations, and the $G_0$ dichotomy to every level below $\\delta^1_2$ from local determinacy alone, using only integer games, boundedness, and Baire category with no inner models or indiscernibles.",
+        "title": "The $G_0$ Dichotomy, Closure & Trees at All Levels Below $\\delta^1_2$"
+      },
+      {
+        "aliases": [
+          "delta12-paper-v2",
+          "G_0 at delta^1_2",
+          "inductive limit levels",
+          "Martin cone gluing"
+        ],
+        "axioms": "ZF + DC + Det(Delta_lambda) (Theorem A); Det(B(Pi_{lambda+2n+1})) or Det((omega+1)-Pi_{lambda+2n+1}) (Theorem B)",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-31",
+        "district": "dist_clubs",
+        "headline": "g0",
+        "horizon_tier": "frontier",
+        "id": "fg_g0_delta12_limits",
+        "importance": 1,
+        "kind": "result",
+        "proof_traits": [
+          "beautiful",
+          "unifying"
+        ],
+        "proofs": [
+          {
+            "audits": [
+              {
+                "auditor": "Separate Claude session",
+                "verdict": "Version 1 was read line by line by a separate session of Claude, which found no mistake in a proof; its remarks were incorporated into Version 2. No person has checked it."
+              }
+            ],
+            "drops_dependencies": [
+              "Ordinal names, measures on ordinals, and homogeneous trees (replaced by one complete inductive set T, one canonical coloring formula, and Martin's cone filter)"
+            ],
+            "location": "Theorems A & B (Sections 2-8)",
+            "manuscript_id": "ms_g0_delta12_limits_v2",
+            "techniques": [
+              "tech_inductive_cones"
+            ],
+            "verification": "ai_audited"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "inductive_limits",
+          "maturity_tier": 2,
+          "significance_tier": 6,
+          "strength_tier": 3
+        },
+        "short_title": "G_0 at delta^1_2 & inductive limits",
+        "statement": "In $\\mathrm{ZF}+\\mathrm{DC}$, let $\\lambda < \\kappa$ be any limit ordinal below the closure ordinal $\\kappa$ of inductive definitions over $\\mathbb{N}^{\\mathbb{N}}$ with $\\mathrm{cof}(\\lambda) > \\omega$ (for example $\\lambda = \\omega_1$ or $\\lambda = \\delta^1_2$), and assume $\\mathrm{Det}(\\Delta_\\lambda)$. Then every $\\Sigma_\\lambda$ digraph $G$ on a Polish space has either a $\\Delta_{\\lambda+1}$ prewellordering coloring or a continuous homomorphism from $G_0$, and not both (Theorem A). Generating the hierarchy from one complete inductive set $T$ of true infinitary statements with Moschovakis stage comparison and inductive scales, the proof builds canonical colorings $\\le_\\xi$ of pieces $G_\\xi$ by a single formula and glues them along Martin's filter of Turing cones, using no ordinal names, ordinal measures, or homogeneous trees. For any limit $\\lambda < \\kappa$ and $n \\in \\mathbb{N}$, Theorem B yields the dichotomy for $\\Sigma_{\\lambda+2n+1}$ from $\\mathrm{Det}(\\mathcal{B}(\\Pi_{\\lambda+2n+1}))$ and for $\\Sigma_{\\lambda+2n+2}$ from $\\mathrm{Det}((\\omega+1)\\text{-}\\Pi_{\\lambda+2n+1})$.",
+        "status": "claimed",
+        "strength_tier": 3,
+        "summary": "Pushes the $G_0$ dichotomy from local determinacy past the $\\sigma$-projective hierarchy to $\\delta^1_2$ and every higher uncountable-cofinality limit below the inductive closure ordinal, using one complete inductive set, one canonical formula, and Martin's cone filter.",
+        "title": "The $G_0$ Dichotomy at $\\delta^1_2$ and Higher Inductive Limit Levels"
+      },
+      {
+        "aliases": [
+          "delta^1_2 + 1",
+          "G_0 at delta^1_2 + 1",
+          "local Jackson weak square",
+          "ordinal-move third periodicity"
+        ],
+        "axioms": "ZF + DC + Det(Delta_{delta^1_2})",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-31",
+        "district": "dist_clubs",
+        "headline": "g0",
+        "horizon_tier": "frontier",
+        "id": "fg_g0_delta12_plus_1",
+        "importance": 1,
+        "kind": "result",
+        "proof_traits": [
+          "deep_machinery",
+          "delicate"
+        ],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [
+              "Finite Boolean combinations of Pi_{delta^1_2+1} determinacy (reduced to optimal Det(Delta_{delta^1_2}))"
+            ],
+            "location": "Theorem B (60-page draft v1; Sections 12, 16-17, 21, 30-31 as summarized)",
+            "manuscript_id": "ms_g0_delta12_above_v1",
+            "techniques": [
+              "tech_first_failure_games",
+              "tech_inductive_cones"
+            ],
+            "verification": "ai_unverified"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "delta12",
+          "maturity_tier": 1,
+          "significance_tier": 6,
+          "strength_tier": 3
+        },
+        "short_title": "G_0 at delta^1_2 + 1 (draft)",
+        "statement": "Under the optimal hypothesis $\\mathrm{Det}(\\Delta_{\\delta^1_2})$ in $\\mathrm{ZF}+\\mathrm{DC}$, establishes quantifier closure, tree representations, and the $G_0$ dichotomy for $\\Sigma_{\\delta^1_2+1}$ digraphs with $\\Delta_{\\delta^1_2+1}$ prewellordering colorings (resolving Question 10.4 of the limit-level draft). The 60-page draft combines a single game deciding $\\Delta_{\\delta^1_2}$ relations on tuples below $\\delta^1_2$, third periodicity converting Harrington-Kechris strategies on codes into ordinal-move strategies, a local version of Jackson's weak square producing code-independent cofinal maps into $h(\\xi)$, and a level-staged first-failure game. Not yet read as a whole by a separate session or checked by a person.",
+        "status": "claimed",
+        "strength_tier": 3,
+        "summary": "Unverified 60-page draft extending quantifier closure, trees, and the $G_0$ dichotomy one step above $\\delta^1_2$ to $\\Sigma_{\\delta^1_2+1}$ from optimal $\\mathrm{Det}(\\Delta_{\\delta^1_2})$, using ordinal-move third periodicity and a local Jackson weak square.",
+        "title": "Closure, Trees & the $G_0$ Dichotomy at $\\Sigma_{\\delta^1_2+1}$ from $\\mathrm{Det}(\\Delta_{\\delta^1_2})$"
+      },
+      {
+        "aliases": [
+          "no local trees",
+          "Section 10 cone obstructions",
+          "two cones are more than one"
+        ],
+        "axioms": "ZF + DC + Det(Delta_lambda)",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-31",
+        "district": "dist_clubs",
+        "horizon_tier": "cliff",
+        "id": "bar_cone_limits_odd",
+        "kind": "barrier",
+        "proof_traits": [
+          "playful"
+        ],
+        "proofs": [
+          {
+            "audits": [
+              {
+                "auditor": "Separate Claude session",
+                "verdict": "Checked line by line in Version 1 and incorporated into Version 2; no person has checked it."
+              }
+            ],
+            "drops_dependencies": [],
+            "location": "Propositions 10.1-10.2 & Corollary 10.3",
+            "manuscript_id": "ms_g0_delta12_limits_v2",
+            "techniques": [
+              "tech_inductive_cones"
+            ],
+            "verification": "ai_audited"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "inductive_limits",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        },
+        "short_title": "Limits of cone gluing at lambda+1",
+        "statement": "For any limit $\\lambda < \\kappa$ with $\\mathrm{cof}(\\lambda) > \\omega$ under $\\mathrm{Det}(\\Delta_\\lambda)$, two natural attempts to apply Martin's cone filter at the odd level $\\lambda+1$ fail: (1) iterated cone quantification $\\forall^c w_1 \\forall^c w_2 R(w_1, w_2, z)$ over a $\\Delta_\\lambda$ degree-invariant relation can capture a complete $\\Sigma_{\\lambda+1}$ set outside $\\Delta_{\\lambda+1}$ (unlike the club filter on $\\omega_1$, cones lack the needed bounded partition property); (2) no family of degree-local trees $T^w$ with $\\Delta_\\lambda$ branch and leftmost-digit tests can approximate a $\\Pi_\\lambda$ relation cofinally, and no $\\Delta_\\lambda$ degree-invariant local decision relation detects $G_0$-homomorphisms for a $\\Sigma_{\\lambda+1}$ family. Both obstructions already occur at $\\lambda = \\omega_1$, explaining why another tool is required at $\\lambda + 1$.",
+        "status": "claimed",
+        "strength_tier": 2,
+        "summary": "Shows why naively reusing Turing-degree cones fails at odd levels $\\lambda + 1$: iterated cones escape $\\Delta_{\\lambda+1}$, and degree-local trees cannot approximate $\\Sigma_{\\lambda+1}$ relations.",
+        "title": "Failure of Iterated Cones & Degree-Local Trees at Odd Levels $\\lambda+1$"
+      },
+      {
+        "aliases": [
+          "delta^1_2 + 3",
+          "E_0 dichotomy beyond projective",
+          "past Sigma^2_1",
+          "types III and IV"
+        ],
+        "axioms": "ZF + DC + local determinacy",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-31",
+        "district": "dist_clubs",
+        "horizon_tier": "distant_open",
+        "id": "open_g0_beyond_delta12",
+        "kind": "open_boundary",
+        "proofs": [],
+        "ratings": {
+          "hierarchy_level": "inductive_limits",
+          "maturity_tier": 0,
+          "significance_tier": 4,
+          "strength_tier": 2
+        },
+        "short_title": "Beyond delta^1_2 & toward Sigma^2_1",
+        "statement": "Open frontier for local-determinacy dichotomies above $\\delta^1_2$: (1) optimal local determinacy for $\\Sigma_{\\delta^1_2+3}$ and higher odd levels above $\\delta^1_2$ (missing homogeneous families and cofinality types at $\\delta^1_2+1$); (2) quantifier closure and tree representations at $\\lambda+1$ for later uncountable-cofinality limits $\\lambda > \\delta^1_2$; (3) $\\Sigma_1$ digraphs with $\\Delta_1$ colorings in type III hierarchies, type IV above the dual class, and inside gaps; (4) pushing past $\\Delta^2_1$ / $\\Sigma^2_1$; and (5) extending the $E_0$ dichotomy to these levels.",
+        "status": "open",
+        "strength_tier": 2,
+        "summary": "Key open targets above $\\delta^1_2$: optimal determinacy at $\\delta^1_2+3$, closure at later limit successors $\\lambda+1$, types III and IV hierarchies, pushing past $\\Sigma^2_1$, and the $E_0$ dichotomy.",
+        "title": "Optimal $G_0$ Dichotomies at $\\delta^1_2+3$, Types III-IV & Beyond $\\Sigma^2_1$?"
       }
     ],
     "manuscripts": [
@@ -15551,6 +15778,48 @@ window.ISLAND_DATA = {
         "id": "ms_finite_classes",
         "title": "Finite sets of classes and relative amenability",
         "type": "preprint"
+      },
+      {
+        "audience": "human",
+        "authors": [
+          "Claude (Anthropic)",
+          "B. Miller",
+          "GPT-6.3 Astra"
+        ],
+        "date": "2026-12-31",
+        "file": "full-proof-v9.pdf",
+        "id": "ms_g0_below_delta12_v9",
+        "role": "draft",
+        "title": "The $G_0$ dichotomy at all levels below $\\delta^1_2$: a proof with elementary games (Draft, v9, 192 pp.)",
+        "verification": "ai_audited"
+      },
+      {
+        "audience": "human",
+        "authors": [
+          "Claude (Anthropic)",
+          "B. Miller",
+          "GPT-6.3 Astra"
+        ],
+        "date": "2026-12-31",
+        "file": "delta12-paper-v2.pdf",
+        "id": "ms_g0_delta12_limits_v2",
+        "role": "draft",
+        "title": "The $G_0$ dichotomy at $\\delta^1_2$ and at other limit levels, from local determinacy (Draft, v2, 18 pp.)",
+        "verification": "ai_audited"
+      },
+      {
+        "audience": "human",
+        "authors": [
+          "Claude (Anthropic)",
+          "B. Miller",
+          "GPT-6.3 Astra"
+        ],
+        "date": "2026-12-31",
+        "file": "summary-g0-local-determinacy-v1.pdf",
+        "id": "ms_g0_delta12_above_v1",
+        "role": "draft",
+        "title": "The $G_0$ dichotomy at $\\delta^1_2$ and just above, from local determinacy (Draft, v1, 60 pp.; summary)",
+        "verification": "ai_unverified"
       }
     ],
     "techniques": [
@@ -15857,6 +16126,12 @@ window.ISLAND_DATA = {
         "name": "Relative thinning of Borel tests",
         "color": "#818cf8",
         "description": "Refine only for the countable tests requested after deleting coordinates, then synchronize record times across the remaining directions."
+      },
+      {
+        "color": "#14b8a6",
+        "description": "Generates the hierarchy from one complete inductive set T of true infinitary statements with Moschovakis stage comparison and inductive scales, builds uniform single-formula colorings below a limit level, and glues them along Martin's filter of Turing-degree cones.",
+        "id": "tech_inductive_cones",
+        "name": "Inductive-Stage Coding & Martin Cone Gluing"
       }
     ],
     "edges": [
@@ -19033,6 +19308,90 @@ window.ISLAND_DATA = {
         "note": "Specializes to the relative finite-return dichotomy at the two extremes L_1 and L_4.",
         "to": "fg_relative_returns",
         "type": "relates_to"
+      },
+      {
+        "from": "fg_g0_below_delta12",
+        "note": "Extends the odd-projective G_0 dichotomy, closure, and Souslin trees to all levels alpha+1 below delta^1_2.",
+        "to": "fg_g0_odd_levels",
+        "type": "generalizes"
+      },
+      {
+        "from": "fg_g0_below_delta12",
+        "note": "Extends the even-projective G_0 dichotomy to all levels alpha+2 below delta^1_2 from Det((omega+1)-Pi_{alpha+1}).",
+        "to": "fg_g0_even_levels",
+        "type": "generalizes"
+      },
+      {
+        "from": "fg_g0_below_delta12",
+        "note": "Unifies and completes the Dec 29 sigma-projective and omega_1+k working notes across all blocks below delta^1_2.",
+        "to": "fg_sigma_omega1_g0_draft",
+        "type": "generalizes"
+      },
+      {
+        "from": "fg_g0_below_delta12",
+        "note": "Major step advancing the G_0 dichotomy program across all levels below delta^1_2 from local determinacy.",
+        "to": "goal_g0_dichotomies",
+        "type": "partial_progress_on"
+      },
+      {
+        "from": "fg_g0_delta12_limits",
+        "note": "Picks up exactly where ordinal names end at delta^1_2 and continues to all higher uncountable-cofinality inductive limits below kappa.",
+        "to": "fg_g0_below_delta12",
+        "type": "extends"
+      },
+      {
+        "from": "fg_g0_delta12_limits",
+        "note": "Replaces global-companion inductive-like dichotomies with a short local-determinacy proof using one complete inductive set and Martin's cone filter.",
+        "to": "fg_g0_inductive_like",
+        "type": "strengthens"
+      },
+      {
+        "from": "fg_g0_delta12_limits",
+        "note": "Advances the G_0 dichotomy from local determinacy to delta^1_2 and higher inductive limit levels.",
+        "to": "goal_g0_dichotomies",
+        "type": "partial_progress_on"
+      },
+      {
+        "from": "fg_g0_delta12_plus_1",
+        "note": "Resolves Question 10.4 of the limit-level draft at lambda = delta^1_2, lowering the determinacy hypothesis for Sigma_{delta^1_2+1} to optimal Det(Delta_{delta^1_2}).",
+        "to": "fg_g0_delta12_limits",
+        "type": "extends"
+      },
+      {
+        "from": "fg_g0_delta12_plus_1",
+        "note": "Continues closure, trees, and the G_0 dichotomy one step above delta^1_2.",
+        "to": "fg_g0_below_delta12",
+        "type": "extends"
+      },
+      {
+        "from": "fg_g0_delta12_plus_1",
+        "note": "Advances optimal local-determinacy dichotomies above delta^1_2.",
+        "to": "goal_g0_dichotomies",
+        "type": "partial_progress_on"
+      },
+      {
+        "from": "bar_cone_limits_odd",
+        "note": "Shows iterated cones and degree-local trees fail to push Theorem A to the odd level lambda+1.",
+        "to": "fg_g0_delta12_limits",
+        "type": "blocks_strategy"
+      },
+      {
+        "from": "bar_cone_limits_odd",
+        "note": "Motivates using ordinal-move third periodicity and a local Jackson weak square instead of iterated cones at delta^1_2+1.",
+        "to": "fg_g0_delta12_plus_1",
+        "type": "motivates"
+      },
+      {
+        "from": "open_g0_beyond_delta12",
+        "note": "Remaining open frontier above delta^1_2: delta^1_2+3, later limit successors, types III-IV, past Sigma^2_1, and the E_0 dichotomy.",
+        "to": "fg_g0_delta12_limits",
+        "type": "open_boundary_of"
+      },
+      {
+        "from": "open_g0_beyond_delta12",
+        "note": "Homogeneous families and cofinality types at delta^1_2+1 are needed to continue to delta^1_2+3 from optimal determinacy.",
+        "to": "fg_g0_delta12_plus_1",
+        "type": "open_boundary_of"
       }
     ]
   }

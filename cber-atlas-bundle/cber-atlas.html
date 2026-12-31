@@ -3333,20 +3333,22 @@ import { mergeGeometries, mergeVertices } from "three/addons/utils/BufferGeometr
   }
 
   const HIERARCHY_RANK = {
-    borel: 0,
     analytic: 1,
-    sigma12: 2,
+    borel: 0,
+    delta12: 7,
+    inductive_limits: 8,
+    omega1_plus: 6,
     projective: 3,
+    sigma12: 2,
     sigma_projective: 4,
-    type_i_ii_iii: 5,
-    omega1_plus: 6
+    type_i_ii_iii: 5
   };
 
   function getElevationWeight(node) {
     const r = node.ratings || {};
     const sig = Number.isFinite(Number(r.significance_tier))
-      ? Math.max(1, Math.min(5, Number(r.significance_tier)))
-      : (node.kind === "universal_target" ? 4 : Math.max(1, Math.min(5, Number(node.importance || 2) + 1)));
+      ? Math.max(1, Math.min(7, Number(r.significance_tier)))
+      : (node.kind === "universal_target" ? 4 : Math.max(1, Math.min(7, Number(node.importance || 2) + 1)));
     const hRank = HIERARCHY_RANK[r.hierarchy_level] ?? 0;
     const strTier = Number.isFinite(Number(r.strength_tier))
       ? Math.max(1, Math.min(3, Number(r.strength_tier)))
