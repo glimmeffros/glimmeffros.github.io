@@ -1837,7 +1837,7 @@ window.ISLAND_DATA = {
         },
         {
           "date": "2026-12-31",
-          "label": "Dec 31 (G_0 to delta^1_2 & inductive limits)"
+          "label": "Dec 31 (G_0 Types I-IV + Property A)"
         }
       ],
       "featured": {
@@ -1854,7 +1854,11 @@ window.ISLAND_DATA = {
         "fg_exact_hypersmooth": "The proposed hierarchy separates each finite stage and calculates the complexity of exact layers.",
         "fg_compact_turing_cone": "The compact-action draft rules out even Borel bireducibility with Turing equivalence.",
         "fg_g0_below_delta12": "Elementary games, boundedness, and Baire category establish quantifier closure, tree representations, and the G_0 dichotomy at every level below delta^1_2.",
-        "fg_g0_delta12_limits": "One complete inductive set, one canonical coloring formula, and Martin's cone filter push the G_0 dichotomy to delta^1_2 and all higher uncountable-cofinality inductive limits."
+        "fg_g0_delta12_limits": "One complete inductive set, one canonical coloring formula, and Martin's cone filter push the G_0 dichotomy to delta^1_2 and all higher uncountable-cofinality inductive limits.",
+        "fg_g0_projective_like_types_i_iv": "Slight perturbations of local determinacy and countable traces of evaluated infinitary formulas establish the G_0 dichotomy across every finite level of Types I-IV.",
+        "fg_weiss_dense_menus_lean": "Lean-checked generalization of Wang's proof of the Weiss conjecture to all dense-menu actions with O((1+log|S|)^160) finite-move covers.",
+        "fg_property_a_unions_growth": "Increasing unions of bounded-degree Borel property A graphs are hyperfinite, yielding bounded-geometry F(2), Conjecture 7.3, and pointwise intermediate growth for every alpha < 1.",
+        "fg_adjoin_bornologous_commuting": "Adjoining a countable-to-one bornologous map to Borel property A preserves hyperfiniteness, extending Shinko-Weilacher-Yu and yielding an E_1 dichotomy for arbitrary fibers."
       }
     },
     "tour": [
@@ -1863,6 +1867,7 @@ window.ISLAND_DATA = {
         "importance": 1,
         "kind": "result",
         "node_ids": [
+          "fg_g0_projective_like_types_i_iv",
           "fg_g0_delta12_limits",
           "fg_g0_below_delta12",
           "fg_g0_delta12_plus_1",
@@ -1871,7 +1876,7 @@ window.ISLAND_DATA = {
           "fg_g0_even_levels"
         ],
         "order": 1,
-        "summary": "The classical $G_0$ graph-coloring dichotomy now extends from local determinacy through the projective and $\\sigma$-projective hierarchies, to all levels below $\\delta^1_2$ via elementary integer games, and on to $\\delta^1_2$ and higher uncountable-cofinality inductive limits via one complete inductive set and Martin's cone filter, with a new draft reaching $\\delta^1_2 + 1$.",
+        "summary": "The classical $G_0$ graph-coloring dichotomy now extends from local determinacy through the projective and $\\sigma$-projective hierarchies, to all levels below $\\delta^1_2$, to $\\delta^1_2$ and higher uncountable-cofinality inductive limits, to $\\delta^1_2 + 1$, and across every finite level of all four projective-like hierarchy types (Types I--IV) using evaluated infinitary formulas and countable traces.",
         "title": "Generalizations of the $G_0$ dichotomy from local determinacy"
       },
       {
@@ -1934,12 +1939,15 @@ window.ISLAND_DATA = {
         "kind": "goal",
         "node_ids": [
           "prob_hyp_vs_amen",
+          "fg_weiss_dense_menus_lean",
+          "fg_property_a_unions_growth",
+          "fg_adjoin_bornologous_commuting",
           "fg_elem_measure_hyp_amen",
           "fg_lupini_hypersmooth_unions",
           "fg_hf01_fiber_closure_equiv"
         ],
         "order": 6,
-        "summary": "Does every Borel amenable relation admit an exhaustion by finite Borel subrelations? On this island, elementary equivalences link amenability to measure hyperfiniteness and density-1 approximation, while uniform defects, hyperfinite fibers, and hypersmooth union hierarchies probe the remaining gap.",
+        "summary": "Does every Borel amenable relation admit an exhaustion by finite Borel subrelations? On this island, a Lean-checked dense-menu extension of Wang's proof of the Weiss conjecture settles Borel property A unions, bounded-geometry Conjecture $F(2)$, and intermediate growth for every $\\alpha < 1$, with new extensions adjoining bornologous maps and weakening $\\sigma$-compact hyperfiniteness to amenable groups of germs.",
         "title": "The gap between hyperfiniteness and amenability: fibers & unions"
       },
       {
@@ -14102,11 +14110,348 @@ window.ISLAND_DATA = {
           "strength_tier": 2
         },
         "short_title": "Beyond delta^1_2 & toward Sigma^2_1",
-        "statement": "Open frontier for local-determinacy dichotomies above $\\delta^1_2$: (1) optimal local determinacy for $\\Sigma_{\\delta^1_2+3}$ and higher odd levels above $\\delta^1_2$ (missing homogeneous families and cofinality types at $\\delta^1_2+1$); (2) quantifier closure and tree representations at $\\lambda+1$ for later uncountable-cofinality limits $\\lambda > \\delta^1_2$; (3) $\\Sigma_1$ digraphs with $\\Delta_1$ colorings in type III hierarchies, type IV above the dual class, and inside gaps; (4) pushing past $\\Delta^2_1$ / $\\Sigma^2_1$; and (5) extending the $E_0$ dichotomy to these levels.",
+        "statement": "Open frontier for local-determinacy dichotomies above $\\delta^1_2$ and in projective-like hierarchies: (1) optimal local determinacy for $\\Sigma_{\\delta^1_2+3}$ and higher odd levels above $\\delta^1_2$ (missing homogeneous families and cofinality types at $\\delta^1_2+1$); (2) quantifier closure and tree representations at $\\lambda+1$ for later uncountable-cofinality limits $\\lambda > \\delta^1_2$; (3) optimal determinacy hypotheses in Types I--IV, whether Type IV $\\Sigma_2$ digraphs admit $\\Delta_3$ (or even $\\Delta_2$) colorings, bases without scales, and inside gaps; (4) pushing past $\\Delta^2_1$ / $\\Sigma^2_1$; and (5) extending the $E_0$ dichotomy to these levels.",
         "status": "open",
         "strength_tier": 2,
-        "summary": "Key open targets above $\\delta^1_2$: optimal determinacy at $\\delta^1_2+3$, closure at later limit successors $\\lambda+1$, types III and IV hierarchies, pushing past $\\Sigma^2_1$, and the $E_0$ dichotomy.",
+        "summary": "Remaining open targets: optimal determinacy at $\\delta^1_2+3$ and across Types I--IV, $\\Delta_3$/$\\Delta_2$ colorings for Type IV $\\Sigma_2$, scaleless bases, pushing past $\\Sigma^2_1$, and the $E_0$ dichotomy.",
         "title": "Optimal $G_0$ Dichotomies at $\\delta^1_2+3$, Types III-IV & Beyond $\\Sigma^2_1$?"
+      },
+      {
+        "aliases": [
+          "all four projective-like types",
+          "countable traces",
+          "G_0 in Types I-IV",
+          "local determinacy projective-like hierarchies",
+          "Type IV G_0 dichotomy"
+        ],
+        "axioms": "ZF + DC + local determinacy (slight perturbations across Types I-IV: Det(Delta^0_2(Lambda)), Det(D_2(Sigma_2)), Det(B(Pi_j)), Det((omega+1)-Pi_{j-1}), Det(Gamma_0), Det((omega+1)-Gamma_0), and Det(Delta_{j+1}))",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-31",
+        "district": "dist_ph_local",
+        "headline": "g0",
+        "horizon_tier": "frontier",
+        "id": "fg_g0_projective_like_types_i_iv",
+        "importance": 1,
+        "kind": "result",
+        "proof_traits": [
+          "beautiful",
+          "unifying"
+        ],
+        "proofs": [
+          {
+            "audits": [
+              {
+                "auditor": "Independent AI-assisted review (Astra / Claude)",
+                "verdict": "Revised draft incorporates the weaker determinacy hypothesis in Section 8 and clarifications from an independent AI-assisted review of the preceding draft. No person has checked it."
+              }
+            ],
+            "drops_dependencies": [
+              "Longer hierarchy inductions, inner models, fine structure, classification theorems, and scales above the base in Type IV (replaced by local reflection, Solovay rank games, and evaluated infinitary codes with countable traces on Turing degrees)"
+            ],
+            "location": "Theorem A (Table 1), Theorem 6.1 & Corollary 8.2 (Sections 3-8)",
+            "manuscript_id": "ms_g0_types_i_iv_local_det",
+            "techniques": [
+              "tech_countable_traces",
+              "tech_inductive_cones"
+            ],
+            "verification": "ai_audited"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "inductive_limits",
+          "maturity_tier": 2,
+          "significance_tier": 7,
+          "strength_tier": 3
+        },
+        "short_title": "G_0 across Types I-IV",
+        "statement": "In $\\mathrm{ZF}+\\mathrm{DC}$, establishes the $G_0$ dichotomy $\\mathsf{Dich}(\\Xi,\\Upsilon)$ from slight perturbations of optimal local determinacy at every finite level of all four types (Types I--IV) of projective-like hierarchies with scales at the base (interchanging Jackson's labels II and III). In Types I--III: Type I $\\Sigma_1$ gets $\\Delta_1$ comparisons from $\\mathrm{Det}(\\mathbf{\\Delta}^0_2(\\Lambda))$; Type III $\\Sigma_1$ gets $\\Delta_1$ comparisons from $\\mathrm{Det}(D_2(\\Sigma_2))$ via category reflection; odd levels $j\\ge 3$ of Types I, III and even levels $j\\ge 2$ (plus $\\Sigma_1$) of Type II get $\\Delta_j$ comparisons from $\\mathrm{Det}(\\mathcal{B}(\\Pi_j))$; alternating levels get $\\Delta_{\\mathcal{J}(\\Pi_{j-1})}\\subseteq\\Delta_{j+1}$ comparisons from $\\mathrm{Det}((\\omega+1)\\text{-}\\Pi_{j-1})$ via Solovay's rank game. In Type IV (scaled $\\Gamma_0$ closed under $\\exists^{\\mathbb{R}},\\forall^{\\mathbb{R}}$): $\\check{\\Gamma}_0$ gets $\\Delta_{\\Gamma_0}$ comparisons under $\\mathrm{Det}(\\Gamma_0)$; $\\Sigma_1$ gets $\\Delta_{\\mathcal{J}(\\Gamma_0)}\\subseteq\\Delta_2$ comparisons under $\\mathrm{Det}((\\omega+1)\\text{-}\\Gamma_0)$; and for $\\Sigma_j$ ($j\\ge 2$), $\\mathrm{Det}(\\Delta_{j+1})$ gives comparisons in $\\Delta_{\\text{⅁}\\Delta_{j+1}}\\subseteq\\Delta_{j+2}$ (and $\\mathrm{Det}(\\Delta_{j+2})$ gives exclusivity for arbitrary $\\Delta_{j+2}$ comparisons) by passing between countable Borel codes on Turing degrees $X_d$ and wellordered evaluated infinitary formulas, counting traces and equations via a perfect set game without first wellordering them, and fusing on $X_d$.",
+        "status": "claimed",
+        "strength_tier": 3,
+        "summary": "Establishes the $G_0$ dichotomy at every finite level of all four types (Types I--IV) of projective-like hierarchies from slight perturbations of local determinacy, using evaluated infinitary formulas and countable traces on Turing degrees for Type IV without needing scales above the base.",
+        "title": "Local Determinacy & the $G_0$ Dichotomy Across All Projective-Like Hierarchies (Types I--IV)"
+      },
+      {
+        "aliases": [
+          "Theorem B matching obstructions",
+          "Type IV matching lower bounds"
+        ],
+        "axioms": "ZF + DC + Det((omega+1)-Gamma_0)",
+        "cluster": "projective_hierarchies",
+        "date": "2026-12-31",
+        "district": "dist_ph_local",
+        "horizon_tier": "cliff",
+        "id": "bar_type_iv_matchings",
+        "kind": "barrier",
+        "proof_traits": [
+          "playful"
+        ],
+        "proofs": [
+          {
+            "audits": [
+              {
+                "auditor": "Independent AI-assisted review (Astra / Claude)",
+                "verdict": "Included in the Dec 31 revised draft after independent AI-assisted review; no person has checked it."
+              }
+            ],
+            "drops_dependencies": [],
+            "location": "Theorem B (Section 9)",
+            "manuscript_id": "ms_g0_types_i_iv_local_det",
+            "techniques": [
+              "tech_countable_traces"
+            ],
+            "verification": "ai_audited"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "inductive_limits",
+          "maturity_tier": 2,
+          "significance_tier": 3,
+          "strength_tier": 2
+        },
+        "short_title": "Type IV matching lower bounds",
+        "statement": "In a Type IV projective-like hierarchy under $\\mathrm{Det}((\\omega+1)\\text{-}\\Gamma_0)$, there is a $\\Sigma_1$ matching without any $\\Sigma_1$ coloring (showing $\\Delta_2$ is the best possible numbered comparison class for $\\Sigma_1$ digraphs in Type IV), and there is also a matching in $D_2(\\mathcal{J}(\\Gamma_0))\\subseteq\\Delta_2$ with a $\\Delta_2$ two-coloring but without any $\\mathcal{J}(\\Gamma_0)$ coloring (showing why retaining the first game class throughout level $2$ cannot work). Neither matching admits a continuous homomorphism from $G_0$.",
+        "status": "claimed",
+        "strength_tier": 2,
+        "summary": "Two Type IV matching counterexamples showing $\\Delta_2$ is sharp for $\\Sigma_1$ colorings and that the level-one game class $\\mathcal{J}(\\Gamma_0)$ cannot color all $\\Delta_2$ matchings.",
+        "title": "Two Matching Lower-Bound Obstructions in Type IV Hierarchies"
+      },
+      {
+        "aliases": [
+          "dense-menu property",
+          "finite-move covers",
+          "Wang Weiss conjecture Lean",
+          "weiss_of_denseMenus"
+        ],
+        "axioms": "ZFC (Lean 4.33.1 kernel-replayed: propext, Classical.choice, Quot.sound)",
+        "cluster": "amenability_hyperfiniteness",
+        "date": "2026-12-31",
+        "district": "dist_amen_lotteries",
+        "headline": "amenability",
+        "horizon_tier": "frontier",
+        "id": "fg_weiss_dense_menus_lean",
+        "importance": 1,
+        "kind": "result",
+        "proof_traits": [
+          "deep_machinery",
+          "unifying"
+        ],
+        "proofs": [
+          {
+            "audits": [
+              {
+                "auditor": "Independent Lean 4.33.1 kernel replay",
+                "verdict": "Modified 13 files of R. Wang's Lean proof of the Weiss conjecture (42 insertions, 23 deletions); independent kernel replay accepted 1,659 declarations across 95 modules with only standard axioms."
+              }
+            ],
+            "drops_dependencies": [
+              "Amenability of the acting group (replaced by the dense-menu property, with no freeness assumption)"
+            ],
+            "location": "Theorem 2 (Weiss.weiss_of_denseMenus & FOne.finite_move_covers)",
+            "manuscript_id": "ms_weiss_property_a_ext",
+            "techniques": [
+              "tech_dense_menus"
+            ],
+            "verification": "lean_formalized"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 4,
+          "significance_tier": 5,
+          "strength_tier": 3
+        },
+        "short_title": "Dense-menu hyperfiniteness (Lean)",
+        "statement": "Every Borel action of a countable group $\\Gamma$ on a standard Borel space $X$ having the dense-menu property (for every finite symmetric $S \\ni 1$ and $b \\ge 1$, there exist $m \\ge 1$, finite $D \\subseteq \\Gamma$, and Borel maps $z_i : X \\to X$ with $z_i(x) \\in Dx$ and $|\\{i < m : \\exists y \\in Sx,\\ z_i(x) \\ne z_i(y)\\}| \\le m/b$) has a hyperfinite orbit equivalence relation (no freeness required). Moreover, there is an absolute constant $C$ such that for every finite symmetric $S \\ni 1$, $X$ has a Borel cover by at most $C(1 + \\log_2 |S|)^{160}$ sets $U_i$ with Borel maps $c_i : U_i \\to X$ and finite $D \\subseteq \\Gamma$ satisfying $c_i(x) \\in Dx$ and $c_i(x) = c_i(y)$ whenever $x, y \\in U_i$ and $y \\in Sx$. Verified by modifying 13 files of R. Wang's Lean 4 formalization of the Weiss conjecture and independently kernel-replaying 1,659 declarations.",
+        "status": "proved",
+        "strength_tier": 3,
+        "summary": "Lean-checked generalization of R. Wang's proof of the Weiss conjecture: every Borel action with the dense-menu property generates a hyperfinite orbit relation and admits Borel finite-move covers of size $O((1+\\log_2|S|)^{160})$.",
+        "title": "Wang's Dense-Menu Theorem & Finite-Move Covers (Lean)"
+      },
+      {
+        "aliases": [
+          "Borel Ozawa averaging",
+          "Borel property A unions",
+          "Conjecture 7.3",
+          "Conjecture F(2)",
+          "intermediate growth alpha < 1",
+          "Ticket lemma"
+        ],
+        "axioms": "ZFC (deductions from Lean-checked Theorem 2)",
+        "cluster": "amenability_hyperfiniteness",
+        "date": "2026-12-31",
+        "district": "dist_amen_lotteries",
+        "headline": "amenability",
+        "horizon_tier": "frontier",
+        "id": "fg_property_a_unions_growth",
+        "importance": 1,
+        "kind": "result",
+        "proof_traits": [
+          "beautiful",
+          "unifying"
+        ],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [
+              "Extra Folner condition on property-A kernels in Grebik-Marks-Rozhon-Shinko Conjecture 7.3",
+              "Growth exponent cap gamma = 0.1523 in Grebik-Marks-Rozhon-Shinko Theorem A (extended to every alpha < 1)"
+            ],
+            "location": "Lemma 4 (Ticket lemma), Theorem 5, Lemma 6, Corollaries 7, 8 & 10 (Sections 2-4; mathematical reductions not in Lean)",
+            "manuscript_id": "ms_weiss_property_a_ext",
+            "techniques": [
+              "tech_dense_menus"
+            ],
+            "verification": "ai_unverified"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 5,
+          "strength_tier": 3
+        },
+        "short_title": "Borel property A unions & growth",
+        "statement": "Via the Ticket Lemma (converting uniformly bounded-support $\\ell^1$-nearly invariant Borel kernels into dense menus via finite Borel coloring and random-permutation selection) and the Lean-checked dense-menu theorem: (1) any increasing union of bounded-degree Borel graphs with Borel property A—or decreasing sequence of locally finite bounded-geometry Borel extended metrics with Borel property A—generates a hyperfinite equivalence relation (Theorem 5); (2) the bounded-geometry case of Conjecture $F(2)$ of Grebík–Marks–Rozhoň–Shinko holds, since subexponential Borel dimension growth implies Borel property A by Borel Ozawa averaging (Lemma 6, Corollary 7); (3) every bounded-geometry Borel extended metric $\\rho$ with Borel property A has Borel dimension growth $O((1 + \\log(\\mathrm{vol}_\\rho(r)+1))^{160})$, hence $O(r^{160})$ for bounded-degree graphs, proving Conjecture 7.3 without extra Følner assumptions (Corollary 8); and (4) decreasing locally finite Borel extended metrics with pointwise ball growth $|B^{\\rho_m}_r(x)| \\le \\exp(O_x(r^{\\alpha_m}))$ for any $\\alpha_m < 1$ generate a hyperfinite union, improving $\\gamma \\approx 0.1523$ to every exponent below $1$ (Corollary 10). The general locally finite case of $F(2)$ without bounded geometry remains open.",
+        "status": "claimed",
+        "strength_tier": 3,
+        "summary": "Deduces from the Lean-checked dense-menu theorem that increasing unions of bounded-degree Borel property A graphs are hyperfinite, proving bounded-geometry GMRS Conjecture $F(2)$, Conjecture 7.3 ($O(r^{160})$ dimension growth), and pointwise intermediate growth for every exponent $\\alpha < 1$.",
+        "title": "Borel Property A Unions, Dimension Growth & Intermediate Growth ($\\alpha < 1$)"
+      },
+      {
+        "aliases": [
+          "adjoining a bornologous map",
+          "commuting maps one countable-to-one",
+          "endomorphism of amenable group",
+          "E_1 dichotomy bornologous map"
+        ],
+        "axioms": "ZFC (uses Theorem 5 of Weiss-property-A-extension-1.pdf as black box)",
+        "cluster": "amenability_hyperfiniteness",
+        "date": "2026-12-31",
+        "district": "dist_amen_lotteries",
+        "horizon_tier": "frontier",
+        "id": "fg_adjoin_bornologous_commuting",
+        "importance": 2,
+        "kind": "result",
+        "proof_traits": [
+          "beautiful",
+          "unifying"
+        ],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [
+              "Treeability and freeness when adjoining one countable-to-one map to commuting bounded-to-one maps (or to a bounded-geometry Borel property A metric)"
+            ],
+            "location": "Theorem 1(1)-(2), Lemma 4, Theorem 5, Corollary 6 & Theorem 7 (Sections 1, 3-5)",
+            "manuscript_id": "ms_adjoining_property_a",
+            "techniques": [
+              "tech_layered_kernels"
+            ],
+            "verification": "ai_unverified"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 4,
+          "strength_tier": 3
+        },
+        "short_title": "Adjoining a map to property A",
+        "statement": "Let $\\rho$ be a bounded-geometry Borel extended metric with Borel property A. If a countable-to-one partial Borel map $T$ has domain exhausted by increasing Borel sets $D_n$ on each of which $T$ is bornologous, then $F_\\rho$ and $T$ generate a hyperfinite equivalence relation (Theorem 5, proved by inductively blending bounded-column layered kernels). Applications: (1) for pairwise commuting Borel self-maps $T, S_1, S_2, \\dots$ where each $S_i$ is bounded-to-one and $T$ is countable-to-one (no freeness), the generated relation $E$ is hyperfinite (Theorem 1(1), extending Shinko–Weilacher–Yu); (2) adjoining a countable-to-one Borel $T$ satisfying $T(gx) \\in D_g T(x)$ (finite $D_g \\subseteq \\Gamma$, e.g. $T(gx) = \\phi(g)T(x)$) to any Borel action of a countable amenable group $\\Gamma$ preserves hyperfiniteness (Corollary 6); and (3) for arbitrary fibers of a bornologous $T$ (in particular, arbitrary $T$ commuting with bounded-to-one $S_i$), either $E$ is essentially hyperfinite or $\\mathbb{E}_1$ embeds continuously via $\\pi$ with $u \\mathrel{\\mathbb{E}_1} v \\Rightarrow \\exists k\\, T^k\\pi(u) = T^k\\pi(v)$, so essential countability implies essential hyperfiniteness (Theorems 1(2) & 7).",
+        "status": "claimed",
+        "strength_tier": 3,
+        "summary": "Adjoining a countable-to-one bornologous Borel map to a bounded-geometry Borel property A metric preserves hyperfiniteness—yielding hyperfiniteness for commuting maps (one countable-to-one, the rest bounded-to-one) and an $\\mathbb{E}_1$ dichotomy for arbitrary fibers.",
+        "title": "Adjoining a Bornologous Map to Borel Property A & Commuting-Map $\\mathbb{E}_1$ Dichotomy"
+      },
+      {
+        "aliases": [
+          "amenable groups of germs",
+          "germ groups hyperfiniteness",
+          "sigma-compact continuous action"
+        ],
+        "axioms": "ZFC (uses Theorem 5 of Weiss-property-A-extension-1.pdf as black box)",
+        "cluster": "amenability_hyperfiniteness",
+        "date": "2026-12-31",
+        "district": "dist_amen_lotteries",
+        "horizon_tier": "frontier",
+        "id": "fg_germs_sigma_compact_hf",
+        "importance": 2,
+        "kind": "result",
+        "proof_traits": [
+          "beautiful",
+          "surprising"
+        ],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [
+              "Treeability in the sigma-compact case of Naryshkin-Vaccaro Cor. 5.4(1)",
+              "Amenability of full stabilizers (only amenable groups of germs needed)"
+            ],
+            "location": "Theorem 8 & Section 8",
+            "manuscript_id": "ms_adjoining_property_a",
+            "techniques": [
+              "tech_capacitability_minimax",
+              "tech_layered_kernels"
+            ],
+            "verification": "ai_unverified"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 4,
+          "strength_tier": 2
+        },
+        "short_title": "Amenable groups of germs",
+        "statement": "Suppose a countable group $\\Gamma$ acts continuously on a Polish space $X$, $Y \\subseteq X$ is $\\sigma$-compact (or an invariant Borel set admitting a $\\sigma$-compact complete section), and $E \\upharpoonright Y$ is measure hyperfinite. If the group of germs $\\Gamma_x / N_x$ is amenable at every $x \\in Y$, then $E \\upharpoonright Y$ is hyperfinite (proved via upper semicontinuity of germ defects on compact subsets, minimax separation, and Theorem 5). This removes treeability from the $\\sigma$-compact case of Naryshkin–Vaccaro Corollary 5.4(1) and applies even when full stabilizers $\\Gamma_x$ are nonamenable.",
+        "status": "claimed",
+        "strength_tier": 2,
+        "summary": "For a continuous countable-group action on a $\\sigma$-compact Polish space (or complete section), measure hyperfiniteness plus amenable groups of germs implies hyperfiniteness—dropping both treeability and full stabilizer amenability.",
+        "title": "Measure Hyperfiniteness & Amenable Groups of Germs on $\\sigma$-Compact Spaces"
+      },
+      {
+        "aliases": [
+          "bounded-column kernel rate criterion",
+          "weakened random finite approximations"
+        ],
+        "axioms": "ZFC (uses Theorem 5 of Weiss-property-A-extension-1.pdf as black box)",
+        "cluster": "amenability_hyperfiniteness",
+        "date": "2026-12-31",
+        "district": "dist_amen_lotteries",
+        "horizon_tier": "frontier",
+        "id": "fg_bounded_column_rate_random",
+        "importance": 2,
+        "kind": "result",
+        "proof_traits": [
+          "probabilistic"
+        ],
+        "proofs": [
+          {
+            "audits": [],
+            "drops_dependencies": [
+              "Independence, monotonicity, and bounded outcome-count hypotheses on random finite approximations"
+            ],
+            "location": "Lemma 2, Corollary 3 & Theorem 9 (Sections 2 & 7)",
+            "manuscript_id": "ms_adjoining_property_a",
+            "techniques": [
+              "tech_layered_kernels"
+            ],
+            "verification": "ai_unverified"
+          }
+        ],
+        "ratings": {
+          "hierarchy_level": "borel",
+          "maturity_tier": 1,
+          "significance_tier": 3,
+          "strength_tier": 2
+        },
+        "short_title": "Bounded-column & random criteria",
+        "statement": "A bounded-degree Borel graph has Borel property A iff for every $\\epsilon > 0$ it admits a Borel probability kernel with bounded columns and $\\ell^1$-defect $< \\epsilon$ (Lemma 2); consequently a CBER $E$ is hyperfinite iff there exist bounded-column kernels $p^n$ and $a_n \\to \\infty$ with $\\sup_n a_n \\|p^n_x - p^n_y\\|_1 < \\infty$ on $E$ (Corollary 3, a bounded-column rate criterion). Moreover, if jointly Borel random finite subequivalence relations $(J_n^\\omega)$ satisfy $\\sum_n \\Pr[(x,y) \\notin J_n^\\omega] < \\infty$ on $E$ and $\\sum_{n \\le N} \\Pr[|[x]_{J_n^\\omega}| \\le b_n] \\ge a_N \\to \\infty$ eventually at every $x$ (for some integer bounds $b_n$), then $E$ is hyperfinite (Theorem 9, weakening the bounded lottery test).",
+        "status": "claimed",
+        "strength_tier": 2,
+        "summary": "Characterizes hyperfiniteness by a bounded-column kernel rate criterion and shows that summable-error random finite approximations with diverging bounded-cell mass force hyperfiniteness.",
+        "title": "Bounded-Column Kernel Rate Criterion & Weakened Random Finite Approximations"
       }
     ],
     "manuscripts": [
@@ -15820,6 +16165,44 @@ window.ISLAND_DATA = {
         "role": "draft",
         "title": "The $G_0$ dichotomy at $\\delta^1_2$ and just above, from local determinacy (Draft, v1, 60 pp.; summary)",
         "verification": "ai_unverified"
+      },
+      {
+        "audience": "human",
+        "authors": [
+          "B. Miller",
+          "Claude (Anthropic)",
+          "GPT-6.3 Astra"
+        ],
+        "date": "2026-12-31",
+        "file": "local-determinacy-g0-projective-like.tex",
+        "id": "ms_g0_types_i_iv_local_det",
+        "role": "draft",
+        "title": "Local determinacy and the $G_0$ dichotomy in projective-like hierarchies (Revised draft)",
+        "verification": "ai_audited"
+      },
+      {
+        "audience": "human",
+        "authors": [
+          "B. Miller (with GPT-6.3 Astra)"
+        ],
+        "date": "2026-12-31",
+        "file": "adjoining-borel-map-property-a.tex",
+        "id": "ms_adjoining_property_a",
+        "role": "draft",
+        "title": "Adjoining a Borel map to an equivalence relation with Borel property A",
+        "verification": "ai_unverified"
+      },
+      {
+        "audience": "human",
+        "authors": [
+          "External manuscript (extending R. Wang's Lean proof)"
+        ],
+        "date": "2026-12-31",
+        "file": "Weiss-property-A-extension-1.pdf",
+        "id": "ms_weiss_property_a_ext",
+        "role": "draft",
+        "title": "Borel Property A and Hyperfiniteness: An extension of Wang's proof of the Weiss conjecture",
+        "verification": "lean_formalized"
       }
     ],
     "techniques": [
@@ -16132,6 +16515,24 @@ window.ISLAND_DATA = {
         "description": "Generates the hierarchy from one complete inductive set T of true infinitary statements with Moschovakis stage comparison and inductive scales, builds uniform single-formula colorings below a limit level, and glues them along Martin's filter of Turing-degree cones.",
         "id": "tech_inductive_cones",
         "name": "Inductive-Stage Coding & Martin Cone Gluing"
+      },
+      {
+        "color": "#a855f7",
+        "description": "Passes between countable Borel codes on Turing degrees $X_d$ and wellordered evaluated infinitary formulas, using a perfect set game to count distinct traces and evaluation equations without first wellordering them, followed by fusion on $X_d$ and Martin cone gluing.",
+        "id": "tech_countable_traces",
+        "name": "Evaluated Infinitary Codes & Countable Traces"
+      },
+      {
+        "color": "#10b981",
+        "description": "Generalizes Wang's Lean-formalized proof of the Weiss conjecture from amenable groups to Borel actions with the dense-menu property, converting Borel property A kernels into dense menus via finite Borel coloring and random-permutation ticket selection.",
+        "id": "tech_dense_menus",
+        "name": "Dense Menus & Ticket Selection"
+      },
+      {
+        "color": "#06b6d4",
+        "description": "Builds bounded-column kernels via connected-component refinement, inductively blends pulled-back kernels along a bornologous map using distance cutoff weights, and applies upper-semicontinuous minimax separation on groups of germs.",
+        "id": "tech_layered_kernels",
+        "name": "Bounded-Column Layered Kernels & Germ Separation"
       }
     ],
     "edges": [
@@ -19392,6 +19793,144 @@ window.ISLAND_DATA = {
         "note": "Homogeneous families and cofinality types at delta^1_2+1 are needed to continue to delta^1_2+3 from optimal determinacy.",
         "to": "fg_g0_delta12_plus_1",
         "type": "open_boundary_of"
+      },
+      {
+        "from": "fg_g0_projective_like_types_i_iv",
+        "note": "Extends the odd-projective G_0 dichotomy to all four projective-like hierarchy types using slight perturbations of local determinacy.",
+        "to": "fg_g0_odd_levels",
+        "type": "generalizes"
+      },
+      {
+        "from": "fg_g0_projective_like_types_i_iv",
+        "note": "Extends the even-projective G_0 dichotomy to all four projective-like hierarchy types.",
+        "to": "fg_g0_even_levels",
+        "type": "generalizes"
+      },
+      {
+        "from": "fg_g0_projective_like_types_i_iv",
+        "note": "Drops optimal determinacy and definability bounds in exchange for covering all finite levels of all four projective-like types (Types I-IV) with no delta^1_2 ceiling.",
+        "to": "fg_g0_below_delta12",
+        "type": "extends"
+      },
+      {
+        "from": "fg_g0_projective_like_types_i_iv",
+        "note": "Extends local-determinacy G_0 dichotomies beyond inductive limit levels to all four projective-like hierarchy types including Type IV via evaluated infinitary codes and countable traces.",
+        "to": "fg_g0_delta12_limits",
+        "type": "extends"
+      },
+      {
+        "from": "fg_g0_projective_like_types_i_iv",
+        "note": "Replaces global-companion inductive-like hypotheses with local determinacy across Types I-IV.",
+        "to": "fg_g0_inductive_like",
+        "type": "strengthens"
+      },
+      {
+        "from": "fg_g0_projective_like_types_i_iv",
+        "note": "Covers Type III level 1 and all finite levels of Type IV above the dual class via slight perturbations of determinacy and comparison complexity.",
+        "to": "open_g0_beyond_delta12",
+        "type": "partial_progress_on"
+      },
+      {
+        "from": "fg_g0_projective_like_types_i_iv",
+        "note": "Major advance establishing the G_0 dichotomy at every finite level of all four projective-like hierarchy types from local determinacy.",
+        "to": "goal_g0_dichotomies",
+        "type": "partial_progress_on"
+      },
+      {
+        "from": "bar_type_iv_matchings",
+        "note": "Shows Delta_2 is optimal for Type IV Sigma_1 colorings and rules out keeping the first game class J(Gamma_0) throughout level 2.",
+        "to": "fg_g0_projective_like_types_i_iv",
+        "type": "separates"
+      },
+      {
+        "from": "fg_weiss_dense_menus_lean",
+        "note": "Lean-checked generalization of R. Wang's proof of the Weiss conjecture (Problem 8.32) to all Borel actions with the dense-menu property.",
+        "to": "prob_kechris_8_32",
+        "type": "resolves"
+      },
+      {
+        "from": "fg_weiss_dense_menus_lean",
+        "note": "Extends Lean-formalized everywhere hyperfiniteness from countable solvable groups to all amenable groups and dense-menu actions.",
+        "to": "fg_ch6_solvable_lean",
+        "type": "generalizes"
+      },
+      {
+        "from": "fg_weiss_dense_menus_lean",
+        "note": "Lean-checked dense-menu hyperfiniteness and polynomial-log finite-move covers.",
+        "to": "prob_hyp_vs_amen",
+        "type": "partial_progress_on"
+      },
+      {
+        "from": "fg_property_a_unions_growth",
+        "note": "Converts bounded-degree Borel property A kernels into dense menus via the Ticket Lemma to apply the Lean-checked Theorem 2.",
+        "to": "fg_weiss_dense_menus_lean",
+        "type": "depends_on"
+      },
+      {
+        "from": "fg_property_a_unions_growth",
+        "note": "Establishes that increasing unions of bounded-degree Borel property A graphs generate hyperfinite relations, plus GMRS Conjectures F(2) (bounded geometry), 7.3, and intermediate growth for all alpha < 1.",
+        "to": "fg_compact_real_prop_a",
+        "type": "strengthens"
+      },
+      {
+        "from": "fg_property_a_unions_growth",
+        "note": "Major progress showing Borel property A unions and all pointwise subexponential growth exponents alpha < 1 yield hyperfiniteness.",
+        "to": "prob_hyp_vs_amen",
+        "type": "partial_progress_on"
+      },
+      {
+        "from": "fg_adjoin_bornologous_commuting",
+        "note": "Uses Theorem 5 (increasing unions of bounded-degree Borel property A graphs are hyperfinite) as a black box.",
+        "to": "fg_property_a_unions_growth",
+        "type": "depends_on"
+      },
+      {
+        "from": "fg_adjoin_bornologous_commuting",
+        "note": "Removes the treeability hypothesis for commuting families when one generator is countable-to-one and all other generators are bounded-to-one.",
+        "to": "fg_commuting_tree",
+        "type": "strengthens"
+      },
+      {
+        "from": "fg_adjoin_bornologous_commuting",
+        "note": "Establishes the arbitrary-fiber essential-hyperfiniteness vs. synchronized E_1 dichotomy without treeability when the remaining commuting maps are bounded-to-one.",
+        "to": "fg_commuting_essential",
+        "type": "extends"
+      },
+      {
+        "from": "fg_germs_sigma_compact_hf",
+        "note": "Applies Theorem 5 after upper-semicontinuous minimax separation on compact sets produces bounded-column kernels.",
+        "to": "fg_property_a_unions_growth",
+        "type": "depends_on"
+      },
+      {
+        "from": "fg_germs_sigma_compact_hf",
+        "note": "Removes treeability from the sigma-compact case of Naryshkin-Vaccaro Cor. 5.4(1) and weakens amenable stabilizers to amenable groups of germs.",
+        "to": "bg_nv26",
+        "type": "strengthens"
+      },
+      {
+        "from": "fg_germs_sigma_compact_hf",
+        "note": "Upgrades sigma-compact stabilizer-controlled reversal from (S) to full hyperfiniteness assuming only amenable groups of germs.",
+        "to": "fg_ad27_stabilizer_reversal",
+        "type": "strengthens"
+      },
+      {
+        "from": "fg_bounded_column_rate_random",
+        "note": "Derives the bounded-column kernel rate criterion and weakened random finite approximation theorem from Theorem 5.",
+        "to": "fg_property_a_unions_growth",
+        "type": "depends_on"
+      },
+      {
+        "from": "fg_bounded_column_rate_random",
+        "note": "Gives a bounded-column rate characterization of hyperfiniteness analogous to hyper-u-amenability.",
+        "to": "fg_approx_hierarchy_u_s",
+        "type": "relates_to"
+      },
+      {
+        "from": "fg_bounded_column_rate_random",
+        "note": "Weakens the bounded lottery test via connected-component refinement and Theorem 5.",
+        "to": "fg_compact_real_prop_a",
+        "type": "extends"
       }
     ]
   }
